@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 1,
+  "upstream": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills",
+  "revision": "3bd9528cd38c957b213692e1919d8282f1af59be",
+  "upstreamVersion": "0.14.1",
+  "license": "MIT",
+  "copyright": "2026 Scott Sun",
+  "installedOn": "2026-12-02",
+  "selectedSkills": [
+    "threejs-reference-reading",
+    "threejs-procedural-geometry",
+    "threejs-camera-direction",
+    "threejs-procedural-materials",
+    "threejs-lighting-and-gi",
+    "threejs-visual-validation"
+  ],
+  "profile": "SKILL.md, agents, references, scripts, geometry-quality-kit; large galleries/textures and unselected specialists linked at pinned upstream revision",
+  "localAdaptations": [
+    "Markdown links to omitted upstream files rewritten to immutable revision URLs"
+  ],
+  "files": [
+    {
+      "path": ".agents/skills/threejs-reference-reading/LICENSE",
+      "sha256": "f1bda038ede2d9c31d1dfd57db6e064f91f06862a31e36cfce78c351658ea397",
+      "bytes": 1066
+    },
+    {
+      "path": ".agents/skills/threejs-reference-reading/SKILL.md",
+      "sha256": "ed82883130608c8aea4e456520b219720d12ed47624cc39e7735951321af6e15",
+      "bytes": 5223
+    },
+    {
+      "path": ".agents/skills/threejs-reference-reading/agents/openai.yaml",
+      "sha256": "c5ea0af501b6fec148d9f80dd3694b5de95434c677f7168bc8947d03a2a3e9f8",
+      "bytes": 345
+    },
+    {
+      "path": ".agents/skills/threejs-reference-reading/references/reference-decoding-and-misreadings.md",
+      "sha256": "f2e5c53062d9218c9c4347214d4e4ec9113abe7590f4f3e479f74295c5a03e2b",
+      "bytes": 10620
+    },
+    {
+      "path": ".agents/skills/threejs-reference-reading/references/style-method-and-open-design.md",
+      "sha256": "c40d47bf698cf64b9467bc24257c5f8b956593e41d50b617f92ee5e7af685dbd",
+      "bytes": 11169
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/LICENSE",
+      "sha256": "f1bda038ede2d9c31d1dfd57db6e064f91f06862a31e36cfce78c351658ea397",
+      "bytes": 1066
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/SKILL.md",
+      "sha256": "822ff86411688da54814885d8415d0edcb1e466b854fda851f4ee05aa3ba98bd",
+      "bytes": 10377
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/agents/openai.yaml",
+      "sha256": "bf9dc7b18e79a7f0a53ab2d97fd0b9ec614a5f1766ff208c9062f7a34ae54d2b",
+      "bytes": 354
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/assets/geometry-quality-kit/assembly.js",
+      "sha256": "87951bb58ebc35d5d2353759dda94752192bdab8f0dd13b536b7a5c6ef071168",
+      "bytes": 3384
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/assets/geometry-quality-kit/geometry-audit.js",
+      "sha256": "da55233d7b20aea14b5f07c0a495755759825eee134b68a937a2057ea8c1d465",
+      "bytes": 41331
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/assets/geometry-quality-kit/geometry-contract.js",
+      "sha256": "2036e0a77a99aba6de29985a939f489fbd316415b023e6604e0cc9e8bc693220",
+      "bytes": 4855
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/assets/geometry-quality-kit/mesh-topology-audit.js",
+      "sha256": "bc45caa918d15f04de56874b0a8757462d292736dba24c7d1820b331464babcf",
+      "bytes": 14183
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/assets/geometry-quality-kit/procedural-mesh.js",
+      "sha256": "c4a4dafd4bd4e9561e9d2f0b5474c4213d846979f3db1b976a30b0d289265cba",
+      "bytes": 53289
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/assets/geometry-quality-kit/selftest.js",
+      "sha256": "716667ecd8dc58a9bd1c52f0fe0d7b54d57064a4e6e7f6430bfcdacce14a1994",
+      "bytes": 40480
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/references/complete-submarine-assembly.md",
+      "sha256": "ad2f19f6724a8ca19139e50b29e8d2b0cf76ed119901c1084a2e8508d2838ef5",
+      "bytes": 8090
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/references/geometry-craft-workflow.md",
+      "sha256": "9ea9eeb58cc58c742b60c701ba91d74791836fbadce6747b41e08dcae411eab1",
+      "bytes": 13602
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/references/geometry-quality-gates.md",
+      "sha256": "baf4b4dc4793ed280c14ee8228a57772a82eeb0bc3f2efc454c2c0cb78b8ed66",
+      "bytes": 14991
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/references/procedural-optimus-humanoid-assembly.md",
+      "sha256": "76a12495996fd2ec9d9fd1a9971a8109605f95350a802e96c1693e144d783096",
+      "bytes": 8941
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/references/profile-sweeps-and-mesh-writers.md",
+      "sha256": "bc8a48f804676da92e5b5d7a85751fed13d71d509eb584f254602d6b8c0301ec",
+      "bytes": 5689
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-geometry/references/vehicle-loft-and-projector-contract.md",
+      "sha256": "53f7f3fda3ecfc48cd8e23aa141e9c14dd2261664ce361ac78347da7618130d2",
+      "bytes": 11983
+    },
+    {
+      "path": ".agents/skills/threejs-camera-direction/LICENSE",
+      "sha256": "f1bda038ede2d9c31d1dfd57db6e064f91f06862a31e36cfce78c351658ea397",
+      "bytes": 1066
+    },
+    {
+      "path": ".agents/skills/threejs-camera-direction/SKILL.md",
+      "sha256": "e51b241fd98d7e638d171e856b3cb322b765f5f75feb437f400db5bca70d4bb5",
+      "bytes": 3386
+    },
+    {
+      "path": ".agents/skills/threejs-camera-direction/agents/openai.yaml",
+      "sha256": "28d2ad785233cf94f882a1d2769ef177f59bc4c690f50ec32c7269621e15dd9d",
+      "bytes": 299
+    },
+    {
+      "path": ".agents/skills/threejs-camera-direction/references/camera-rig-and-cinematic-systems.md",
+      "sha256": "c9560ac5ef974f3630eaa89f373a303cb14db5f643537e32a2ad0de70289df07",
+      "bytes": 9271
+    },
+    {
+      "path": ".agents/skills/threejs-camera-direction/references/camera-solve-and-real-scale.md",
+      "sha256": "b9852357816a12ccb9c403d2d4cf1203be161336e4bfae1d4b985506d8a43d15",
+      "bytes": 8003
+    },
+    {
+      "path": ".agents/skills/threejs-camera-direction/scripts/camera-solve.mjs",
+      "sha256": "49f901d995e161070d2da41693bd379a4c505c87a6025d2eb5ca6eb51d1ee2fa",
+      "bytes": 10006
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/LICENSE",
+      "sha256": "f1bda038ede2d9c31d1dfd57db6e064f91f06862a31e36cfce78c351658ea397",
+      "bytes": 1066
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "sha256": "c4ff086cdc83b1dd091ec4b1017f556a1ca9ced2d1fc82a570107d8e914cae11",
+      "bytes": 15364
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/agents/openai.yaml",
+      "sha256": "be8f97221587b8b2192555182580a155a51a371724aa1066af5b244346726b0b",
+      "bytes": 551
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/dielectric-glass-optics.md",
+      "sha256": "72d0a2b5a20cc4fff9a69a74afbefb7af45c74f6644ad669fd3db0fcf7bbf339",
+      "bytes": 16315
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/hybrid-soil-moss-surface.md",
+      "sha256": "c71382757ce02ec29bc7689074359519f16687651e35203460827d1e2eb11e80",
+      "bytes": 7097
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/luminescent-butterfly.md",
+      "sha256": "6de0e46f002d8f2f390717847075da9cad77baa18aad7e70382082752f7185f6",
+      "bytes": 6459
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/luminescent-jellyfish.md",
+      "sha256": "38957924ac8cbc4137e19582b047afd1bafce0ab799990e79d63068d3f354202",
+      "bytes": 4755
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/pbr-scans-projection-and-ranges.md",
+      "sha256": "beae1c2a8530b5225f08d092e2cf5f7a87858e61af3e0682508d592179602683",
+      "bytes": 11935
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/physical-diffraction-grating.md",
+      "sha256": "e46d42c6b6fbd608acb27369a70c13e9de37c239d3a85a1a4e5d7b0d2a99e097",
+      "bytes": 7053
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/procedural-pbr-system.md",
+      "sha256": "5f1f1acf092ea43f275419dc836569ec4bb1bd448c3678e776857899c729678c",
+      "bytes": 6830
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/simulated-cloth-system.md",
+      "sha256": "c91b80331a70d1324bb3bcb3459c76be97969f36fbfcc071f3e8fe6be1b47639",
+      "bytes": 10754
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/simulated-fur-system.md",
+      "sha256": "94127fd12d18df47057f7b9896e08bca4d7941b853fdb32cdcaeb52b3341ab12",
+      "bytes": 10066
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/simulated-paper-burning.md",
+      "sha256": "9cfeb8396d876e2558157057cd4d4ce961fbd89ebfa2d4f93f3eb6eb10b7ce1f",
+      "bytes": 4812
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/simulated-tearable-denim.md",
+      "sha256": "73ea1e387882723b932a775953b5fa233f6098649aa86b6a1f313b6c2487f0a7",
+      "bytes": 6351
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/softbody-jelly.md",
+      "sha256": "9ae42e6bf155d74b4da0ec7e1c1beb74bb36db63a3e945f5c3c0dc6540899899",
+      "bytes": 13004
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/references/thin-film-soap-bubble-system.md",
+      "sha256": "446940a942a540d785d0e86874c9d6d0aa7a401b3b4492f54dce653db13ebd2c",
+      "bytes": 10006
+    },
+    {
+      "path": ".agents/skills/threejs-procedural-materials/scripts/scan-stats.py",
+      "sha256": "d55b53708d6d0166bcf204ed2d404ecdca9d9e767925a3b55ea396d2d3f21ea2",
+      "bytes": 5442
+    },
+    {
+      "path": ".agents/skills/threejs-lighting-and-gi/LICENSE",
+      "sha256": "f1bda038ede2d9c31d1dfd57db6e064f91f06862a31e36cfce78c351658ea397",
+      "bytes": 1066
+    },
+    {
+      "path": ".agents/skills/threejs-lighting-and-gi/SKILL.md",
+      "sha256": "3953ce520509620689f4f409c138e80424d89a3b28984bc58f26de8460e73e7e",
+      "bytes": 5690
+    },
+    {
+      "path": ".agents/skills/threejs-lighting-and-gi/agents/openai.yaml",
+      "sha256": "1004ba4a305942d4762f648e1f4f79237e9c904878e8e06a0cc8e710e0e763a8",
+      "bytes": 339
+    },
+    {
+      "path": ".agents/skills/threejs-lighting-and-gi/references/irradiance-probes-and-reflections.md",
+      "sha256": "ddc00d9f5d2b1beb10413b7cd3bb2c6d6528f14e4124a61d7af9371d0fe67c99",
+      "bytes": 11358
+    },
+    {
+      "path": ".agents/skills/threejs-lighting-and-gi/references/practical-emissive-and-subject-lighting.md",
+      "sha256": "69f4f71333c293131be728780c459074ea9ff210292e2eff785a42fb3eac05b2",
+      "bytes": 11201
+    },
+    {
+      "path": ".agents/skills/threejs-lighting-and-gi/references/sun-sky-and-hdri-lighting.md",
+      "sha256": "4805aa1c3e75b7dc50717b8039334f2a4f52a6f6c178356fe26d6ff0f38b0f4a",
+      "bytes": 12232
+    },
+    {
+      "path": ".agents/skills/threejs-lighting-and-gi/scripts/sun-sky.mjs",
+      "sha256": "0714ae99539e576725e84bc2695c5200715c84ac6bd266fce21cc3c326f70d70",
+      "bytes": 3262
+    },
+    {
+      "path": ".agents/skills/threejs-visual-validation/LICENSE",
+      "sha256": "f1bda038ede2d9c31d1dfd57db6e064f91f06862a31e36cfce78c351658ea397",
+      "bytes": 1066
+    },
+    {
+      "path": ".agents/skills/threejs-visual-validation/SKILL.md",
+      "sha256": "9051c95e7b88306f81119dcad046e150a85c24a35a70a9de0d97148114027817",
+      "bytes": 3831
+    },
+    {
+      "path": ".agents/skills/threejs-visual-validation/agents/openai.yaml",
+      "sha256": "bcc026fb9d1918a86a45bdd9442fb14d1eb3f7fd7e3650f9745cfaf1387d1a73",
+      "bytes": 328
+    },
+    {
+      "path": ".agents/skills/threejs-visual-validation/references/graphics-validation-protocol.md",
+      "sha256": "dff7a713ddfb1d103447a6f8bb334680abb610dbe3c13b47258b7148a35dd58a",
+      "bytes": 10109
+    },
+    {
+      "path": ".agents/skills/threejs-visual-validation/references/measured-comparison-and-attribution.md",
+      "sha256": "57dc9a83bb53e52c652d4f29fa5ba9fb156d0c69ec0ccc4afaadab326ca6cdfd",
+      "bytes": 9187
+    },
+    {
+      "path": ".agents/skills/threejs-visual-validation/scripts/measure.py",
+      "sha256": "4274896ae5fea25bae0843cca8f6ceae8f385d1c7ae2843130d8553349682fb9",
+      "bytes": 7841
+    }
+  ],
+  "rewrittenLinks": [
+    {
+      "file": ".agents/skills/threejs-procedural-geometry/SKILL.md",
+      "from": "examples/sculpted-gallery-frame/frame-geometry.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-geometry/examples/sculpted-gallery-frame/frame-geometry.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-geometry/SKILL.md",
+      "from": "examples/porcelain-brass-submarine/submarine-model.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-geometry/examples/porcelain-brass-submarine/submarine-model.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-geometry/SKILL.md",
+      "from": "examples/formula-one-race-car/race-car-model.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-geometry/examples/formula-one-race-car/race-car-model.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-geometry/SKILL.md",
+      "from": "examples/sport-motorcycle/motorcycle-model.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-geometry/examples/sport-motorcycle/motorcycle-model.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-geometry/SKILL.md",
+      "from": "examples/procedural-optimus-humanoid/procedural-optimus-humanoid.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-geometry/examples/procedural-optimus-humanoid/procedural-optimus-humanoid.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-geometry/SKILL.md",
+      "from": "examples/procedural-optimus-humanoid/source/optimus-humanoid-system.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-geometry/examples/procedural-optimus-humanoid/source/optimus-humanoid-system.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-geometry/SKILL.md",
+      "from": "../threejs-procedural-architecture/examples/procedural-financial-tower/building-system.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-architecture/examples/procedural-financial-tower/building-system.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "../threejs-procedural-geometry/examples/sculpted-gallery-frame/frame-geometry.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-geometry/examples/sculpted-gallery-frame/frame-geometry.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "../threejs-procedural-planets/examples/procedural-planet-surface/planet-system.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-planets/examples/procedural-planet-surface/planet-system.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/lava-flow-surface/lava-surface.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/lava-flow-surface/lava-surface.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/raytraced-diamond/diamond-material.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/raytraced-diamond/diamond-material.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/spectral-dispersive-glass/spectral-glass-material.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/spectral-dispersive-glass/spectral-glass-material.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/spectral-dispersive-glass/glass-optics.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/spectral-dispersive-glass/glass-optics.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/physical-diffraction-grating/physical-diffraction-grating.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/physical-diffraction-grating/physical-diffraction-grating.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/thin-film-soap-bubbles/soap-bubble-system.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/thin-film-soap-bubbles/soap-bubble-system.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/softbody-jelly/softbody-jelly.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/softbody-jelly/softbody-jelly.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/deformable-sand/deformable-sand.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/deformable-sand/deformable-sand.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/simulated-cloth/simulated-cloth.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/simulated-cloth/simulated-cloth.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/simulated-tearable-denim/simulated-tearable-denim.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/simulated-tearable-denim/simulated-tearable-denim.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/simulated-fur/simulated-fur.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/simulated-fur/simulated-fur.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/simulated-paper-burning/simulated-paper-burning.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/simulated-paper-burning/simulated-paper-burning.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/luminescent-jellyfish/luminescent-jellyfish.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/luminescent-jellyfish/luminescent-jellyfish.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/luminescent-butterfly/luminescent-butterfly.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/luminescent-butterfly/luminescent-butterfly.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/hybrid-soil-moss-surface/hybrid-soil-moss-surface.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/hybrid-soil-moss-surface/hybrid-soil-moss-surface.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/SKILL.md",
+      "from": "examples/hybrid-soil-moss-surface/model-moss-accumulation.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/hybrid-soil-moss-surface/model-moss-accumulation.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/references/simulated-cloth-system.md",
+      "from": "../examples/simulated-cloth/simulated-cloth.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/simulated-cloth/simulated-cloth.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/references/luminescent-butterfly.md",
+      "from": "../examples/luminescent-butterfly/luminescent-butterfly.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/luminescent-butterfly/luminescent-butterfly.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/references/luminescent-jellyfish.md",
+      "from": "../examples/luminescent-jellyfish/luminescent-jellyfish.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/luminescent-jellyfish/luminescent-jellyfish.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/references/simulated-paper-burning.md",
+      "from": "../examples/simulated-paper-burning/simulated-paper-burning.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/simulated-paper-burning/simulated-paper-burning.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/references/hybrid-soil-moss-surface.md",
+      "from": "../examples/hybrid-soil-moss-surface/hybrid-soil-moss-surface.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/hybrid-soil-moss-surface/hybrid-soil-moss-surface.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/references/hybrid-soil-moss-surface.md",
+      "from": "../examples/hybrid-soil-moss-surface/hybrid-soil-moss-surface.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/hybrid-soil-moss-surface/hybrid-soil-moss-surface.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/references/hybrid-soil-moss-surface.md",
+      "from": "../examples/hybrid-soil-moss-surface/model-moss-accumulation.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/hybrid-soil-moss-surface/model-moss-accumulation.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/references/simulated-fur-system.md",
+      "from": "../examples/simulated-fur/simulated-fur.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/simulated-fur/simulated-fur.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/references/softbody-jelly.md",
+      "from": "../examples/softbody-jelly/softbody-jelly.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/softbody-jelly/softbody-jelly.js"
+    },
+    {
+      "file": ".agents/skills/threejs-procedural-materials/references/simulated-tearable-denim.md",
+      "from": "../examples/simulated-tearable-denim/simulated-tearable-denim.js",
+      "to": "https://github.com/scottstts/Threejs-Awesome-Graphics-Agent-Skills/blob/3bd9528cd38c957b213692e1919d8282f1af59be/skills/threejs-procedural-materials/examples/simulated-tearable-denim/simulated-tearable-denim.js"
+    }
+  ]
+}
