@@ -10,7 +10,7 @@ This is a section of the **three-scissors-per-shoe Mekseal 1000**, showing **one
 
 | Part | Displayed section |
 | --- | --- |
-| P01 Shoe Plate | One cropped shell-conforming main-design plate, original 45° folds and countersunk forms |
+| P01 Shoe Plate | One cropped shell-conforming main-design plate, original 45° folds and upper countersunk forms; bottom row removed |
 | P02 Continuous Primary Barrier | Rear portion shown; front portion removed in default cut-away view |
 | P03 Shoe Clamp | Four intersecting clamp sections; legs face the fabric |
 | P04 Rim Clamp | Standalone primary clamp on fabric atop the rim-angle flat |
@@ -19,7 +19,7 @@ This is a section of the **three-scissors-per-shoe Mekseal 1000**, showing **one
 | P09 Shoe Scissor | One, accepted reversed channel facing retained |
 | P10 Rim Scissors | One pair in the same scissor station |
 | P14 Double Pusher Bar | One complete part, including both arms and end tabs; exempt from section cropping |
-| P16 Pusher Plate | One adjacent between-station plate, in its original installed position |
+| P16 Pusher Plate | One adjacent between-station plate; mounting slots share P08’s +70 mm reference |
 
 JT hardware comes from the existing TankLab factories: JT05/JT06/JT07 are 10 × 130 mm clevis pins with two oversized washers and a cotter pin. Specified bolts retain two washers and a hex nut. Only hardware intersecting the section is included. JT16/JT17 and unspecified connectors remain deferred.
 
@@ -35,7 +35,7 @@ JT hardware comes from the existing TankLab factories: JT05/JT06/JT07 are 10 × 
 
 ## Materials
 
-All Mekseal rigid parts, clamps, pins, washers, nuts and bolts use a brushed stainless-steel rendering material (metalness 1, base roughness 0.34), with directional grain and neutral studio reflections. Each rigid mesh has planar texture coordinates so flat plates and scissors visibly carry the finish. Grain affects colour, roughness and fine bump, without displacing the geometry. The continuous primary seal remains black non-metallic fabric. This is a visual finish change, not a change to the specified manufacturing materials or geometry.
+All Mekseal rigid parts, clamps, pins, washers, nuts and bolts use a brushed stainless-steel rendering material (metalness 1, base roughness 0.34), with directional grain and neutral studio reflections. P01 uses a smooth, untextured steel finish with analytic cylindrical web normals, so its surface has no alternating texture/tessellation columns. Other rigid meshes retain the brushed finish. Grain affects colour, roughness and fine bump, without displacing the geometry. The continuous primary seal remains black non-metallic fabric. This is a visual finish change, not a change to the specified manufacturing materials or geometry.
 
 ## Fabric and shoe position
 
@@ -59,7 +59,7 @@ Run from the repository root:
 python assets/mekseal-1000-section/capture.py
 ```
 
-Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 34 geometry/material/state invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. Passing these checks confirms the requested bracket position and that the JT07 mismatch is reported. It does not certify a connected mechanism or manufacturing readiness.
+Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 38 geometry/material/state invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. Passing these checks confirms the requested bracket position and that the JT07 mismatch is reported. It does not certify a connected mechanism or manufacturing readiness.
 
 ## Interactive Three.js viewer
 
@@ -68,3 +68,9 @@ The viewer supports perspective orbit, zoom and pan; named-part isolation; full 
 [Open the private interactive viewer](https://petrodek-assets-viewer.umbercape8.chatgpt.site/)
 
 Deployment succeeded. The managed preview relay was unavailable, so hosted browser QA was not completed; model geometry and renders were checked in headless Chromium.
+
+## Latest shoe and P16 corrections
+
+- P01 bottom-row bolt holes and pressed forms are removed from the generated geometry, not covered with disks. Upper mounting/fabric holes and the folded edges remain. The source factory now accepts `includeBottomHoles`; this asset passes `false`, while its default remains compatible with the source model.
+- P16 mounting slots and JT13 bolts are at +70 mm, matching P08’s mounting row. This raises P16 by 142.322 mm from the prior asset pose. The part’s manufactured geometry, slot spacing and hardware grip are retained.
+- P01 has a smooth steel material without colour/roughness/bump maps. Near-radial web normals are smoothed analytically; fold and countersink normals remain distinct.
