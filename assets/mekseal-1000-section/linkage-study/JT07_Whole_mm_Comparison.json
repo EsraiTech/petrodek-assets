@@ -1,0 +1,49 @@
+{
+  "units": "mm",
+  "status": "Whole-mm proposal; no relaxation of accepted \u00b11 mm criterion approved",
+  "gapRange": [
+    100,
+    350
+  ],
+  "screenedIntegerPairs": 123816,
+  "coarseSamples": 1001,
+  "denseSamples": 25001,
+  "candidatesNeedingDenseComparison": 1,
+  "options": [
+    {
+      "option": "Previous decimal proposal",
+      "P09FromStraightTop": 249.9,
+      "P10FromTop": 253.1,
+      "JT05toJT07": 234.9,
+      "JT06toJT07": 233.1,
+      "minHeightError": -0.9806170080370862,
+      "maxHeightError": 0.9638818305434143,
+      "maxAbsHeightError": 0.9806170080370862,
+      "meetsAccepted1mmTheoreticalCriterion": true
+    },
+    {
+      "option": "Nearest whole mm",
+      "P09FromStraightTop": 250.0,
+      "P10FromTop": 253.0,
+      "JT05toJT07": 235.0,
+      "JT06toJT07": 233.0,
+      "minHeightError": -0.7964903375455776,
+      "maxHeightError": 1.148564419910656,
+      "maxAbsHeightError": 1.148564419910656,
+      "meetsAccepted1mmTheoreticalCriterion": false
+    },
+    {
+      "option": "Best whole mm",
+      "P09FromStraightTop": 251.0,
+      "P10FromTop": 254.0,
+      "JT05toJT07": 236.0,
+      "JT06toJT07": 234.0,
+      "minHeightError": -1.1313061553400132,
+      "maxHeightError": 1.1366092699570345,
+      "maxAbsHeightError": 1.1366092699570345,
+      "meetsAccepted1mmTheoreticalCriterion": false
+    }
+  ],
+  "nominalVersusTolerance": "Nominal whole-mm dimensions do not establish achievable fabrication tolerance.",
+  "existingAssumptions": "Same planar toe-contact, bracket and shoe datums as JT07_Analysis.json; forces, clearance and deflection excluded."
+}

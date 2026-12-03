@@ -1,5 +1,11 @@
 # JT07 linkage synthesis
 
+## Whole-millimetre fabrication proposal
+
+The user's request for rounded nominal dimensions prompted an exhaustive integer-pitch search. The best whole-mm pair within the same hole envelopes is **P09 251 mm from its straight top / P10 254 mm from its top**, with pin-to-crossing pitches **236 / 234 mm**. The theoretical vertical error is **−1.131 to +1.137 mm**. This does **not** meet the previously accepted ±1 mm criterion; a ±1.2 mm theoretical criterion would cover this nominal solution, but that relaxation has not been approved. The decimal pattern below remains the accepted theoretical solution. Neither pattern establishes fabrication tolerances.
+
+See [whole-mm comparison PDF](JT07_Whole_mm_Comparison.pdf), [workbook](JT07_Whole_mm_Comparison.xlsx), numerical JSON and `rounding-study.py`. All 123,816 integer pairs within the study envelopes were screened at 1,001 positions; coarse lower bounds excluded other pairs before the best candidate was checked at 25,001 positions. Simply rounding to 250 / 253 mm produces a slightly worse maximum error of 1.149 mm. No production model or acceptance limit was changed.
+
 The user accepted **±1 mm theoretical shoe-height variation** on 3 December 2026. The following fixed-hole pattern meets that criterion in the planar model over **100–350 mm rim space**, with the shoe top targeting **100 mm above the rim-angle top**. It does not include fabrication error, pin clearance, wear or deflection.
 
 | Part | JT07 centre from top | End pivot to JT07 | Retained transverse centre |
