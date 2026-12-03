@@ -15,7 +15,7 @@ This is a section of the **three-scissors-per-shoe Mekseal 1000**, showing **one
 | P03 Shoe Clamp | Four intersecting clamp sections; legs face the fabric |
 | P04 Rim Clamp | Standalone primary clamp on fabric atop the rim-angle flat |
 | P07 Shoe Bracket | One |
-| P08 Rim Bracket | One, seated on the rim extension |
+| P08 Rim Bracket | One, bolted to the vertical outer rim plate below the angle |
 | P09 Shoe Scissor | One, accepted reversed channel facing retained |
 | P10 Rim Scissors | One pair in the same scissor station |
 | P14 Double Pusher Bar | One; section cuts truncate portions outside the excerpt |
@@ -33,11 +33,17 @@ JT hardware comes from the existing TankLab factories: JT05/JT06/JT07 are 10 × 
 - `clip-solid.js` clips triangle polygons and caps closed intersection loops. Cuts are actual geometry, preserved in the exported GLB, rather than renderer-only clipping planes.
 - The inward 50 × 50 × 6 mm angle, 100 mm rim upstand, 25 mm angle lap and lower deck top 20 mm above the rim bottom are retained from the bare asset.
 
+## Level-barrier correction
+
+The main primary sheet spans horizontally at **+125 mm**, on the rim-angle top flat. A 40 mm shoe-side vertical return is retained for clamping; its bolt line is at **+145 mm**. The shoe top is approximately **+212.678 mm**. P04 and JT02 remain on the original rim-angle flat. There is no secondary seal.
+
+The existing scissor crossing and both end pivots translate together by 177.322 mm. Their relative spacing and all part shapes are preserved. The drawing resolves the mounting arrangement; it does not supply a scale-derived replacement for the accepted deck/rim-angle dimensions.
+
 ## Source and review limits
 
-`tanklab-provenance.json` records the source commit and original file hashes. `tanklab/` is a versioned snapshot of the existing reviewed part factories. Its only adaptation appends an exported single-bay entry point to `primary-seal.js`; original dimensions, pose calculations and fastener sets remain unchanged. The secondary module is a transitive import of the source factory but is never instantiated in this asset.
+`tanklab-provenance.json` records the source commit and original file hashes. `tanklab/` is a versioned snapshot of the existing reviewed part factories. Its source adaptation appends an exported single-bay entry point to `primary-seal.js`. The asset adapter then lowers the connected module rigidly to match the level-barrier correction; manufactured geometry, relative pivot positions and fastener sets remain unchanged. The secondary module is a transitive import of the source factory but is never instantiated in this asset.
 
-The current source has a P08 mounting row at +70 mm, an associated +260 mm mechanism lift, provisional spring deflection, P04 geometry and accessory details. These are retained review placements. No new elevation, immersion, strength or spring-load validation is asserted. Source shoe/barrier curvature follows the 15 m tank while the structural context remains the existing flat local section; the small off-centre curvature difference remains a rendering approximation. Full-tank clamp end closure remains unresolved in TankLab.
+The latest supplied `Mekseal Sample Drawing.pdf` is used for the hanging mechanism and rim-plate mounting arrangement. The drawing is marked not to scale. The old +70 mm P08 mounting row was a provisional placement and is superseded in this asset by the level-barrier requirement. The whole shoe/bracket/scissor/pusher module is lowered 177.322 mm, preserving all manufactured lengths and hole positions. P08 stays bolted to the outer rim plate on the rim-space side. Its bolt row is now approximately 107.322 mm below the upper deck; this is a derived review pose, not a dimension read from the schematic. P04 geometry and accessory details remain provisional. No new elevation, immersion, strength or spring-load validation is asserted. Source shoe/barrier curvature follows the 15 m tank while the structural context remains the existing flat local section; the small off-centre curvature difference remains a rendering approximation. Full-tank clamp end closure remains unresolved in TankLab.
 
 ## Verification
 
@@ -47,4 +53,4 @@ Run from the repository root:
 python assets/mekseal-1000-section/capture.py
 ```
 
-Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 17 assembly invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. This is geometry and rendering evidence, not manufacturing certification.
+Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 22 assembly invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. This is geometry and rendering evidence, not manufacturing certification.

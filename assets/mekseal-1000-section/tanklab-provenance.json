@@ -16,5 +16,12 @@
     "primary-hardware.js": "183487a03f4a3e7262393cd92ba9bad77f92344668b78ab1f2b31fb739214b2d",
     "hardware-solids.js": "71fb5d349fc1b4831a426b1499a8d17006fdcc37e8a40ad75009054cc9d0db9f"
   },
-  "adaptation": "primary-seal.js appends createSectionBay export; no upstream dimensions or poses changed. Secondary factory is a transitive dependency but is never instantiated."
+  "adaptation": "primary-seal.js appends createSectionBay export; no upstream dimensions or poses changed. Secondary factory is a transitive dependency but is never instantiated.",
+  "assetPoseCorrection": {
+    "referenceFile": "Mekseal Sample Drawing.pdf",
+    "referenceSha256": "d13ae28f5f1291fcd3862e54bab6bdd489521ef8da9a17fa5a54fa9675f3fccf",
+    "authority": "User correction: continuous primary seal level with rim-angle bolting; reference section establishes hanging bracket arrangement.",
+    "adapter": "seal-section.js lowers the entire manufactured module rigidly and rebuilds only the flexible fabric profile. Original snapshot files unchanged.",
+    "drawingScale": "Not to scale; placement derived from level fabric, not measured from drawing pixels."
+  }
 }

@@ -201,41 +201,921 @@
     ],
     "sectionWidth": 0.825,
     "sourceZOffset": 0.2875,
+    "alignment": {
+      "drawing": "Mekseal Sample Drawing.pdf / schematic section, not to scale",
+      "levelY": 0.125,
+      "moduleDrop": 0.17732233047033635,
+      "shoeClampBoltY": 0.145,
+      "sourceInterfaces": {
+        "shoeBracketUpperMount": {
+          "shoeHoleY": 0.2223223304703364,
+          "bracketHoleY": 0.2223223304703364
+        },
+        "shoeBracketLowerMount": {
+          "shoeHoleY": 0.14732233047033638,
+          "bracketHoleY": 0.1473223304703364,
+          "offset": 2.7755575615628914e-17,
+          "status": "P01 and P07 mounting axes aligned at 75 mm pitch; JT03 / JT04 M10 x 30 carriage bolts fitted"
+        },
+        "shoePivot": [
+          14.9662808,
+          0.1848223304703364,
+          0
+        ],
+        "rimPivot": [
+          14.750000000000002,
+          0.020000000000000007,
+          0
+        ],
+        "scissorCrossing": [
+          14.84125205219867,
+          -0.0725908363151104,
+          0
+        ],
+        "shoeScissorAngle": 25.90641711669645,
+        "shoeScissorChannelFacing": "Reversed 180 degrees about longitudinal pivot line; top / bottom retained",
+        "shoeScissorCrossingFromTopHole": 0.2861707990191886,
+        "shoeScissorCentreBore": "Assembly crossing bore added on actual JT07 axis; 10.5 mm review clearance for 10 mm pin",
+        "rimMountElevation": "Outer rim extension; JT08 row 70 mm above upper roof, 30 mm below rim top (review offset)",
+        "rimBracketMount": {
+          "surface": "Outer rim extension",
+          "topY": 0.1,
+          "holeY": 0.07,
+          "edgeOffset": 0.03,
+          "backFaceRadius": 14.72,
+          "standOff": 0,
+          "connectedModuleLift": 0.26
+        },
+        "p14InstalledAngle": 34.81403713673353,
+        "p16InstalledAngle": 32.75326810218394,
+        "springDeflection": "Illustrative only; free-state lengths and sheet widths preserved",
+        "accessories": "User Rev03 bolts and 10 x 130 clevis pins installed; two washers per fastener, hex nuts / cotter pins. Unspecified bushes / spacers deferred",
+        "pivotClearanceDiameter": 0.0105,
+        "hardware": {
+          "JT01": {
+            "type": "carriage",
+            "diameter": 0.005,
+            "length": 0.03
+          },
+          "JT02": {
+            "type": "hex",
+            "diameter": 0.01,
+            "length": 0.05
+          },
+          "JT03": {
+            "type": "carriage",
+            "diameter": 0.01,
+            "length": 0.03
+          },
+          "JT04": {
+            "type": "carriage",
+            "diameter": 0.01,
+            "length": 0.03
+          },
+          "JT05": {
+            "type": "clevis",
+            "diameter": 0.01,
+            "length": 0.13
+          },
+          "JT06": {
+            "type": "clevis",
+            "diameter": 0.01,
+            "length": 0.13
+          },
+          "JT07": {
+            "type": "clevis",
+            "diameter": 0.01,
+            "length": 0.13
+          },
+          "JT08": {
+            "type": "hex",
+            "diameter": 0.01,
+            "length": 0.045
+          },
+          "JT09": {
+            "type": "carriage",
+            "diameter": 0.01,
+            "length": 0.03
+          },
+          "JT13": {
+            "type": "hex",
+            "diameter": 0.01,
+            "length": 0.045
+          }
+        }
+      },
+      "poseRecords": [
+        {
+          "partId": "P01",
+          "jointId": null,
+          "station": null,
+          "previousY": -0.2026776695296636,
+          "currentY": -0.37999999999999995,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P07",
+          "jointId": null,
+          "station": 1,
+          "previousY": 0.1848223304703364,
+          "currentY": 0.007500000000000034,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P08",
+          "jointId": null,
+          "station": 1,
+          "previousY": -0.044999999999999984,
+          "currentY": -0.22232233047033634,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P09",
+          "jointId": null,
+          "station": 1,
+          "previousY": -0.020008711615231572,
+          "currentY": -0.19733104208556793,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P10",
+          "jointId": null,
+          "station": 1,
+          "previousY": -0.07259083631511067,
+          "currentY": -0.249913166785447,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P10",
+          "jointId": null,
+          "station": 1,
+          "previousY": -0.07259083631511067,
+          "currentY": -0.249913166785447,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P14",
+          "jointId": null,
+          "station": 1,
+          "previousY": -0.15,
+          "currentY": -0.3273223304703363,
+          "deltaY": -0.17732233047033633
+        },
+        {
+          "partId": null,
+          "jointId": "JT03",
+          "station": 1,
+          "previousY": 0.2223223304703364,
+          "currentY": 0.04500000000000004,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT04",
+          "station": 1,
+          "previousY": 0.14732233047033638,
+          "currentY": -0.02999999999999997,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT05",
+          "station": 1,
+          "previousY": 0.1848223304703364,
+          "currentY": 0.007500000000000034,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT06",
+          "station": 1,
+          "previousY": 0.020000000000000007,
+          "currentY": -0.15732233047033634,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT07",
+          "station": 1,
+          "previousY": -0.0725908363151104,
+          "currentY": -0.24991316678544676,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT08",
+          "station": 1,
+          "previousY": 0.07,
+          "currentY": -0.10732233047033635,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT08",
+          "station": 1,
+          "previousY": 0.07,
+          "currentY": -0.10732233047033635,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT09",
+          "station": 1,
+          "previousY": -0.15,
+          "currentY": -0.3273223304703363,
+          "deltaY": -0.17732233047033633
+        },
+        {
+          "partId": "P16",
+          "jointId": null,
+          "station": 1,
+          "previousY": -0.22,
+          "currentY": -0.3973223304703364,
+          "deltaY": -0.17732233047033638
+        },
+        {
+          "partId": null,
+          "jointId": "JT13",
+          "station": 1,
+          "previousY": 0.054999999999999966,
+          "currentY": -0.12232233047033639,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT13",
+          "station": 1,
+          "previousY": 0.054999999999999966,
+          "currentY": -0.12232233047033639,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P07",
+          "jointId": null,
+          "station": 2,
+          "previousY": 0.1848223304703364,
+          "currentY": 0.007500000000000034,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P08",
+          "jointId": null,
+          "station": 2,
+          "previousY": -0.044999999999999984,
+          "currentY": -0.22232233047033634,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P09",
+          "jointId": null,
+          "station": 2,
+          "previousY": -0.020008711615231572,
+          "currentY": -0.19733104208556793,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P10",
+          "jointId": null,
+          "station": 2,
+          "previousY": -0.07259083631511067,
+          "currentY": -0.249913166785447,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P10",
+          "jointId": null,
+          "station": 2,
+          "previousY": -0.07259083631511067,
+          "currentY": -0.249913166785447,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P14",
+          "jointId": null,
+          "station": 2,
+          "previousY": -0.15,
+          "currentY": -0.3273223304703363,
+          "deltaY": -0.17732233047033633
+        },
+        {
+          "partId": null,
+          "jointId": "JT03",
+          "station": 2,
+          "previousY": 0.2223223304703364,
+          "currentY": 0.04500000000000004,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT04",
+          "station": 2,
+          "previousY": 0.14732233047033638,
+          "currentY": -0.02999999999999997,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT05",
+          "station": 2,
+          "previousY": 0.1848223304703364,
+          "currentY": 0.007500000000000034,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT06",
+          "station": 2,
+          "previousY": 0.020000000000000007,
+          "currentY": -0.15732233047033634,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT07",
+          "station": 2,
+          "previousY": -0.0725908363151104,
+          "currentY": -0.24991316678544676,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT08",
+          "station": 2,
+          "previousY": 0.07,
+          "currentY": -0.10732233047033635,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT08",
+          "station": 2,
+          "previousY": 0.07,
+          "currentY": -0.10732233047033635,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT09",
+          "station": 2,
+          "previousY": -0.15,
+          "currentY": -0.3273223304703363,
+          "deltaY": -0.17732233047033633
+        },
+        {
+          "partId": "P16",
+          "jointId": null,
+          "station": 2,
+          "previousY": -0.22,
+          "currentY": -0.3973223304703364,
+          "deltaY": -0.17732233047033638
+        },
+        {
+          "partId": null,
+          "jointId": "JT13",
+          "station": 2,
+          "previousY": 0.054999999999999966,
+          "currentY": -0.12232233047033639,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT13",
+          "station": 2,
+          "previousY": 0.054999999999999966,
+          "currentY": -0.12232233047033639,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P07",
+          "jointId": null,
+          "station": 3,
+          "previousY": 0.1848223304703364,
+          "currentY": 0.007500000000000034,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P08",
+          "jointId": null,
+          "station": 3,
+          "previousY": -0.044999999999999984,
+          "currentY": -0.22232233047033634,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P09",
+          "jointId": null,
+          "station": 3,
+          "previousY": -0.020008711615231572,
+          "currentY": -0.19733104208556793,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P10",
+          "jointId": null,
+          "station": 3,
+          "previousY": -0.07259083631511067,
+          "currentY": -0.249913166785447,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P10",
+          "jointId": null,
+          "station": 3,
+          "previousY": -0.07259083631511067,
+          "currentY": -0.249913166785447,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P14",
+          "jointId": null,
+          "station": 3,
+          "previousY": -0.15,
+          "currentY": -0.3273223304703363,
+          "deltaY": -0.17732233047033633
+        },
+        {
+          "partId": null,
+          "jointId": "JT03",
+          "station": 3,
+          "previousY": 0.2223223304703364,
+          "currentY": 0.04500000000000004,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT04",
+          "station": 3,
+          "previousY": 0.14732233047033638,
+          "currentY": -0.02999999999999997,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT05",
+          "station": 3,
+          "previousY": 0.1848223304703364,
+          "currentY": 0.007500000000000034,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT06",
+          "station": 3,
+          "previousY": 0.020000000000000007,
+          "currentY": -0.15732233047033634,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT07",
+          "station": 3,
+          "previousY": -0.0725908363151104,
+          "currentY": -0.24991316678544676,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT08",
+          "station": 3,
+          "previousY": 0.07,
+          "currentY": -0.10732233047033635,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT08",
+          "station": 3,
+          "previousY": 0.07,
+          "currentY": -0.10732233047033635,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT09",
+          "station": 3,
+          "previousY": -0.15,
+          "currentY": -0.3273223304703363,
+          "deltaY": -0.17732233047033633
+        },
+        {
+          "partId": "P16",
+          "jointId": null,
+          "station": 3,
+          "previousY": -0.22,
+          "currentY": -0.3973223304703364,
+          "deltaY": -0.17732233047033638
+        },
+        {
+          "partId": null,
+          "jointId": "JT13",
+          "station": 3,
+          "previousY": 0.054999999999999966,
+          "currentY": -0.12232233047033639,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT13",
+          "station": 3,
+          "previousY": 0.054999999999999966,
+          "currentY": -0.12232233047033639,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P03",
+          "jointId": null,
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P03",
+          "jointId": null,
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P03",
+          "jointId": null,
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P03",
+          "jointId": null,
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P03",
+          "jointId": null,
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P03",
+          "jointId": null,
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P03",
+          "jointId": null,
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P03",
+          "jointId": null,
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P03",
+          "jointId": null,
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P03",
+          "jointId": null,
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": "P03",
+          "jointId": null,
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        },
+        {
+          "partId": null,
+          "jointId": "JT01",
+          "station": null,
+          "previousY": 0.32232233047033637,
+          "currentY": 0.14500000000000002,
+          "deltaY": -0.17732233047033635
+        }
+      ],
+      "fabricProfile": [
+        [
+          14.66,
+          0.125
+        ],
+        [
+          14.71,
+          0.125
+        ],
+        [
+          14.724164040000002,
+          0.125
+        ],
+        [
+          14.73832808,
+          0.125
+        ],
+        [
+          14.752492120000001,
+          0.125
+        ],
+        [
+          14.76665616,
+          0.125
+        ],
+        [
+          14.7808202,
+          0.125
+        ],
+        [
+          14.79498424,
+          0.125
+        ],
+        [
+          14.80914828,
+          0.125
+        ],
+        [
+          14.82331232,
+          0.125
+        ],
+        [
+          14.83747636,
+          0.125
+        ],
+        [
+          14.8516404,
+          0.125
+        ],
+        [
+          14.86580444,
+          0.125
+        ],
+        [
+          14.87996848,
+          0.125
+        ],
+        [
+          14.89413252,
+          0.125
+        ],
+        [
+          14.90829656,
+          0.125
+        ],
+        [
+          14.922460599999999,
+          0.125
+        ],
+        [
+          14.93662464,
+          0.125
+        ],
+        [
+          14.950788679999999,
+          0.125
+        ],
+        [
+          14.96495272,
+          0.125
+        ],
+        [
+          14.979116759999998,
+          0.125
+        ],
+        [
+          14.993280799999999,
+          0.125
+        ],
+        [
+          14.993280799999999,
+          0.165
+        ]
+      ]
+    },
     "interfaces": {
       "shoeBracketUpperMount": {
-        "shoeHoleY": 0.2223223304703364,
-        "bracketHoleY": 0.2223223304703364
+        "shoeHoleY": 0.04500000000000004,
+        "bracketHoleY": 0.04500000000000004
       },
       "shoeBracketLowerMount": {
-        "shoeHoleY": 0.14732233047033638,
-        "bracketHoleY": 0.1473223304703364,
+        "shoeHoleY": -0.02999999999999997,
+        "bracketHoleY": -0.029999999999999943,
         "offset": 2.7755575615628914e-17,
         "status": "P01 and P07 mounting axes aligned at 75 mm pitch; JT03 / JT04 M10 x 30 carriage bolts fitted"
       },
       "shoePivot": [
         14.9662808,
-        0.1848223304703364,
+        0.007500000000000034,
         0
       ],
       "rimPivot": [
         14.750000000000002,
-        0.020000000000000007,
+        -0.15732233047033634,
         0
       ],
       "scissorCrossing": [
         14.84125205219867,
-        -0.0725908363151104,
+        -0.24991316678544676,
         0
       ],
       "shoeScissorAngle": 25.90641711669645,
       "shoeScissorChannelFacing": "Reversed 180 degrees about longitudinal pivot line; top / bottom retained",
       "shoeScissorCrossingFromTopHole": 0.2861707990191886,
       "shoeScissorCentreBore": "Assembly crossing bore added on actual JT07 axis; 10.5 mm review clearance for 10 mm pin",
-      "rimMountElevation": "Outer rim extension; JT08 row 70 mm above upper roof, 30 mm below rim top (review offset)",
+      "rimMountElevation": "Outer rim plate beneath rim angle, following the reference arrangement; pose derived from the level barrier datum.",
       "rimBracketMount": {
         "surface": "Outer rim extension",
-        "topY": 0.1,
-        "holeY": 0.07,
+        "topY": -0.07732233047033635,
+        "holeY": -0.10732233047033635,
         "edgeOffset": 0.03,
         "backFaceRadius": 14.72,
         "standOff": 0,
@@ -315,7 +1195,7 @@
     },
     "cutaway": "Front primary fabric cropped at Z=100 mm; all solids cropped at \u00b1412.5 mm; section geometry is baked and exported",
     "reviewNotes": [
-      "TankLab installed poses and spring deflections retained; not a strength or seal-performance calculation.",
+      "Mechanism lowered rigidly to level the barrier, using the reference mounting arrangement; source part dimensions, pivot spacing and provisional spring deflections retained. Exact elevation is derived, not measured from the not-to-scale drawing.",
       "P04 standalone 30 \u00d7 3 mm clamp remains illustrative.",
       "Current shell/roof section is flat; seal keeps the source 15 m installed curvature, giving a small local section approximation.",
       "P16 is the adjacent between-station pusher, not moved onto the scissor axis."
@@ -329,10 +1209,10 @@
       "jointId": null,
       "bounds": [
         -0.2787916362285614,
-        -0.7953553199768066,
+        -0.9726776480674744,
         -0.4124999940395355,
         -0.24357540905475616,
-        0.38999998569488525,
+        0.21267765760421753,
         0.4124999940395355
       ],
       "vertices": 54264,
@@ -349,10 +1229,10 @@
       "jointId": null,
       "bounds": [
         -0.27628079056739807,
-        0.10482233017683029,
+        -0.07249999791383743,
         0.23250000178813934,
         -0.2262807935476303,
-        0.2648223340511322,
+        0.08749999850988388,
         0.3425000011920929
       ],
       "vertices": 4860,
@@ -369,10 +1249,10 @@
       "jointId": null,
       "bounds": [
         -0.05000000074505806,
-        -0.1899999976158142,
+        -0.36732232570648193,
         0.23250000178813934,
         6.735557192910056e-18,
-        0.09999999403953552,
+        -0.0773223340511322,
         0.3425000011920929
       ],
       "vertices": 8016,
@@ -389,10 +1269,10 @@
       "jointId": null,
       "bounds": [
         -0.2663269639015198,
-        -0.28876161575317383,
+        -0.46608394384384155,
         0.24249999225139618,
         -0.017591223120689392,
-        0.20486849546432495,
+        0.027546171098947525,
         0.33250001072883606
       ],
       "vertices": 5124,
@@ -409,10 +1289,10 @@
       "jointId": null,
       "bounds": [
         -0.24078762531280518,
-        -0.1934652030467987,
+        -0.37078753113746643,
         0.34450000524520874,
         -0.0017164747696369886,
-        0.04828352481126785,
+        -0.12903881072998047,
         0.3544999957084656
       ],
       "vertices": 1650,
@@ -429,10 +1309,10 @@
       "jointId": null,
       "bounds": [
         -0.24078762531280518,
-        -0.1934652030467987,
+        -0.37078753113746643,
         0.22050000727176666,
         -0.0017164747696369886,
-        0.04828352481126785,
+        -0.12903881072998047,
         0.2304999977350235
       ],
       "vertices": 1650,
@@ -449,10 +1329,10 @@
       "jointId": null,
       "bounds": [
         -0.2687116265296936,
-        -0.20000000298023224,
+        -0.37732234597206116,
         -0.18195420503616333,
         -0.010200000368058681,
-        -0.10000000149011612,
+        -0.27732232213020325,
         0.4124999940395355
       ],
       "vertices": 1728,
@@ -469,10 +1349,10 @@
       "jointId": "JT03",
       "bounds": [
         -0.27950000762939453,
-        0.21352507174015045,
+        0.03620273619890213,
         0.27869999408721924,
         -0.24449999630451202,
-        0.23111958801746368,
+        0.05379726365208626,
         0.2962999939918518
       ],
       "vertices": 9900,
@@ -489,10 +1369,10 @@
       "jointId": "JT03",
       "bounds": [
         -0.2745000123977661,
-        0.21232543885707855,
+        0.03500310704112053,
         0.2775000035762787,
         -0.27250000834465027,
-        0.23231922090053558,
+        0.05499689280986786,
         0.29750001430511475
       ],
       "vertices": 3024,
@@ -509,10 +1389,10 @@
       "jointId": "JT03",
       "bounds": [
         -0.26728078722953796,
-        0.21232543885707855,
+        0.03500310704112053,
         0.2775000035762787,
         -0.2652808129787445,
-        0.23231922090053558,
+        0.05499689280986786,
         0.29750001430511475
       ],
       "vertices": 3024,
@@ -529,10 +1409,10 @@
       "jointId": "JT03",
       "bounds": [
         -0.2652808129787445,
-        0.21382233500480652,
+        0.0364999994635582,
         0.2776850461959839,
         -0.25728079676628113,
-        0.23082232475280762,
+        0.05350000038743019,
         0.29731494188308716
       ],
       "vertices": 1584,
@@ -549,10 +1429,10 @@
       "jointId": "JT04",
       "bounds": [
         -0.27950000762939453,
-        0.1385250687599182,
+        -0.03879726305603981,
         0.27869999408721924,
         -0.24449999630451202,
-        0.15611959993839264,
+        -0.021202735602855682,
         0.2962999939918518
       ],
       "vertices": 9900,
@@ -569,10 +1449,10 @@
       "jointId": "JT04",
       "bounds": [
         -0.2745000123977661,
-        0.1373254358768463,
+        -0.03999689221382141,
         0.2775000035762787,
         -0.27250000834465027,
-        0.15731921792030334,
+        -0.02000310830771923,
         0.29750001430511475
       ],
       "vertices": 3024,
@@ -589,10 +1469,10 @@
       "jointId": "JT04",
       "bounds": [
         -0.26728078722953796,
-        0.1373254358768463,
+        -0.03999689221382141,
         0.2775000035762787,
         -0.2652808129787445,
-        0.15731921792030334,
+        -0.02000310830771923,
         0.29750001430511475
       ],
       "vertices": 3024,
@@ -609,10 +1489,10 @@
       "jointId": "JT04",
       "bounds": [
         -0.2652808129787445,
-        0.13882233202457428,
+        -0.03849999979138374,
         0.2776850461959839,
         -0.25728079676628113,
-        0.15582233667373657,
+        -0.02149999886751175,
         0.29731494188308716
       ],
       "vertices": 1584,
@@ -629,10 +1509,10 @@
       "jointId": "JT05",
       "bounds": [
         -0.25428080558776855,
-        0.17682482302188873,
+        -0.0004975128103978932,
         0.2150000035762787,
         -0.23828080296516418,
-        0.19281984865665436,
+        0.015497513115406036,
         0.3490000069141388
       ],
       "vertices": 5040,
@@ -649,10 +1529,10 @@
       "jointId": "JT05",
       "bounds": [
         -0.2612808048725128,
-        0.16982699930667877,
+        -0.007495338562875986,
         0.3425000011920929,
         -0.23128080368041992,
-        0.19981767237186432,
+        0.022495338693261147,
         0.3449999988079071
       ],
       "vertices": 3024,
@@ -669,10 +1549,10 @@
       "jointId": "JT05",
       "bounds": [
         -0.2612808048725128,
-        0.16982699930667877,
+        -0.007495338562875986,
         0.23000000417232513,
         -0.23128080368041992,
-        0.19981767237186432,
+        0.022495338693261147,
         0.23250000178813934
       ],
       "vertices": 3024,
@@ -689,10 +1569,10 @@
       "jointId": "JT05",
       "bounds": [
         -0.2567742168903351,
-        0.18036389350891113,
+        0.0030415665823966265,
         0.2184000015258789,
         -0.23503617942333221,
-        0.1887529343366623,
+        0.011430605314671993,
         0.21960000693798065
       ],
       "vertices": 2340,
@@ -709,10 +1589,10 @@
       "jointId": "JT06",
       "bounds": [
         -0.03799999877810478,
-        0.012002486735582352,
+        -0.16531984508037567,
         0.21900001168251038,
         -0.02199999988079071,
-        0.027997512370347977,
+        -0.14932481944561005,
         0.3530000150203705
       ],
       "vertices": 5040,
@@ -729,10 +1609,10 @@
       "jointId": "JT06",
       "bounds": [
         -0.044999998062849045,
-        0.005004661623388529,
+        -0.17231766879558563,
         0.3465000092983246,
         -0.015000000596046448,
-        0.034995339810848236,
+        -0.14232699573040009,
         0.3490000069141388
       ],
       "vertices": 3024,
@@ -749,10 +1629,10 @@
       "jointId": "JT06",
       "bounds": [
         -0.044999998062849045,
-        0.005004661623388529,
+        -0.17231766879558563,
         0.22599999606609344,
         -0.015000000596046448,
-        0.034995339810848236,
+        -0.14232699573040009,
         0.22849999368190765
       ],
       "vertices": 3024,
@@ -769,10 +1649,10 @@
       "jointId": "JT06",
       "bounds": [
         -0.040493421256542206,
-        0.015541566535830498,
+        -0.16178075969219208,
         0.2223999947309494,
         -0.01875538006424904,
-        0.023930605500936508,
+        -0.15339171886444092,
         0.22360000014305115
       ],
       "vertices": 2340,
@@ -789,10 +1669,10 @@
       "jointId": "JT07",
       "bounds": [
         -0.12925204634666443,
-        -0.08058834820985794,
+        -0.25791066884994507,
         0.21900001168251038,
         -0.11325205117464066,
-        -0.06459332257509232,
+        -0.24191565811634064,
         0.3530000150203705
       ],
       "vertices": 5040,
@@ -809,10 +1689,10 @@
       "jointId": "JT07",
       "bounds": [
         -0.1362520456314087,
-        -0.0875861719250679,
+        -0.26490849256515503,
         0.3465000092983246,
         -0.10625205188989639,
-        -0.057595498859882355,
+        -0.23491783440113068,
         0.3490000069141388
       ],
       "vertices": 3024,
@@ -829,10 +1709,10 @@
       "jointId": "JT07",
       "bounds": [
         -0.1362520456314087,
-        -0.0875861719250679,
+        -0.26490849256515503,
         0.22599999606609344,
         -0.10625205188989639,
-        -0.057595498859882355,
+        -0.23491783440113068,
         0.22849999368190765
       ],
       "vertices": 3024,
@@ -849,10 +1729,10 @@
       "jointId": "JT07",
       "bounds": [
         -0.13174547255039215,
-        -0.07704927027225494,
+        -0.25437161326408386,
         0.2223999947309494,
         -0.11000743508338928,
-        -0.06866022944450378,
+        -0.2459825575351715,
         0.22360000014305115
       ],
       "vertices": 2340,
@@ -869,10 +1749,10 @@
       "jointId": "JT08",
       "bounds": [
         -0.010400000028312206,
-        0.06149999797344208,
+        -0.11582233011722565,
         0.30268505215644836,
         0.04100000113248825,
-        0.07850000262260437,
+        -0.09882233291864395,
         0.32231494784355164
       ],
       "vertices": 1572,
@@ -889,10 +1769,10 @@
       "jointId": "JT08",
       "bounds": [
         -0.004000000189989805,
-        0.06000310927629471,
+        -0.11731921881437302,
         0.30250000953674316,
         -0.001999999862164259,
-        0.07999689131975174,
+        -0.09732543677091599,
         0.32249999046325684
       ],
       "vertices": 3024,
@@ -909,10 +1789,10 @@
       "jointId": "JT08",
       "bounds": [
         0.009999999776482582,
-        0.06000310927629471,
+        -0.11731921881437302,
         0.30250000953674316,
         0.012000000104308128,
-        0.07999689131975174,
+        -0.09732543677091599,
         0.32249999046325684
       ],
       "vertices": 3024,
@@ -929,10 +1809,10 @@
       "jointId": "JT08",
       "bounds": [
         0.012000000104308128,
-        0.06149999797344208,
+        -0.11582233011722565,
         0.30268505215644836,
         0.019999999552965164,
-        0.07850000262260437,
+        -0.09882233291864395,
         0.32231494784355164
       ],
       "vertices": 1584,
@@ -949,10 +1829,10 @@
       "jointId": "JT08",
       "bounds": [
         -0.010400000028312206,
-        0.06149999797344208,
+        -0.11582233011722565,
         0.2526850402355194,
         0.04100000113248825,
-        0.07850000262260437,
+        -0.09882233291864395,
         0.27231496572494507
       ],
       "vertices": 1572,
@@ -969,10 +1849,10 @@
       "jointId": "JT08",
       "bounds": [
         -0.004000000189989805,
-        0.06000310927629471,
+        -0.11731921881437302,
         0.2524999976158142,
         -0.001999999862164259,
-        0.07999689131975174,
+        -0.09732543677091599,
         0.27250000834465027
       ],
       "vertices": 3024,
@@ -989,10 +1869,10 @@
       "jointId": "JT08",
       "bounds": [
         0.009999999776482582,
-        0.06000310927629471,
+        -0.11731921881437302,
         0.2524999976158142,
         0.012000000104308128,
-        0.07999689131975174,
+        -0.09732543677091599,
         0.27250000834465027
       ],
       "vertices": 3024,
@@ -1009,10 +1889,10 @@
       "jointId": "JT08",
       "bounds": [
         0.012000000104308128,
-        0.06149999797344208,
+        -0.11582233011722565,
         0.2526850402355194,
         0.019999999552965164,
-        0.07850000262260437,
+        -0.09882233291864395,
         0.27231496572494507
       ],
       "vertices": 1584,
@@ -1029,10 +1909,10 @@
       "jointId": "JT09",
       "bounds": [
         -0.02579999901354313,
-        -0.1587972640991211,
+        -0.3361195921897888,
         0.27869999408721924,
         0.009199999272823334,
-        -0.14120273292064667,
+        -0.3185250759124756,
         0.2962999939918518
       ],
       "vertices": 9900,
@@ -1049,10 +1929,10 @@
       "jointId": "JT09",
       "bounds": [
         -0.020800000056624413,
-        -0.159996896982193,
+        -0.3373192250728607,
         0.2775000035762787,
         -0.018799999728798866,
-        -0.14000311493873596,
+        -0.3173254430294037,
         0.29750001430511475
       ],
       "vertices": 3024,
@@ -1069,10 +1949,10 @@
       "jointId": "JT09",
       "bounds": [
         -0.007000000216066837,
-        -0.159996896982193,
+        -0.3373192250728607,
         0.2775000035762787,
         -0.004999999888241291,
-        -0.14000311493873596,
+        -0.3173254430294037,
         0.29750001430511475
       ],
       "vertices": 3024,
@@ -1089,10 +1969,10 @@
       "jointId": "JT09",
       "bounds": [
         -0.004999999888241291,
-        -0.15850000083446503,
+        -0.33582234382629395,
         0.2776850461959839,
         0.0030000004917383194,
-        -0.14149999618530273,
+        -0.31882232427597046,
         0.29731494188308716
       ],
       "vertices": 1584,
@@ -1109,10 +1989,10 @@
       "jointId": null,
       "bounds": [
         -0.26806119084358215,
-        -0.4272681176662445,
+        -0.6045904755592346,
         -0.37215572595596313,
         0.014072151854634285,
-        0.08000001311302185,
+        -0.09732231497764587,
         -0.1917097270488739
       ],
       "vertices": 5124,
@@ -1129,10 +2009,10 @@
       "jointId": "JT13",
       "bounds": [
         0.002361955353990197,
-        0.04650000110268593,
+        -0.1308223307132721,
         -0.33680152893066406,
         0.054291982203722,
-        0.06350000202655792,
+        -0.1138223335146904,
         -0.3169407844543457
       ],
       "vertices": 1572,
@@ -1149,10 +2029,10 @@
       "jointId": "JT13",
       "bounds": [
         0.008750161156058311,
-        0.04500310868024826,
+        -0.13231922686100006,
         -0.336741179227829,
         0.011515196412801743,
-        0.06499689072370529,
+        -0.11232543736696243,
         -0.3166792094707489
       ],
       "vertices": 3024,
@@ -1169,10 +2049,10 @@
       "jointId": "JT13",
       "bounds": [
         0.022340169176459312,
-        0.04500310868024826,
+        -0.13231922686100006,
         -0.3362199366092682,
         0.025105204433202744,
-        0.06499689072370529,
+        -0.11232543736696243,
         -0.3161579966545105
       ],
       "vertices": 3024,
@@ -1189,10 +2069,10 @@
       "jointId": "JT13",
       "bounds": [
         0.024345792829990387,
-        0.04650000110268593,
+        -0.1308223307132721,
         -0.3359583914279938,
         0.033092234283685684,
-        0.06350000202655792,
+        -0.1138223335146904,
         -0.31603628396987915
       ],
       "vertices": 1584,
@@ -1209,10 +2089,10 @@
       "jointId": "JT13",
       "bounds": [
         -0.001470566843636334,
-        0.04650000110268593,
+        -0.1308223307132721,
         -0.2368750125169754,
         0.05045945942401886,
-        0.06350000202655792,
+        -0.1138223335146904,
         -0.21701423823833466
       ],
       "vertices": 1572,
@@ -1229,10 +2109,10 @@
       "jointId": "JT13",
       "bounds": [
         0.004917639307677746,
-        0.04500310868024826,
+        -0.13231922686100006,
         -0.23681463301181793,
         0.007682674564421177,
-        0.06499689072370529,
+        -0.11232543736696243,
         -0.21675267815589905
       ],
       "vertices": 3024,
@@ -1249,10 +2129,10 @@
       "jointId": "JT13",
       "bounds": [
         0.01850764825940132,
-        0.04500310868024826,
+        -0.13231922686100006,
         -0.23629342019557953,
         0.021272683516144753,
-        0.06499689072370529,
+        -0.11232543736696243,
         -0.21623145043849945
       ],
       "vertices": 3024,
@@ -1269,10 +2149,10 @@
       "jointId": "JT13",
       "bounds": [
         0.020513270050287247,
-        0.04650000110268593,
+        -0.1308223307132721,
         -0.23603186011314392,
         0.029259713366627693,
-        0.06350000202655792,
+        -0.1138223335146904,
         -0.2161097675561905
       ],
       "vertices": 1584,
@@ -1292,10 +2172,10 @@
         0.125,
         -0.4124999940395355,
         0.07673139870166779,
-        0.34232231974601746,
+        0.16500000655651093,
         0.10000000149011612
       ],
-      "vertices": 5208,
+      "vertices": 5202,
       "finite": true,
       "scale": [
         1,
@@ -1309,10 +2189,10 @@
       "jointId": null,
       "bounds": [
         -0.2721400260925293,
-        0.3023223280906677,
+        0.125,
         0.2225314825773239,
         -0.2611904442310333,
-        0.34232231974601746,
+        0.16500000655651093,
         0.4124999940395355
       ],
       "vertices": 2895,
@@ -1329,10 +2209,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.2782999873161316,
-        0.31772375106811523,
+        0.1404014229774475,
         0.28290000557899475,
         -0.24549999833106995,
-        0.32692089676856995,
+        0.14959856867790222,
         0.2921000123023987
       ],
       "vertices": 10446,
@@ -1349,10 +2229,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.27549999952316284,
-        0.3173238933086395,
+        0.1400015503168106,
         0.2824999988079071,
         -0.2745000123977661,
-        0.32732078433036804,
+        0.14999844133853912,
         0.29249998927116394
       ],
       "vertices": 3024,
@@ -1369,10 +2249,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.26228079199790955,
-        0.3173238933086395,
+        0.1400015503168106,
         0.2824999988079071,
         -0.2612808048725128,
-        0.32732078433036804,
+        0.14999844133853912,
         0.29249998927116394
       ],
       "vertices": 3024,
@@ -1389,10 +2269,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.2612808048725128,
-        0.3183223307132721,
+        0.14100000262260437,
         0.2828812003135681,
         -0.25728079676628113,
-        0.3263223171234131,
+        0.14900000393390656,
         0.29211878776550293
       ],
       "vertices": 1584,
@@ -1409,10 +2289,10 @@
       "jointId": null,
       "bounds": [
         -0.27204006910324097,
-        0.3023223280906677,
+        0.125,
         -0.07728832960128784,
         -0.2578451335430145,
-        0.34232231974601746,
+        0.16500000655651093,
         0.20259803533554077
       ],
       "vertices": 3228,
@@ -1429,10 +2309,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.2775500416755676,
-        0.31772375106811523,
+        0.1404014229774475,
         0.13294273614883423,
         -0.24472668766975403,
-        0.32692089676856995,
+        0.14959856867790222,
         0.14214226603507996
       ],
       "vertices": 10446,
@@ -1449,10 +2329,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.274800181388855,
-        0.3173238933086395,
+        0.1400015503168106,
         0.13254274427890778,
         -0.2737002372741699,
-        0.32732078433036804,
+        0.14999844133853912,
         0.14255225658416748
       ],
       "vertices": 3024,
@@ -1469,10 +2349,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.2615816295146942,
-        0.3173238933086395,
+        0.1400015503168106,
         0.1326749473810196,
         -0.26048168540000916,
-        0.32732078433036804,
+        0.14999844133853912,
         0.1426844447851181
       ],
       "vertices": 3024,
@@ -1489,10 +2369,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.26057788729667664,
-        0.3183223307132721,
+        0.14100000262260437,
         0.1330661177635193,
         -0.2564857006072998,
-        0.3263223171234131,
+        0.14900000393390656,
         0.14234326779842377
       ],
       "vertices": 1584,
@@ -1509,10 +2389,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.2753002345561981,
-        0.31772375106811523,
+        0.1404014229774475,
         -0.016999082639813423,
         -0.2424568086862564,
-        0.32692089676856995,
+        0.14959856867790222,
         -0.00780092179775238
       ],
       "vertices": 10446,
@@ -1529,10 +2409,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.27260079979896545,
-        0.3173238933086395,
+        0.1400015503168106,
         -0.017399001866579056,
         -0.2714010179042816,
-        0.32732078433036804,
+        0.14999844133853912,
         -0.00738100241869688
       ],
       "vertices": 3024,
@@ -1549,10 +2429,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.25938424468040466,
-        0.3173238933086395,
+        0.1400015503168106,
         -0.01713462732732296,
         -0.25818443298339844,
-        0.32732078433036804,
+        0.14999844133853912,
         -0.007116627413779497
       ],
       "vertices": 3024,
@@ -1569,10 +2449,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.258376806974411,
-        0.3183223307132721,
+        0.14100000262260437,
         -0.016733504831790924,
         -0.25419285893440247,
-        0.3263223171234131,
+        0.14900000393390656,
         -0.0074177514761686325
       ],
       "vertices": 1584,
@@ -1589,10 +2469,10 @@
       "jointId": null,
       "bounds": [
         -0.2673424482345581,
-        0.3023223280906677,
+        0.125,
         -0.37696221470832825,
         -0.2475588172674179,
-        0.34232231974601746,
+        0.16500000655651093,
         -0.09701580554246902
       ],
       "vertices": 3228,
@@ -1609,10 +2489,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.27155083417892456,
-        0.31772375106811523,
+        0.1404014229774475,
         -0.16691043972969055,
         -0.238690584897995,
-        0.32692089676856995,
+        0.14959856867790222,
         -0.1577145755290985
       ],
       "vertices": 10446,
@@ -1629,10 +2509,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.268902063369751,
-        0.3173238933086395,
+        0.1400015503168106,
         -0.16731026768684387,
         -0.2676025629043579,
-        0.32732078433036804,
+        0.14999844133853912,
         -0.15728476643562317
       ],
       "vertices": 3024,
@@ -1649,10 +2529,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.2556888163089752,
-        0.3173238933086395,
+        0.1400015503168106,
         -0.1669137328863144,
         -0.25438928604125977,
-        0.32732078433036804,
+        0.14999844133853912,
         -0.1568882316350937
       ],
       "vertices": 3024,
@@ -1669,10 +2549,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.25467783212661743,
-        0.3183223307132721,
+        0.14100000262260437,
         -0.1665027141571045,
         -0.2504025399684906,
-        0.3263223171234131,
+        0.14900000393390656,
         -0.1571492701768875
       ],
       "vertices": 1584,
@@ -1689,10 +2569,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.26630422472953796,
-        0.31772375106811523,
+        0.1404014229774475,
         -0.3167763650417328,
         -0.23342841863632202,
-        0.32692089676856995,
+        0.14959856867790222,
         -0.3075837194919586
       ],
       "vertices": 10446,
@@ -1709,10 +2589,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.2637043595314026,
-        0.3173238933086395,
+        0.1400015503168106,
         -0.31717604398727417,
         -0.26230525970458984,
-        0.32732078433036804,
+        0.14999844133853912,
         -0.30714404582977295
       ],
       "vertices": 3024,
@@ -1729,10 +2609,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.2504957318305969,
-        0.3173238933086395,
+        0.1400015503168106,
         -0.31664738059043884,
         -0.24909661710262299,
-        0.32732078433036804,
+        0.14999844133853912,
         -0.30661541223526
       ],
       "vertices": 3024,
@@ -1749,10 +2629,10 @@
       "jointId": "JT01",
       "bounds": [
         -0.24948129057884216,
-        0.3183223307132721,
+        0.14100000262260437,
         -0.3162265121936798,
         -0.24511507153511047,
-        0.3263223171234131,
+        0.14900000393390656,
         -0.30683633685112
       ],
       "vertices": 1584,
@@ -1769,10 +2649,10 @@
       "jointId": null,
       "bounds": [
         -0.2566497027873993,
-        0.3023223280906677,
+        0.125,
         -0.4124999940395355,
         -0.24577786028385162,
-        0.34232231974601746,
+        0.16500000655651093,
         -0.39647582173347473
       ],
       "vertices": 987,
@@ -2220,11 +3100,16 @@
     "unscaled": true,
     "threeClevisSets": true,
     "clevis10x130": true,
-    "rimMount70": true,
+    "rimMountFollowsLoweredModule": true,
+    "levelFabricSpan": true,
+    "moduleDrop177": true,
+    "rigidModuleTranslation": true,
+    "pivotDistancesRetained": true,
+    "mechanismBelowBarrier": true,
     "shoeBracketPitch75": true
   },
   "glb": {
-    "bytes": 9316924,
+    "bytes": 9331288,
     "meshCount": 99,
     "nodes": 135
   },
