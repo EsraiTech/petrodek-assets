@@ -2,6 +2,12 @@
 
 Reusable, dimensioned Three.js visual assets for Petrodek Systems. This repository is separate from the TankLab application and its publishing repository.
 
+## Mekseal 1000 primary-seal cut section
+
+[Render](assets/mekseal-1000-section/Mekseal-1000-Primary-Section.png) · [Scissor close-up](assets/mekseal-1000-section/Scissor-Assembly-Detail.png) · [Interactive scene](assets/mekseal-1000-section/index.html) · [Assembly notes](assets/mekseal-1000-section/README.md)
+
+One middle scissor station from the three-scissors-per-shoe design, installed on the existing 825 mm double-deck section. Real cropped geometry, primary fabric cut-away control, no secondary seal.
+
 ## Bare double-deck roof section
 
 ![Three.js roof section](assets/ddfr-rim-section/TankLab-Bare-DDFR-Section.png)

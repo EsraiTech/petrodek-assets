@@ -1,0 +1,2232 @@
+{
+  "metadata": {
+    "product": "Mekseal 1000",
+    "designScissorsPerFullShoe": 3,
+    "displayedScissorStations": 1,
+    "sourceStation": 2,
+    "secondarySealInstalled": false,
+    "partCounts": {
+      "P01": 1,
+      "P07": 1,
+      "P08": 1,
+      "P09": 1,
+      "P10": 2,
+      "P14": 1,
+      "P16": 1,
+      "P02": 1,
+      "P03": 4,
+      "P04": 1
+    },
+    "jointRecords": [
+      {
+        "jointId": "JT03",
+        "station": 2,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.03,
+        "type": "carriage"
+      },
+      {
+        "jointId": "JT04",
+        "station": 2,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.03,
+        "type": "carriage"
+      },
+      {
+        "jointId": "JT05",
+        "station": 2,
+        "washerCount": 2,
+        "cotterCount": 1,
+        "nutCount": 0,
+        "length": 0.13,
+        "type": "clevis"
+      },
+      {
+        "jointId": "JT06",
+        "station": 2,
+        "washerCount": 2,
+        "cotterCount": 1,
+        "nutCount": 0,
+        "length": 0.13,
+        "type": "clevis"
+      },
+      {
+        "jointId": "JT07",
+        "station": 2,
+        "washerCount": 2,
+        "cotterCount": 1,
+        "nutCount": 0,
+        "length": 0.13,
+        "type": "clevis"
+      },
+      {
+        "jointId": "JT08",
+        "station": 2,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.045,
+        "type": "hex"
+      },
+      {
+        "jointId": "JT08",
+        "station": 2,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.045,
+        "type": "hex"
+      },
+      {
+        "jointId": "JT09",
+        "station": 2,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.03,
+        "type": "carriage"
+      },
+      {
+        "jointId": "JT13",
+        "station": 2,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.045,
+        "type": "hex"
+      },
+      {
+        "jointId": "JT13",
+        "station": 2,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.045,
+        "type": "hex"
+      },
+      {
+        "jointId": "JT01",
+        "station": null,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.03,
+        "type": "carriage"
+      },
+      {
+        "jointId": "JT01",
+        "station": null,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.03,
+        "type": "carriage"
+      },
+      {
+        "jointId": "JT01",
+        "station": null,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.03,
+        "type": "carriage"
+      },
+      {
+        "jointId": "JT01",
+        "station": null,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.03,
+        "type": "carriage"
+      },
+      {
+        "jointId": "JT01",
+        "station": null,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.03,
+        "type": "carriage"
+      },
+      {
+        "jointId": "JT02",
+        "station": null,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.05,
+        "type": "hex"
+      },
+      {
+        "jointId": "JT02",
+        "station": null,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.05,
+        "type": "hex"
+      },
+      {
+        "jointId": "JT02",
+        "station": null,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.05,
+        "type": "hex"
+      },
+      {
+        "jointId": "JT02",
+        "station": null,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.05,
+        "type": "hex"
+      },
+      {
+        "jointId": "JT02",
+        "station": null,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.05,
+        "type": "hex"
+      }
+    ],
+    "sectionWidth": 0.825,
+    "sourceZOffset": 0.2875,
+    "interfaces": {
+      "shoeBracketUpperMount": {
+        "shoeHoleY": 0.2223223304703364,
+        "bracketHoleY": 0.2223223304703364
+      },
+      "shoeBracketLowerMount": {
+        "shoeHoleY": 0.14732233047033638,
+        "bracketHoleY": 0.1473223304703364,
+        "offset": 2.7755575615628914e-17,
+        "status": "P01 and P07 mounting axes aligned at 75 mm pitch; JT03 / JT04 M10 x 30 carriage bolts fitted"
+      },
+      "shoePivot": [
+        14.9662808,
+        0.1848223304703364,
+        0
+      ],
+      "rimPivot": [
+        14.750000000000002,
+        0.020000000000000007,
+        0
+      ],
+      "scissorCrossing": [
+        14.84125205219867,
+        -0.0725908363151104,
+        0
+      ],
+      "shoeScissorAngle": 25.90641711669645,
+      "shoeScissorChannelFacing": "Reversed 180 degrees about longitudinal pivot line; top / bottom retained",
+      "shoeScissorCrossingFromTopHole": 0.2861707990191886,
+      "shoeScissorCentreBore": "Assembly crossing bore added on actual JT07 axis; 10.5 mm review clearance for 10 mm pin",
+      "rimMountElevation": "Outer rim extension; JT08 row 70 mm above upper roof, 30 mm below rim top (review offset)",
+      "rimBracketMount": {
+        "surface": "Outer rim extension",
+        "topY": 0.1,
+        "holeY": 0.07,
+        "edgeOffset": 0.03,
+        "backFaceRadius": 14.72,
+        "standOff": 0,
+        "connectedModuleLift": 0.26
+      },
+      "p14InstalledAngle": 34.81403713673353,
+      "p16InstalledAngle": 32.75326810218394,
+      "springDeflection": "Illustrative only; free-state lengths and sheet widths preserved",
+      "accessories": "User Rev03 bolts and 10 x 130 clevis pins installed; two washers per fastener, hex nuts / cotter pins. Unspecified bushes / spacers deferred",
+      "pivotClearanceDiameter": 0.0105,
+      "hardware": {
+        "JT01": {
+          "type": "carriage",
+          "diameter": 0.005,
+          "length": 0.03
+        },
+        "JT02": {
+          "type": "hex",
+          "diameter": 0.01,
+          "length": 0.05
+        },
+        "JT03": {
+          "type": "carriage",
+          "diameter": 0.01,
+          "length": 0.03
+        },
+        "JT04": {
+          "type": "carriage",
+          "diameter": 0.01,
+          "length": 0.03
+        },
+        "JT05": {
+          "type": "clevis",
+          "diameter": 0.01,
+          "length": 0.13
+        },
+        "JT06": {
+          "type": "clevis",
+          "diameter": 0.01,
+          "length": 0.13
+        },
+        "JT07": {
+          "type": "clevis",
+          "diameter": 0.01,
+          "length": 0.13
+        },
+        "JT08": {
+          "type": "hex",
+          "diameter": 0.01,
+          "length": 0.045
+        },
+        "JT09": {
+          "type": "carriage",
+          "diameter": 0.01,
+          "length": 0.03
+        },
+        "JT13": {
+          "type": "hex",
+          "diameter": 0.01,
+          "length": 0.045
+        }
+      }
+    },
+    "rimSeat": {
+      "innerRadius": 14.66,
+      "outerRadius": 14.71,
+      "angleTop": 0.125,
+      "angleThickness": 0.006,
+      "barrierBottom": 0.125,
+      "barrierTop": 0.126,
+      "clampBottom": 0.126,
+      "clampThickness": 0.003,
+      "clampTop": 0.129,
+      "washerBottom": 0.129,
+      "nutBottom": 0.131,
+      "secondaryInstallationSurface": 0.126
+    },
+    "cutaway": "Front primary fabric cropped at Z=100 mm; all solids cropped at \u00b1412.5 mm; section geometry is baked and exported",
+    "reviewNotes": [
+      "TankLab installed poses and spring deflections retained; not a strength or seal-performance calculation.",
+      "P04 standalone 30 \u00d7 3 mm clamp remains illustrative.",
+      "Current shell/roof section is flat; seal keeps the source 15 m installed curvature, giving a small local section approximation.",
+      "P16 is the adjacent between-station pusher, not moved onto the scissor axis."
+    ],
+    "fabricCutaway": true
+  },
+  "meshes": [
+    {
+      "name": "Shoe Plate \u2014 SS304 / 18 SWG / formed countersinks",
+      "partId": "P01",
+      "jointId": null,
+      "bounds": [
+        -0.2787916362285614,
+        -0.7953553199768066,
+        -0.4124999940395355,
+        -0.24357540905475616,
+        0.38999998569488525,
+        0.4124999940395355
+      ],
+      "vertices": 54264,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Shoe Bracket \u2014 MKS10004 / SS304 / 14 GA",
+      "partId": "P07",
+      "jointId": null,
+      "bounds": [
+        -0.27628079056739807,
+        0.10482233017683029,
+        0.23250000178813934,
+        -0.2262807935476303,
+        0.2648223340511322,
+        0.3425000011920929
+      ],
+      "vertices": 4860,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Rim Bracket \u2014 MKS10003 / SS304 / 14 GA",
+      "partId": "P08",
+      "jointId": null,
+      "bounds": [
+        -0.05000000074505806,
+        -0.1899999976158142,
+        0.23250000178813934,
+        6.735557192910056e-18,
+        0.09999999403953552,
+        0.3425000011920929
+      ],
+      "vertices": 8016,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Shoe Scissor \u2014 open channel and curved web toe",
+      "partId": "P09",
+      "jointId": null,
+      "bounds": [
+        -0.2663269639015198,
+        -0.28876161575317383,
+        0.24249999225139618,
+        -0.017591223120689392,
+        0.20486849546432495,
+        0.33250001072883606
+      ],
+      "vertices": 5124,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Rim Scissors \u2014 web with end and centre through-holes",
+      "partId": "P10",
+      "jointId": null,
+      "bounds": [
+        -0.24078762531280518,
+        -0.1934652030467987,
+        0.34450000524520874,
+        -0.0017164747696369886,
+        0.04828352481126785,
+        0.3544999957084656
+      ],
+      "vertices": 1650,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Rim Scissors \u2014 web with end and centre through-holes",
+      "partId": "P10",
+      "jointId": null,
+      "bounds": [
+        -0.24078762531280518,
+        -0.1934652030467987,
+        0.22050000727176666,
+        -0.0017164747696369886,
+        0.04828352481126785,
+        0.2304999977350235
+      ],
+      "vertices": 1650,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Finished Double Pusher Bar \u2014 SS304 / 16 GA",
+      "partId": "P14",
+      "jointId": null,
+      "bounds": [
+        -0.2687116265296936,
+        -0.20000000298023224,
+        -0.18195420503616333,
+        -0.010200000368058681,
+        -0.10000000149011612,
+        0.4124999940395355
+      ],
+      "vertices": 1728,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT03 \u2014 carriage bolt",
+      "partId": null,
+      "jointId": "JT03",
+      "bounds": [
+        -0.27950000762939453,
+        0.21352507174015045,
+        0.27869999408721924,
+        -0.24449999630451202,
+        0.23111958801746368,
+        0.2962999939918518
+      ],
+      "vertices": 9900,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT03 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT03",
+      "bounds": [
+        -0.2745000123977661,
+        0.21232543885707855,
+        0.2775000035762787,
+        -0.27250000834465027,
+        0.23231922090053558,
+        0.29750001430511475
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT03 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT03",
+      "bounds": [
+        -0.26728078722953796,
+        0.21232543885707855,
+        0.2775000035762787,
+        -0.2652808129787445,
+        0.23231922090053558,
+        0.29750001430511475
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT03 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT03",
+      "bounds": [
+        -0.2652808129787445,
+        0.21382233500480652,
+        0.2776850461959839,
+        -0.25728079676628113,
+        0.23082232475280762,
+        0.29731494188308716
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT04 \u2014 carriage bolt",
+      "partId": null,
+      "jointId": "JT04",
+      "bounds": [
+        -0.27950000762939453,
+        0.1385250687599182,
+        0.27869999408721924,
+        -0.24449999630451202,
+        0.15611959993839264,
+        0.2962999939918518
+      ],
+      "vertices": 9900,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT04 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT04",
+      "bounds": [
+        -0.2745000123977661,
+        0.1373254358768463,
+        0.2775000035762787,
+        -0.27250000834465027,
+        0.15731921792030334,
+        0.29750001430511475
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT04 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT04",
+      "bounds": [
+        -0.26728078722953796,
+        0.1373254358768463,
+        0.2775000035762787,
+        -0.2652808129787445,
+        0.15731921792030334,
+        0.29750001430511475
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT04 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT04",
+      "bounds": [
+        -0.2652808129787445,
+        0.13882233202457428,
+        0.2776850461959839,
+        -0.25728079676628113,
+        0.15582233667373657,
+        0.29731494188308716
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT05 \u2014 clevis pin",
+      "partId": null,
+      "jointId": "JT05",
+      "bounds": [
+        -0.25428080558776855,
+        0.17682482302188873,
+        0.2150000035762787,
+        -0.23828080296516418,
+        0.19281984865665436,
+        0.3490000069141388
+      ],
+      "vertices": 5040,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT05 \u2014 head-side oversized washer",
+      "partId": null,
+      "jointId": "JT05",
+      "bounds": [
+        -0.2612808048725128,
+        0.16982699930667877,
+        0.3425000011920929,
+        -0.23128080368041992,
+        0.19981767237186432,
+        0.3449999988079071
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT05 \u2014 cotter-side oversized washer",
+      "partId": null,
+      "jointId": "JT05",
+      "bounds": [
+        -0.2612808048725128,
+        0.16982699930667877,
+        0.23000000417232513,
+        -0.23128080368041992,
+        0.19981767237186432,
+        0.23250000178813934
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT05 \u2014 cotter pin",
+      "partId": null,
+      "jointId": "JT05",
+      "bounds": [
+        -0.2567742168903351,
+        0.18036389350891113,
+        0.2184000015258789,
+        -0.23503617942333221,
+        0.1887529343366623,
+        0.21960000693798065
+      ],
+      "vertices": 2340,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT06 \u2014 clevis pin",
+      "partId": null,
+      "jointId": "JT06",
+      "bounds": [
+        -0.03799999877810478,
+        0.012002486735582352,
+        0.21900001168251038,
+        -0.02199999988079071,
+        0.027997512370347977,
+        0.3530000150203705
+      ],
+      "vertices": 5040,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT06 \u2014 head-side oversized washer",
+      "partId": null,
+      "jointId": "JT06",
+      "bounds": [
+        -0.044999998062849045,
+        0.005004661623388529,
+        0.3465000092983246,
+        -0.015000000596046448,
+        0.034995339810848236,
+        0.3490000069141388
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT06 \u2014 cotter-side oversized washer",
+      "partId": null,
+      "jointId": "JT06",
+      "bounds": [
+        -0.044999998062849045,
+        0.005004661623388529,
+        0.22599999606609344,
+        -0.015000000596046448,
+        0.034995339810848236,
+        0.22849999368190765
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT06 \u2014 cotter pin",
+      "partId": null,
+      "jointId": "JT06",
+      "bounds": [
+        -0.040493421256542206,
+        0.015541566535830498,
+        0.2223999947309494,
+        -0.01875538006424904,
+        0.023930605500936508,
+        0.22360000014305115
+      ],
+      "vertices": 2340,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT07 \u2014 clevis pin",
+      "partId": null,
+      "jointId": "JT07",
+      "bounds": [
+        -0.12925204634666443,
+        -0.08058834820985794,
+        0.21900001168251038,
+        -0.11325205117464066,
+        -0.06459332257509232,
+        0.3530000150203705
+      ],
+      "vertices": 5040,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT07 \u2014 head-side oversized washer",
+      "partId": null,
+      "jointId": "JT07",
+      "bounds": [
+        -0.1362520456314087,
+        -0.0875861719250679,
+        0.3465000092983246,
+        -0.10625205188989639,
+        -0.057595498859882355,
+        0.3490000069141388
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT07 \u2014 cotter-side oversized washer",
+      "partId": null,
+      "jointId": "JT07",
+      "bounds": [
+        -0.1362520456314087,
+        -0.0875861719250679,
+        0.22599999606609344,
+        -0.10625205188989639,
+        -0.057595498859882355,
+        0.22849999368190765
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT07 \u2014 cotter pin",
+      "partId": null,
+      "jointId": "JT07",
+      "bounds": [
+        -0.13174547255039215,
+        -0.07704927027225494,
+        0.2223999947309494,
+        -0.11000743508338928,
+        -0.06866022944450378,
+        0.22360000014305115
+      ],
+      "vertices": 2340,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT08 \u2014 hex bolt",
+      "partId": null,
+      "jointId": "JT08",
+      "bounds": [
+        -0.010400000028312206,
+        0.06149999797344208,
+        0.30268505215644836,
+        0.04100000113248825,
+        0.07850000262260437,
+        0.32231494784355164
+      ],
+      "vertices": 1572,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT08 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT08",
+      "bounds": [
+        -0.004000000189989805,
+        0.06000310927629471,
+        0.30250000953674316,
+        -0.001999999862164259,
+        0.07999689131975174,
+        0.32249999046325684
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT08 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT08",
+      "bounds": [
+        0.009999999776482582,
+        0.06000310927629471,
+        0.30250000953674316,
+        0.012000000104308128,
+        0.07999689131975174,
+        0.32249999046325684
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT08 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT08",
+      "bounds": [
+        0.012000000104308128,
+        0.06149999797344208,
+        0.30268505215644836,
+        0.019999999552965164,
+        0.07850000262260437,
+        0.32231494784355164
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT08 \u2014 hex bolt",
+      "partId": null,
+      "jointId": "JT08",
+      "bounds": [
+        -0.010400000028312206,
+        0.06149999797344208,
+        0.2526850402355194,
+        0.04100000113248825,
+        0.07850000262260437,
+        0.27231496572494507
+      ],
+      "vertices": 1572,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT08 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT08",
+      "bounds": [
+        -0.004000000189989805,
+        0.06000310927629471,
+        0.2524999976158142,
+        -0.001999999862164259,
+        0.07999689131975174,
+        0.27250000834465027
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT08 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT08",
+      "bounds": [
+        0.009999999776482582,
+        0.06000310927629471,
+        0.2524999976158142,
+        0.012000000104308128,
+        0.07999689131975174,
+        0.27250000834465027
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT08 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT08",
+      "bounds": [
+        0.012000000104308128,
+        0.06149999797344208,
+        0.2526850402355194,
+        0.019999999552965164,
+        0.07850000262260437,
+        0.27231496572494507
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT09 \u2014 carriage bolt",
+      "partId": null,
+      "jointId": "JT09",
+      "bounds": [
+        -0.02579999901354313,
+        -0.1587972640991211,
+        0.27869999408721924,
+        0.009199999272823334,
+        -0.14120273292064667,
+        0.2962999939918518
+      ],
+      "vertices": 9900,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT09 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT09",
+      "bounds": [
+        -0.020800000056624413,
+        -0.159996896982193,
+        0.2775000035762787,
+        -0.018799999728798866,
+        -0.14000311493873596,
+        0.29750001430511475
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT09 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT09",
+      "bounds": [
+        -0.007000000216066837,
+        -0.159996896982193,
+        0.2775000035762787,
+        -0.004999999888241291,
+        -0.14000311493873596,
+        0.29750001430511475
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT09 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT09",
+      "bounds": [
+        -0.004999999888241291,
+        -0.15850000083446503,
+        0.2776850461959839,
+        0.0030000004917383194,
+        -0.14149999618530273,
+        0.29731494188308716
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Pusher Plate \u2014 MKS1000011 / SS304 / 16 GA",
+      "partId": "P16",
+      "jointId": null,
+      "bounds": [
+        -0.26806119084358215,
+        -0.4272681176662445,
+        -0.37215572595596313,
+        0.014072151854634285,
+        0.08000001311302185,
+        -0.1917097270488739
+      ],
+      "vertices": 5124,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT13 \u2014 hex bolt",
+      "partId": null,
+      "jointId": "JT13",
+      "bounds": [
+        0.002361955353990197,
+        0.04650000110268593,
+        -0.33680152893066406,
+        0.054291982203722,
+        0.06350000202655792,
+        -0.3169407844543457
+      ],
+      "vertices": 1572,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT13 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT13",
+      "bounds": [
+        0.008750161156058311,
+        0.04500310868024826,
+        -0.336741179227829,
+        0.011515196412801743,
+        0.06499689072370529,
+        -0.3166792094707489
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT13 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT13",
+      "bounds": [
+        0.022340169176459312,
+        0.04500310868024826,
+        -0.3362199366092682,
+        0.025105204433202744,
+        0.06499689072370529,
+        -0.3161579966545105
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT13 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT13",
+      "bounds": [
+        0.024345792829990387,
+        0.04650000110268593,
+        -0.3359583914279938,
+        0.033092234283685684,
+        0.06350000202655792,
+        -0.31603628396987915
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT13 \u2014 hex bolt",
+      "partId": null,
+      "jointId": "JT13",
+      "bounds": [
+        -0.001470566843636334,
+        0.04650000110268593,
+        -0.2368750125169754,
+        0.05045945942401886,
+        0.06350000202655792,
+        -0.21701423823833466
+      ],
+      "vertices": 1572,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT13 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT13",
+      "bounds": [
+        0.004917639307677746,
+        0.04500310868024826,
+        -0.23681463301181793,
+        0.007682674564421177,
+        0.06499689072370529,
+        -0.21675267815589905
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT13 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT13",
+      "bounds": [
+        0.01850764825940132,
+        0.04500310868024826,
+        -0.23629342019557953,
+        0.021272683516144753,
+        0.06499689072370529,
+        -0.21623145043849945
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT13 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT13",
+      "bounds": [
+        0.020513270050287247,
+        0.04650000110268593,
+        -0.23603186011314392,
+        0.029259713366627693,
+        0.06350000202655792,
+        -0.2161097675561905
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "Continuous black primary fabric seal",
+      "partId": "P02",
+      "jointId": null,
+      "bounds": [
+        -0.27209916710853577,
+        0.125,
+        -0.4124999940395355,
+        0.07673139870166779,
+        0.34232231974601746,
+        0.10000000149011612
+      ],
+      "vertices": 5208,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "",
+      "partId": "P03",
+      "jointId": null,
+      "bounds": [
+        -0.2721400260925293,
+        0.3023223280906677,
+        0.2225314825773239,
+        -0.2611904442310333,
+        0.34232231974601746,
+        0.4124999940395355
+      ],
+      "vertices": 2895,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 carriage bolt",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.2782999873161316,
+        0.31772375106811523,
+        0.28290000557899475,
+        -0.24549999833106995,
+        0.32692089676856995,
+        0.2921000123023987
+      ],
+      "vertices": 10446,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.27549999952316284,
+        0.3173238933086395,
+        0.2824999988079071,
+        -0.2745000123977661,
+        0.32732078433036804,
+        0.29249998927116394
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.26228079199790955,
+        0.3173238933086395,
+        0.2824999988079071,
+        -0.2612808048725128,
+        0.32732078433036804,
+        0.29249998927116394
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.2612808048725128,
+        0.3183223307132721,
+        0.2828812003135681,
+        -0.25728079676628113,
+        0.3263223171234131,
+        0.29211878776550293
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "",
+      "partId": "P03",
+      "jointId": null,
+      "bounds": [
+        -0.27204006910324097,
+        0.3023223280906677,
+        -0.07728832960128784,
+        -0.2578451335430145,
+        0.34232231974601746,
+        0.20259803533554077
+      ],
+      "vertices": 3228,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 carriage bolt",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.2775500416755676,
+        0.31772375106811523,
+        0.13294273614883423,
+        -0.24472668766975403,
+        0.32692089676856995,
+        0.14214226603507996
+      ],
+      "vertices": 10446,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.274800181388855,
+        0.3173238933086395,
+        0.13254274427890778,
+        -0.2737002372741699,
+        0.32732078433036804,
+        0.14255225658416748
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.2615816295146942,
+        0.3173238933086395,
+        0.1326749473810196,
+        -0.26048168540000916,
+        0.32732078433036804,
+        0.1426844447851181
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.26057788729667664,
+        0.3183223307132721,
+        0.1330661177635193,
+        -0.2564857006072998,
+        0.3263223171234131,
+        0.14234326779842377
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 carriage bolt",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.2753002345561981,
+        0.31772375106811523,
+        -0.016999082639813423,
+        -0.2424568086862564,
+        0.32692089676856995,
+        -0.00780092179775238
+      ],
+      "vertices": 10446,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.27260079979896545,
+        0.3173238933086395,
+        -0.017399001866579056,
+        -0.2714010179042816,
+        0.32732078433036804,
+        -0.00738100241869688
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.25938424468040466,
+        0.3173238933086395,
+        -0.01713462732732296,
+        -0.25818443298339844,
+        0.32732078433036804,
+        -0.007116627413779497
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.258376806974411,
+        0.3183223307132721,
+        -0.016733504831790924,
+        -0.25419285893440247,
+        0.3263223171234131,
+        -0.0074177514761686325
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "",
+      "partId": "P03",
+      "jointId": null,
+      "bounds": [
+        -0.2673424482345581,
+        0.3023223280906677,
+        -0.37696221470832825,
+        -0.2475588172674179,
+        0.34232231974601746,
+        -0.09701580554246902
+      ],
+      "vertices": 3228,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 carriage bolt",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.27155083417892456,
+        0.31772375106811523,
+        -0.16691043972969055,
+        -0.238690584897995,
+        0.32692089676856995,
+        -0.1577145755290985
+      ],
+      "vertices": 10446,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.268902063369751,
+        0.3173238933086395,
+        -0.16731026768684387,
+        -0.2676025629043579,
+        0.32732078433036804,
+        -0.15728476643562317
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.2556888163089752,
+        0.3173238933086395,
+        -0.1669137328863144,
+        -0.25438928604125977,
+        0.32732078433036804,
+        -0.1568882316350937
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.25467783212661743,
+        0.3183223307132721,
+        -0.1665027141571045,
+        -0.2504025399684906,
+        0.3263223171234131,
+        -0.1571492701768875
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 carriage bolt",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.26630422472953796,
+        0.31772375106811523,
+        -0.3167763650417328,
+        -0.23342841863632202,
+        0.32692089676856995,
+        -0.3075837194919586
+      ],
+      "vertices": 10446,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.2637043595314026,
+        0.3173238933086395,
+        -0.31717604398727417,
+        -0.26230525970458984,
+        0.32732078433036804,
+        -0.30714404582977295
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.2504957318305969,
+        0.3173238933086395,
+        -0.31664738059043884,
+        -0.24909661710262299,
+        0.32732078433036804,
+        -0.30661541223526
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT01 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT01",
+      "bounds": [
+        -0.24948129057884216,
+        0.3183223307132721,
+        -0.3162265121936798,
+        -0.24511507153511047,
+        0.3263223171234131,
+        -0.30683633685112
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "",
+      "partId": "P03",
+      "jointId": null,
+      "bounds": [
+        -0.2566497027873993,
+        0.3023223280906677,
+        -0.4124999940395355,
+        -0.24577786028385162,
+        0.34232231974601746,
+        -0.39647582173347473
+      ],
+      "vertices": 987,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "P04 \u2014 Rim Clamp / illustrative 30 x 3 mm bar",
+      "partId": "P04",
+      "jointId": null,
+      "bounds": [
+        0.020000191405415535,
+        0.12600000202655792,
+        -0.4124999940395355,
+        0.06671127676963806,
+        0.1289999932050705,
+        0.4124999940395355
+      ],
+      "vertices": 16554,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 hex bolt",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.02518504485487938,
+        0.11060000211000443,
+        0.27900001406669617,
+        0.044814955443143845,
+        0.16699999570846558,
+        0.29600000381469727
+      ],
+      "vertices": 1572,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.02500000037252903,
+        0.11699999868869781,
+        0.277503103017807,
+        0.044999998062849045,
+        0.11900000274181366,
+        0.29749688506126404
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.02500000037252903,
+        0.1289999932050705,
+        0.277503103017807,
+        0.044999998062849045,
+        0.13099999725818634,
+        0.29749688506126404
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.02518504485487938,
+        0.13099999725818634,
+        0.27900001406669617,
+        0.044814955443143845,
+        0.13899999856948853,
+        0.29600000381469727
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 hex bolt",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.025919828563928604,
+        0.11060000211000443,
+        0.13209889829158783,
+        0.045548755675554276,
+        0.16699999570846558,
+        0.14919620752334595
+      ],
+      "vertices": 1572,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.025734793394804,
+        0.11699999868869781,
+        0.130648672580719,
+        0.04573379084467888,
+        0.11900000274181366,
+        0.15064643323421478
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.025734793394804,
+        0.1289999932050705,
+        0.130648672580719,
+        0.04573379084467888,
+        0.13099999725818634,
+        0.15064643323421478
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.025919828563928604,
+        0.13099999725818634,
+        0.13209889829158783,
+        0.045548755675554276,
+        0.13899999856948853,
+        0.14919620752334595
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 hex bolt",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.02812410518527031,
+        0.11060000211000443,
+        -0.014786655083298683,
+        0.047750089317560196,
+        0.16699999570846558,
+        0.002406237879768014
+      ],
+      "vertices": 1572,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.027939097955822945,
+        0.11699999868869781,
+        -0.01619008742272854,
+        0.04793509840965271,
+        0.11900000274181366,
+        0.003809669753536582
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.027939097955822945,
+        0.1289999932050705,
+        -0.01619008742272854,
+        0.04793509840965271,
+        0.13099999725818634,
+        0.003809669753536582
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.02812410518527031,
+        0.13099999725818634,
+        -0.014786655083298683,
+        0.047750089317560196,
+        0.13899999856948853,
+        0.002406237879768014
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 hex bolt",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.031797654926776886,
+        0.11060000211000443,
+        -0.16164198517799377,
+        0.0514187328517437,
+        0.16699999570846558,
+        -0.14435522258281708
+      ],
+      "vertices": 1572,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.031610168516635895,
+        0.11699999868869781,
+        -0.16299846768379211,
+        0.05160622298717499,
+        0.11900000274181366,
+        -0.14299872517585754
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.031610168516635895,
+        0.1289999932050705,
+        -0.16299846768379211,
+        0.05160622298717499,
+        0.13099999725818634,
+        -0.14299872517585754
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.031797654926776886,
+        0.13099999725818634,
+        -0.16164198517799377,
+        0.0514187328517437,
+        0.13899999856948853,
+        -0.14435522258281708
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 hex bolt",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.036940112709999084,
+        0.11060000211000443,
+        -0.30845239758491516,
+        0.05655432119965553,
+        0.16699999570846558,
+        -0.2910734713077545
+      ],
+      "vertices": 1572,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 head-side standard washer",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.03674770146608353,
+        0.11699999868869781,
+        -0.30976179242134094,
+        0.05674672871828079,
+        0.11900000274181366,
+        -0.28976407647132874
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 nut-side standard washer",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.03674770146608353,
+        0.1289999932050705,
+        -0.30976179242134094,
+        0.05674672871828079,
+        0.13099999725818634,
+        -0.28976407647132874
+      ],
+      "vertices": 3024,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 hex nut",
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.036940112709999084,
+        0.13099999725818634,
+        -0.30845239758491516,
+        0.05655432119965553,
+        0.13899999856948853,
+        -0.2910734713077545
+      ],
+      "vertices": 1584,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "checks": {
+    "oneP09": true,
+    "twoP10": true,
+    "oneP07": true,
+    "oneP08": true,
+    "oneP14": true,
+    "oneAdjacentP16": true,
+    "oneShoeSection": true,
+    "primaryFabricPresent": true,
+    "primaryRimClampPresent": true,
+    "noSecondary": true,
+    "sectionWidth": true,
+    "geometryFinite": true,
+    "unscaled": true,
+    "threeClevisSets": true,
+    "clevis10x130": true,
+    "rimMount70": true,
+    "shoeBracketPitch75": true
+  },
+  "glb": {
+    "bytes": 9316924,
+    "meshCount": 99,
+    "nodes": 135
+  },
+  "browserErrors": []
+}

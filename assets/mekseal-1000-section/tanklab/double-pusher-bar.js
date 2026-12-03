@@ -1,0 +1,30 @@
+import * as THREE from 'three';
+
+// P14 / PS/B&R/71050/05 REV 00, supplied P14_Double Pusher Bar.pdf.
+// Dimensions are the neutral-line development; 16 GA uses nominal 1.6 mm.
+export const DOUBLE_PUSHER_BAR=Object.freeze({partId:'P14',partName:'Double Pusher Bar',productName:'Mekseal 1000',drawingNumber:'PS/B&R/71050/05 REV 00',drawingPartNumber:'MKS1000011',material:'ASTM A240 Type 304 stainless steel',gauge:'16 GA',thickness:.0016,developedLength:1.100,width:.100,centreLength:.100,armLength:.450,armAngle:45,endTabLength:.050,countersink:{square:.011,flatDiameter:.027,baseDiameter:.041,depth:.007}});
+export function createDoublePusherBarGeometry({installedArmAngle=DOUBLE_PUSHER_BAR.armAngle}={}){
+ if(!(installedArmAngle>0&&installedArmAngle<=DOUBLE_PUSHER_BAR.armAngle))throw new Error('Installed P14 angle must be greater than zero and no larger than the free-state angle');
+ const c=DOUBLE_PUSHER_BAR,t=c.thickness,h=t/2,a=installedArmAngle*Math.PI/180,armX=c.armLength*Math.cos(a),armY=c.armLength*Math.sin(a),vertices=[];
+ const tri=(p,q,r)=>vertices.push(...p,...q,...r),quad=(p,q,r,s)=>{tri(p,q,r);tri(p,r,s);};
+ const path=[[-c.centreLength/2-armX-c.endTabLength,armY],[-c.centreLength/2-armX,armY],[-c.centreLength/2,0],[c.centreLength/2,0],[c.centreLength/2+armX,armY],[c.centreLength/2+armX+c.endTabLength,armY]].map(p=>new THREE.Vector2(...p));
+ const ns=path.slice(0,-1).map((p,i)=>{const d=path[i+1].clone().sub(p).normalize();return new THREE.Vector2(-d.y,d.x);});
+ function offset(sign){return path.map((p,i)=>{if(i===0)return p.clone().addScaledVector(ns[0],sign*h);if(i===path.length-1)return p.clone().addScaledVector(ns.at(-1),sign*h);return p.clone().addScaledVector(ns[i-1].clone().add(ns[i]),sign*h/(1+ns[i-1].dot(ns[i])));});}
+ const top=offset(1),bottom=offset(-1),p3=(p,z)=>[p.x,p.y,z];
+ for(let i=0;i<path.length-1;i++){if(i===2)continue;quad(p3(top[i],-c.width/2),p3(top[i+1],-c.width/2),p3(top[i+1],c.width/2),p3(top[i],c.width/2));quad(p3(bottom[i],c.width/2),p3(bottom[i+1],c.width/2),p3(bottom[i+1],-c.width/2),p3(bottom[i],-c.width/2));}
+ for(const i of [0,path.length-1])quad(p3(top[i],-c.width/2),p3(bottom[i],-c.width/2),p3(bottom[i],c.width/2),p3(top[i],c.width/2));
+ function face(shape,y,reverse=false){const g=new THREE.ShapeGeometry(shape,32),p=g.attributes.position,index=g.index;for(let i=0;i<index.count;i+=3){const q=[0,1,2].map(j=>[p.getX(index.getX(i+j)),y,p.getY(index.getX(i+j))]);if(reverse)tri(q[2],q[1],q[0]);else tri(...q);}g.dispose();}
+ // Centre section and true pressed form. The boss rises 7 mm above the plane;
+ // its underside provides the recess for the deferred M10 carriage bolt.
+ const f=c.countersink,mitre=t*Math.tan(Math.PI/8),rBase=f.baseDiameter/2,rFlat=f.flatDiameter/2;
+ for(const back of [false,true]){const side=back?bottom:top,s=new THREE.Shape();s.moveTo(side[2].x,-c.width/2);s.lineTo(side[3].x,-c.width/2);s.lineTo(side[3].x,c.width/2);s.lineTo(side[2].x,c.width/2);s.closePath();const hole=new THREE.Path();hole.absarc(0,0,rBase-(back?mitre:0),0,Math.PI*2,true);s.holes.push(hole);face(s,back?-h:h,back);}
+ const ringPoint=(r,angle,y)=>[r*Math.cos(angle),y,r*Math.sin(angle)];
+ for(let i=0;i<64;i++){const u=i*2*Math.PI/64,v=(i+1)*2*Math.PI/64;quad(ringPoint(rBase,u,h),ringPoint(rBase,v,h),ringPoint(rFlat,v,f.depth+h),ringPoint(rFlat,u,f.depth+h));quad(ringPoint(rBase-mitre,v,-h),ringPoint(rBase-mitre,u,-h),ringPoint(rFlat-mitre,u,f.depth-h),ringPoint(rFlat-mitre,v,f.depth-h));}
+ for(const back of [false,true]){const s=new THREE.Shape();s.absarc(0,0,rFlat-(back?mitre:0),0,2*Math.PI,false);const q=f.square/2,hole=new THREE.Path();hole.moveTo(-q,-q);hole.lineTo(-q,q);hole.lineTo(q,q);hole.lineTo(q,-q);hole.closePath();s.holes.push(hole);face(s,f.depth+(back?-h:h),back);}
+ const q=f.square/2,square=[[-q,-q],[-q,q],[q,q],[q,-q]];for(let i=0;i<4;i++){const p=square[i],r=square[(i+1)%4];quad([p[0],f.depth+h,p[1]],[r[0],f.depth+h,r[1]],[r[0],f.depth-h,r[1]],[p[0],f.depth-h,p[1]]);}
+ // End faces across the 100 mm strip width follow the mitred bent profile.
+ const cross=[...top,...bottom.slice().reverse()],shape=new THREE.Shape();cross.forEach((p,i)=>i?shape.lineTo(p.x,p.y):shape.moveTo(p.x,p.y));shape.closePath();const endGeo=new THREE.ShapeGeometry(shape,12),ep=endGeo.attributes.position,ei=endGeo.index;for(const z of [-c.width/2,c.width/2])for(let i=0;i<ei.count;i+=3){const ps=[0,1,2].map(j=>[ep.getX(ei.getX(i+j)),ep.getY(ei.getX(i+j)),z]);if(z<0)tri(ps[2],ps[1],ps[0]);else tri(...ps);}endGeo.dispose();
+ const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geometry.computeVertexNormals();geometry.normalizeNormals();const n=geometry.attributes.normal;for(let i=0;i<n.count;i++)if(Math.hypot(n.getX(i),n.getY(i),n.getZ(i))<.5)n.setXYZ(i,0,1,0);
+ geometry.userData={...c,installedArmAngle,installationDeflected:installedArmAngle!==c.armAngle,finished:true,neutralProfile:path.map(p=>p.toArray()),finishedSpan:c.centreLength+2*(armX+c.endTabLength),neutralRise:armY,reviewNotes:['16 GA represented by nominal 1.6 mm thickness','Bend radii unspecified; theoretical sharp mitres used','Project quantity not applied to the illustrative tank']};return geometry;
+}
+export function createDoublePusherBar(options={}){const g=new THREE.Group();g.name='P14 — Mekseal 1000 Double Pusher Bar';const plate=new THREE.Mesh(createDoublePusherBarGeometry(options),new THREE.MeshStandardMaterial({color:0xb9bec2,metalness:.72,roughness:.48,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}));plate.name='Finished Double Pusher Bar — SS304 / 16 GA';plate.castShadow=plate.receiveShadow=false;g.add(plate);const edges=new THREE.LineSegments(new THREE.EdgesGeometry(plate.geometry,25),new THREE.LineBasicMaterial({color:0x46525d,transparent:true,opacity:.65}));edges.name='P14 review edges';edges.userData.reviewOnly=true;g.add(edges);g.userData={kind:'double-pusher-bar',...DOUBLE_PUSHER_BAR,finished:true,installedArmAngle:plate.geometry.userData.installedArmAngle,installationDeflected:plate.geometry.userData.installationDeflected};return g;}

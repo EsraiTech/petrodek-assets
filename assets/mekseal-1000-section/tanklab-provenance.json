@@ -1,0 +1,20 @@
+{
+  "repository": "https://github.com/EsraiTech/tanklab",
+  "commit": "5b9d7889b5d5b178faef1528f7921d077914b513",
+  "files": {
+    "primary-seal.js": "c542a10d371b762b71d5de8a28afb7a786be3af3ca3e871ec875d9e1c0cc8978",
+    "shoe-plate.js": "632d684a89def163c1628b724e4867763c23c87e25540636c7128fb5915a602b",
+    "shoe-bracket.js": "f5196d080d4e71c4f6dd5185904a7c791d527c18b6d47171dcc04c958e8b71f1",
+    "rim-bracket.js": "2962fba7a874e9578c0aa0f66911c4f635e42391d0a3389b240d50b0432b38ce",
+    "shoe-scissor.js": "5990c99a715e96e7f2700ca07fecbdda84c31dc447c11064bb4347295c022683",
+    "rim-scissors.js": "69899f42a0917e37f944237599645227a21739a675924c2ae8ed1cf577278657",
+    "double-pusher-bar.js": "85ff1aa130846f4bacde7ed7dc717a2d6803ca07c48b6f37b7686f328c217c71",
+    "pusher-plate.js": "58aac8a62d648bbbb843b424566071ef2b8c844825c23a59669e836ae9c8e055",
+    "shoe-clamp.js": "6e4052e4644da2e7780d69e6b93401928666122761c68cb9a8d48237a02bdeba",
+    "secondary-seal.js": "ad8446c3700b1c21f2ce349bb42ed4cf22bca63716f33575a7e4fe3a029cd641",
+    "secondary-sector.js": "1f4536791d9baad4f3fe3ab421d356bfd1781cb1c2e91920b18e5f69b4f8e5fd",
+    "primary-hardware.js": "183487a03f4a3e7262393cd92ba9bad77f92344668b78ab1f2b31fb739214b2d",
+    "hardware-solids.js": "71fb5d349fc1b4831a426b1499a8d17006fdcc37e8a40ad75009054cc9d0db9f"
+  },
+  "adaptation": "primary-seal.js appends createSectionBay export; no upstream dimensions or poses changed. Secondary factory is a transitive dependency but is never instantiated."
+}

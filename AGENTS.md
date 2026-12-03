@@ -12,3 +12,5 @@ This is the dedicated visual-asset repository, separate from the TankLab app.
 - Keep source and capture scripts with renders and export evidence. Preserve third-party licenses.
 - Do not commit original uploaded customer drawings, credentials, rejected renders or deployment archives.
 - Do not modify or deploy the TankLab app as part of an asset-only change.
+
+- For `assets/mekseal-1000-section`, retain the main three-scissor product identity while displaying one middle station. Read its README and TankLab provenance before modifying source snapshots. Never add a secondary seal to this primary-only asset without a user request.
