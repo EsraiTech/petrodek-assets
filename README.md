@@ -4,6 +4,10 @@
 
 Reusable, dimensioned Three.js visual assets for Petrodek Systems. This repository is separate from the TankLab application and its publishing repository.
 
+## Engineering design record
+
+[Read the detailed Mekseal 1000 and TankLab design learnings](docs/mekseal-1000-design-learnings.md) — approved requirements, part and joint conventions, full-gap linkage analysis, bearing/washer load paths, fabrication questions, related tank interfaces and the pending review register. Review snapshot: 3 December 2026.
+
 ## Mekseal 1000 primary-seal cut section
 
 [Render](assets/mekseal-1000-section/Mekseal-1000-Primary-Section.png) · [Scissor close-up](assets/mekseal-1000-section/Scissor-Assembly-Detail.png) · [Interactive scene](assets/mekseal-1000-section/index.html) · [Assembly notes](assets/mekseal-1000-section/README.md)

@@ -13,7 +13,7 @@ The user accepted **±1 mm theoretical shoe-height variation** on 3 December 202
 | P09 Shoe Scissor | **249.9 mm from straight top** | **234.9 mm from JT05** | Same line as end pivot, 15 mm from flange free edge; through both flanges |
 | P10 Rim Scissors, both members | **253.1 mm from top** | **233.1 mm from JT06** | Web centreline |
 
-P09's 15 mm and P10's 20 mm end-hole offsets remain unchanged. P10's former 150 mm-from-top crossing hole is **replaced**, not supplemented. JT07 hardware remains a nominal 10 × 130 mm clevis pin, two oversized washers and a cotter. Ø10.5 mm bores remain an existing review allowance; clearance and fit are not yet specified for production. P09 and P10 manufactured lengths remain unchanged.
+P09's 15 mm and P10's 20 mm end-hole offsets remain unchanged. P10's former 150 mm-from-top crossing hole is **replaced**, not supplemented. The original analysis-era hardware note is superseded: JT07 now uses two certificate-sized bearings, a headed threaded-end pin with a lock nut, and four washers total (one internal and one external per side). The current review pin is 140 mm under-head; detailed sizing and bearing-ring load paths remain unresolved. See the [consolidated design record](../../../docs/mekseal-1000-design-learnings.md) and [current assembly notes](../README.md). Historical numerical reports retain their original hardware snapshot; the planar hole solution itself is unchanged. Ø10.5 mm bores remain an existing review allowance; clearance and fit are not yet specified for production. P09 and P10 manufactured lengths remain unchanged.
 
 ## Results and limits
 

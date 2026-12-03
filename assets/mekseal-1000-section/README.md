@@ -4,6 +4,8 @@
 
 [Full P14 Double Pusher Bar](P14-Complete-Double-Pusher.png) · [Scissor close-up](Scissor-Assembly-Detail.png) · [Front section](Section-Front.png) · [Fabric intact](Primary-Fabric-Intact.png) · [GLB](Mekseal-1000-Primary-Section.glb) · [Interactive viewer](index.html)
 
+[Detailed engineering design record](../../docs/mekseal-1000-design-learnings.md) — consolidated decisions, calculations, research, superseded assumptions and open reviews.
+
 ## Installed excerpt
 
 This is a section of the **three-scissors-per-shoe Mekseal 1000**, showing **one middle scissor station**, not a new one-scissor product. The main-design P01 shoe geometry is retained. Secondary seals, wipers, compression sheets and secondary gasket tape are absent.
