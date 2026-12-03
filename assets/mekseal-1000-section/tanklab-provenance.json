@@ -20,8 +20,8 @@
   "assetPoseCorrection": {
     "referenceFile": "Mekseal Sample Drawing.pdf",
     "referenceSha256": "d13ae28f5f1291fcd3862e54bab6bdd489521ef8da9a17fa5a54fa9675f3fccf",
-    "authority": "User correction: continuous primary seal level with rim-angle bolting; reference section establishes hanging bracket arrangement.",
-    "adapter": "seal-section.js lowers the entire manufactured module rigidly and rebuilds only the flexible fabric profile. Original snapshot files unchanged.",
+    "authority": "Latest user corrections: P08 stays bolted to rim extension; shoe raised slightly and primary fabric made wider with a downward curve.",
+    "adapter": "seal-section.js keeps P08/P14 and JT06/JT08/JT09 at their accepted placement; sets shoe 50 mm above the previous lowered pose, adds 75 mm fabric sag, aims unscaled P10 at JT07 and records its remaining unclosed gap. Original snapshot files unchanged.",
     "drawingScale": "Not to scale; placement derived from level fabric, not measured from drawing pixels."
   }
 }

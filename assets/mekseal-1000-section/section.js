@@ -28,7 +28,13 @@ function deck(name,top){const w=spec.sectionWidth/2,shape=new THREE.Shape();shap
 deck('P18 — Upper Roof Deck / cropped continuation',spec.upperDeckTop);
 deck('Lower Roof Deck / top 20 mm above rim bottom',spec.lowerDeckTop);
 
-const primary=createMeksealSection();structure.add(primary.group);structure.userData.sealsInstalled=true;structure.userData.primaryProduct='Mekseal 1000';
+const primary=createMeksealSection();structure.add(primary.group);
+// Measurement guide is a viewer annotation, not exported manufacturing geometry.
+const jr=primary.group.userData.alignment.jointReview;
+const toAsset=p=>new THREE.Vector3(14.72-p[0],p[1],.2875-p[2]);
+const guideGeometry=new THREE.BufferGeometry().setFromPoints([toAsset(jr.shoeSide),toAsset(jr.rimSide)]);
+const guide=new THREE.Line(guideGeometry,new THREE.LineDashedMaterial({color:0xffb454,dashSize:.012,gapSize:.008,depthTest:false}));guide.computeLineDistances();guide.renderOrder=10;scene.add(guide);
+structure.userData.sealsInstalled=true;structure.userData.primaryProduct='Mekseal 1000';
 const hemi=new THREE.HemisphereLight('#d7e8f2','#354435',1.1);scene.add(hemi);
 const key=new THREE.DirectionalLight('#fff5e6',3.2);key.position.set(2.3,3.5,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:12});key.shadow.normalBias=.0004;key.shadow.bias=-.00002;scene.add(key);
 // Broad studio cards in a reflection-only environment. No mesh/geometry noise.
