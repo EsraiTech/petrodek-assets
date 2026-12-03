@@ -2,7 +2,7 @@
 
 ![Primary section](Mekseal-1000-Primary-Section.png)
 
-[Scissor close-up](Scissor-Assembly-Detail.png) · [Front section](Section-Front.png) · [Fabric intact](Primary-Fabric-Intact.png) · [GLB](Mekseal-1000-Primary-Section.glb) · [Interactive viewer](index.html)
+[Full P14 Double Pusher Bar](P14-Complete-Double-Pusher.png) · [Scissor close-up](Scissor-Assembly-Detail.png) · [Front section](Section-Front.png) · [Fabric intact](Primary-Fabric-Intact.png) · [GLB](Mekseal-1000-Primary-Section.glb) · [Interactive viewer](index.html)
 
 ## Installed excerpt
 
@@ -18,7 +18,7 @@ This is a section of the **three-scissors-per-shoe Mekseal 1000**, showing **one
 | P08 Rim Bracket | One, restored to the outer rim extension: top +100 mm, mounting row +70 mm |
 | P09 Shoe Scissor | One, accepted reversed channel facing retained |
 | P10 Rim Scissors | One pair in the same scissor station |
-| P14 Double Pusher Bar | One; section cuts truncate portions outside the excerpt |
+| P14 Double Pusher Bar | One complete part, including both arms and end tabs; exempt from section cropping |
 | P16 Pusher Plate | One adjacent between-station plate, in its original installed position |
 
 JT hardware comes from the existing TankLab factories: JT05/JT06/JT07 are 10 × 130 mm clevis pins with two oversized washers and a cotter pin. Specified bolts retain two washers and a hex nut. Only hardware intersecting the section is included. JT16/JT17 and unspecified connectors remain deferred.
@@ -27,7 +27,7 @@ JT hardware comes from the existing TankLab factories: JT05/JT06/JT07 are 10 × 
 
 - Metres, +Y up, +X inward toward the tank centre. Shell on the left, roof decks on the right.
 - The original radial frame is rotated 180° about Y and translated. All manufactured part scales remain `(1,1,1)`; no negative scale or resizing.
-- All primary parts are clipped to Z = ±412.5 mm, matching the 825 mm section width.
+- Primary section parts are clipped to Z = ±412.5 mm, matching the 825 mm section width, except P14: the complete Double Pusher Bar extends past the section edges.
 - A 287.5 mm tangential excerpt offset includes both the middle scissor and its adjacent P16. The missing two stations lie outside this excerpt; they are not moved to the centre.
 - The front primary fabric is cut at Z = +100 mm. The viewer can restore its full width within the excerpt.
 - `clip-solid.js` clips triangle polygons and caps closed intersection loops. Cuts are actual geometry, preserved in the exported GLB, rather than renderer-only clipping planes.
@@ -35,7 +35,7 @@ JT hardware comes from the existing TankLab factories: JT05/JT06/JT07 are 10 × 
 
 ## Materials
 
-All Mekseal rigid parts, clamps, pins, washers, nuts and bolts use a satin stainless-steel rendering material (metalness 1, roughness 0.26) under neutral studio reflections. The continuous primary seal remains black non-metallic fabric. This is a visual finish change, not a change to the specified manufacturing materials or geometry.
+All Mekseal rigid parts, clamps, pins, washers, nuts and bolts use a brushed stainless-steel rendering material (metalness 1, base roughness 0.34), with directional grain and neutral studio reflections. Each rigid mesh has planar texture coordinates so flat plates and scissors visibly carry the finish. Grain affects colour, roughness and fine bump, without displacing the geometry. The continuous primary seal remains black non-metallic fabric. This is a visual finish change, not a change to the specified manufacturing materials or geometry.
 
 ## Fabric and shoe position
 
@@ -59,4 +59,4 @@ Run from the repository root:
 python assets/mekseal-1000-section/capture.py
 ```
 
-Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 30 geometry/material/state invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. Passing these checks confirms the requested bracket position and that the JT07 mismatch is reported. It does not certify a connected mechanism or manufacturing readiness.
+Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 32 geometry/material/state invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. Passing these checks confirms the requested bracket position and that the JT07 mismatch is reported. It does not certify a connected mechanism or manufacturing readiness.

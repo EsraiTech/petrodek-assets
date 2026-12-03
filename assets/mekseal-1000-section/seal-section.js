@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {createSectionBay,PRIMARY_SEAL} from './tanklab/primary-seal.js';
 import {cropZ,clipZ} from './clip-solid.js';
+import {createSteelFinish,addSteelUV} from './steel-finish.js';
 export function createMeksealSection(){
  const bay=createSectionBay();
  // Keep the lowered shoe/fabric, but restore P08 and its attached P14/bolts
@@ -52,12 +53,12 @@ export function createMeksealSection(){
  // between-station P16 at original Z≈575 mm within this 825 mm excerpt.
  const zOffset=.2875,frame=new THREE.Matrix4().makeTranslation(PRIMARY_SEAL.rimRadius,0,zOffset).multiply(new THREE.Matrix4().makeRotationY(Math.PI));
  const width=.825,cutParts=[],counts={},jointRecords=[],skipped=[];
- const steelMaterial=new THREE.MeshStandardMaterial({name:'Mekseal — satin stainless steel',color:'#bcc3ca',metalness:1,roughness:.26,envMapIntensity:1.35,side:THREE.DoubleSide});
+ const steelMaterial=createSteelFinish();
  for(const child of bay.children){
   const d=child.userData;if(d.station!=null&&d.station!==2)continue;
   const holder=new THREE.Group();holder.name=child.name;holder.userData={...d,sourceStation:d.station??null,sourcePartId:d.partId??(d.detailCategory==='fabric'?'P02':null),sectionSample:true};if(d.jointId)holder.userData.shaftStart=new THREE.Vector3().setFromMatrixPosition(frame.clone().multiply(child.matrixWorld)).toArray();
-  child.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(frame.clone().multiply(o.matrixWorld));const cropped=cropZ(g,-width/2,width/2);if(!cropped||!cropped.attributes.position.count)return;const material=d.detailCategory==='fabric'?o.material.clone():steelMaterial;material.side=THREE.DoubleSide;material.polygonOffset=false;if(d.detailCategory==='fabric'){material.name='Continuous primary seal — black fabric';material.metalness=0;material.roughness=.9;}
-   const mesh=new THREE.Mesh(cropped,material);mesh.name=o.name;mesh.userData={...o.userData,partId:d.partId??(d.detailCategory==='fabric'?'P02':null),jointId:d.jointId??o.userData.jointId,station:d.station??null,sourceUnscaled:true};mesh.castShadow=false;mesh.receiveShadow=false;holder.add(mesh);
+  child.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(frame.clone().multiply(o.matrixWorld));const cropped=d.partId==='P14'?g:cropZ(g,-width/2,width/2);if(d.partId==='P14'){cropped.computeBoundingBox();cropped.userData.completePart=true;cropped.userData.sourceVertexCount=o.geometry.attributes.position.count;}if(!cropped||!cropped.attributes.position.count)return;const material=d.detailCategory==='fabric'?o.material.clone():steelMaterial;material.side=THREE.DoubleSide;material.polygonOffset=false;if(d.detailCategory==='fabric'){material.name='Continuous primary seal — black fabric';material.metalness=0;material.roughness=.9;}
+   if(d.detailCategory!=='fabric')addSteelUV(cropped,d.partId);const mesh=new THREE.Mesh(cropped,material);mesh.name=o.name;mesh.userData={...o.userData,partId:d.partId??(d.detailCategory==='fabric'?'P02':null),jointId:d.jointId??o.userData.jointId,station:d.station??null,sourceUnscaled:true};mesh.castShadow=false;mesh.receiveShadow=false;holder.add(mesh);
    if(d.detailCategory==='fabric'){mesh.userData.partId='P02';const cut=clipZ(cropped,.10,true);cutParts.push({mesh,full:cropped,cut});}
   });
   if(!holder.children.length){skipped.push({name:child.name,station:d.station});continue;}
@@ -65,7 +66,7 @@ export function createMeksealSection(){
   if(d.jointId)jointRecords.push({jointId:d.jointId,station:d.station,washerCount:d.washerCount,cotterCount:d.cotterCount,nutCount:d.nutCount,length:d.length,type:d.type});
   group.add(holder);
  }
- group.userData={assemblyStatus:'JT07 unresolved',product:'Mekseal 1000',designScissorsPerFullShoe:3,displayedScissorStations:1,sourceStation:2,secondarySealInstalled:false,partCounts:counts,jointRecords,sectionWidth:width,sourceZOffset:zOffset,alignment,interfaces,rimSeat:bay.userData.rimSeat,cutaway:'Front primary fabric cropped at Z=100 mm; all solids cropped at ±412.5 mm; section geometry is baked and exported',reviewNotes:['P08 restored to rim extension while shoe and fabric remain lowered. JT07 is open and explicitly reported; this is an assembly review state, not a connected or verified mechanism.','P04 standalone 30 × 3 mm clamp remains illustrative.','Current shell/roof section is flat; seal keeps the source 15 m installed curvature, giving a small local section approximation.','P16 is the adjacent between-station pusher, not moved onto the scissor axis.']};
+ group.userData={assemblyStatus:'JT07 unresolved',product:'Mekseal 1000',designScissorsPerFullShoe:3,displayedScissorStations:1,sourceStation:2,secondarySealInstalled:false,partCounts:counts,jointRecords,sectionWidth:width,sourceZOffset:zOffset,alignment,interfaces,rimSeat:bay.userData.rimSeat,cutaway:'Front primary fabric cropped at Z=100 mm; all parts except complete P14 cropped at ±412.5 mm; section geometry is baked and exported',reviewNotes:['P08 restored to rim extension while shoe and fabric remain lowered. JT07 is open and explicitly reported; this is an assembly review state, not a connected or verified mechanism.','P04 standalone 30 × 3 mm clamp remains illustrative.','Current shell/roof section is flat; seal keeps the source 15 m installed curvature, giving a small local section approximation.','P16 is the adjacent between-station pusher, not moved onto the scissor axis.']};
  function setCutaway(open){for(const p of cutParts)p.mesh.geometry=open?p.cut:p.full;group.userData.fabricCutaway=!!open;}
  setCutaway(true);return {group,setCutaway,counts,skipped};
 }
