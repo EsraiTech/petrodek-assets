@@ -1,5 +1,27 @@
 {
   "metadata": {
+    "jt07ThreadedPin": {
+      "diameter": 0.01,
+      "length": 0.14,
+      "headDiameter": 0.016,
+      "headThickness": 0.005,
+      "threadStart": 0.12,
+      "threadLength": 0.02,
+      "threadPitch": 0.0015,
+      "threadRootRadius": 0.0041,
+      "outerP10Stack": 0.118,
+      "washerThickness": 0.0025,
+      "washerID": 0.0105,
+      "washerOD": 0.03,
+      "headWasherCount": 2,
+      "nutWasherCount": 1,
+      "lockNutHeight": 0.01,
+      "lockNutAcrossFlats": 0.017,
+      "reviewDimensions": true,
+      "washerCount": 3,
+      "cotterCount": 0,
+      "lengthStatus": "140 mm review length; not released for fabrication"
+    },
     "jt07Bearings": {
       "outerDiameter": 0.03,
       "boreDiameter": 0.01,
@@ -94,6 +116,12 @@
       {
         "jointId": "JT03",
         "station": 2,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
@@ -103,6 +131,12 @@
       {
         "jointId": "JT04",
         "station": 2,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
@@ -112,6 +146,12 @@
       {
         "jointId": "JT05",
         "station": 2,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 1,
         "nutCount": 0,
@@ -121,15 +161,12 @@
       {
         "jointId": "JT06",
         "station": 2,
-        "washerCount": 2,
-        "cotterCount": 1,
-        "nutCount": 0,
-        "length": 0.13,
-        "type": "clevis"
-      },
-      {
-        "jointId": "JT07",
-        "station": 2,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 1,
         "nutCount": 0,
@@ -139,6 +176,12 @@
       {
         "jointId": "JT08",
         "station": 2,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
@@ -148,6 +191,12 @@
       {
         "jointId": "JT08",
         "station": 2,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
@@ -157,6 +206,12 @@
       {
         "jointId": "JT09",
         "station": 2,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
@@ -166,6 +221,12 @@
       {
         "jointId": "JT13",
         "station": 2,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
@@ -175,6 +236,12 @@
       {
         "jointId": "JT13",
         "station": 2,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
@@ -184,6 +251,12 @@
       {
         "jointId": "JT01",
         "station": null,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
@@ -193,6 +266,12 @@
       {
         "jointId": "JT01",
         "station": null,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
@@ -202,6 +281,12 @@
       {
         "jointId": "JT01",
         "station": null,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
@@ -211,6 +296,12 @@
       {
         "jointId": "JT01",
         "station": null,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
@@ -220,11 +311,32 @@
       {
         "jointId": "JT01",
         "station": null,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
         "length": 0.03,
         "type": "carriage"
+      },
+      {
+        "jointId": "JT07",
+        "station": 2,
+        "headWasherCount": 2,
+        "nutWasherCount": 1,
+        "threadStart": 0.12,
+        "threadLength": 0.02,
+        "threadPitch": 0.0015,
+        "threadProtrusion": 0.004500000000000004,
+        "washerCount": 3,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "length": 0.14,
+        "type": "threaded-clevis"
       },
       {
         "kind": "joint-hardware",
@@ -1530,7 +1642,7 @@
           0.02,
           0
         ],
-        "note": "Accepted decimal hole pattern; two certified-envelope bearings added. Three millimetres axial space remains between each bearing and P10; seating and pin fit require review."
+        "note": "Accepted decimal hole pattern; two certified-envelope bearings added. JT07 has two head washers, one end washer and a lock nut on a 140 mm review pin; 3 mm internal space each side remains unassigned."
       }
     },
     "interfaces": {
@@ -2316,122 +2428,6 @@
         0.2223999947309494,
         -0.01875538006424904,
         0.023930605500936508,
-        0.22360000014305115
-      ],
-      "vertices": 2340,
-      "completePart": false,
-      "sourceVertexCount": null,
-      "finite": true,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "name": "JT07 \u2014 clevis pin",
-      "material": {
-        "name": "Mekseal \u2014 brushed stainless steel",
-        "metalness": 1,
-        "roughness": 0.34,
-        "grain": true,
-        "uv": true
-      },
-      "partId": null,
-      "jointId": "JT07",
-      "bounds": [
-        -0.1432894468307495,
-        -0.19596323370933533,
-        0.21900001168251038,
-        -0.12728945910930634,
-        -0.1799682080745697,
-        0.3530000150203705
-      ],
-      "vertices": 5040,
-      "completePart": false,
-      "sourceVertexCount": null,
-      "finite": true,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "name": "JT07 \u2014 head-side oversized washer",
-      "material": {
-        "name": "Mekseal \u2014 brushed stainless steel",
-        "metalness": 1,
-        "roughness": 0.34,
-        "grain": true,
-        "uv": true
-      },
-      "partId": null,
-      "jointId": "JT07",
-      "bounds": [
-        -0.15028944611549377,
-        -0.2029610574245453,
-        0.3465000092983246,
-        -0.12028945237398148,
-        -0.17297038435935974,
-        0.3490000069141388
-      ],
-      "vertices": 3024,
-      "completePart": false,
-      "sourceVertexCount": null,
-      "finite": true,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "name": "JT07 \u2014 cotter-side oversized washer",
-      "material": {
-        "name": "Mekseal \u2014 brushed stainless steel",
-        "metalness": 1,
-        "roughness": 0.34,
-        "grain": true,
-        "uv": true
-      },
-      "partId": null,
-      "jointId": "JT07",
-      "bounds": [
-        -0.15028944611549377,
-        -0.2029610574245453,
-        0.22599999606609344,
-        -0.12028945237398148,
-        -0.17297038435935974,
-        0.22849999368190765
-      ],
-      "vertices": 3024,
-      "completePart": false,
-      "sourceVertexCount": null,
-      "finite": true,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "name": "JT07 \u2014 cotter pin",
-      "material": {
-        "name": "Mekseal \u2014 brushed stainless steel",
-        "metalness": 1,
-        "roughness": 0.34,
-        "grain": true,
-        "uv": true
-      },
-      "partId": null,
-      "jointId": "JT07",
-      "bounds": [
-        -0.14578287303447723,
-        -0.19242414832115173,
-        0.2223999947309494,
-        -0.12404483556747437,
-        -0.18403512239456177,
         0.22360000014305115
       ],
       "vertices": 2340,
@@ -3779,6 +3775,180 @@
       ]
     },
     {
+      "name": "JT07 \u2014 pin head",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT07",
+      "bounds": [
+        -0.1432894468307495,
+        -0.1959657222032547,
+        0.351500004529953,
+        -0.12728945910930634,
+        -0.17996571958065033,
+        0.3564999997615814
+      ],
+      "vertices": 485,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT07 \u2014 smooth bearing seats and threaded end",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT07",
+      "bounds": [
+        -0.14028945565223694,
+        -0.19296571612358093,
+        0.21150000393390656,
+        -0.1302894502878189,
+        -0.1829657256603241,
+        0.351500004529953
+      ],
+      "vertices": 185472,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT07 \u2014 head washer 1",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT07",
+      "bounds": [
+        -0.15028944611549377,
+        -0.20296572148799896,
+        0.3490000069141388,
+        -0.12028945237398148,
+        -0.17296572029590607,
+        0.351500004529953
+      ],
+      "vertices": 485,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT07 \u2014 head washer 2",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT07",
+      "bounds": [
+        -0.15028944611549377,
+        -0.20296572148799896,
+        0.3465000092983246,
+        -0.12028945237398148,
+        -0.17296572029590607,
+        0.3490000069141388
+      ],
+      "vertices": 485,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT07 \u2014 nut-side washer",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT07",
+      "bounds": [
+        -0.15028944611549377,
+        -0.20296572148799896,
+        0.22599999606609344,
+        -0.12028945237398148,
+        -0.17296572029590607,
+        0.22849999368190765
+      ],
+      "vertices": 485,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT07 \u2014 lock nut \u2014 review envelope",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT07",
+      "bounds": [
+        -0.14510440826416016,
+        -0.19646571576595306,
+        0.2160000056028366,
+        -0.1254744976758957,
+        -0.17946572601795197,
+        0.22599999606609344
+      ],
+      "vertices": 1236,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
       "name": "JT07 \u2014 Bearing A / 30 \u00d7 10 \u00d7 9 mm",
       "material": {
         "name": "Mekseal \u2014 brushed stainless steel",
@@ -4649,7 +4819,11 @@
     "sectionWidth": true,
     "geometryFinite": true,
     "unscaled": true,
-    "threeClevisSets": true,
+    "threePivotSets": true,
+    "jt07HeadWashersOnOuterFace": true,
+    "jt07LockNutAfterWasher": true,
+    "jt07ThreadedRetention": true,
+    "otherPinsUnchanged": true,
     "clevis10x130": true,
     "jt05AnchorCorrect": true,
     "jt06AnchorCorrect": true,
@@ -4671,9 +4845,9 @@
     "shoeBracketPitch75": true
   },
   "glb": {
-    "bytes": 12929588,
-    "meshCount": 108,
-    "nodes": 150
+    "bytes": 18558284,
+    "meshCount": 110,
+    "nodes": 152
   },
   "browserErrors": []
 }

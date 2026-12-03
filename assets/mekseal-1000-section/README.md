@@ -21,7 +21,7 @@ This is a section of the **three-scissors-per-shoe Mekseal 1000**, showing **one
 | P14 Double Pusher Bar | One complete part, including both arms and end tabs; exempt from section cropping |
 | P16 Pusher Plate | One adjacent between-station plate; mounting slots share P08’s +70 mm reference |
 
-JT hardware comes from the existing TankLab factories: JT05/JT06/JT07 are 10 × 130 mm clevis pins with two oversized washers and a cotter pin. Specified bolts retain two washers and a hex nut. Only hardware intersecting the section is included. JT16/JT17 and unspecified connectors remain deferred.
+JT hardware comes from the existing TankLab factories: JT05/JT06 retain 10 × 130 mm clevis pins with two oversized washers and a cotter. JT07 now has the user-specified threaded-end retention and washer counts, with provisional dimensions recorded below. Specified bolts retain two washers and a hex nut. Only hardware intersecting the section is included. JT16/JT17 and unspecified connectors remain deferred.
 
 ## Coordinate and cutting contract
 
@@ -43,7 +43,9 @@ The supplied **TP 6200.xls**, sheet TP200, certificate **S1180/18**, drawing **P
 
 The current model now applies the accepted decimal JT07 solution at its existing **280 mm** example gap. P09 has its actual crossing bore at **249.9 mm from straight top**; both P10 members have their actual crossing bore at **253.1 mm from top**, replacing the old midpoint hole. P08 and its rim-end pivot remain fixed; shoe elevation is solved, not locked. The rounded whole-mm proposal is not substituted without acceptance of its increased theoretical variation.
 
-The 90 mm P09 outer width, two 9 mm bearings, and P10 inner faces at ±57 mm leave **3 mm unassigned axial space each side**. Existing outer washers are retained; no spacer or extra washer has been invented. Outer P10 stack is 118 mm; with two provisional 2.5 mm washers, total grip is 123 mm under a 130 mm pin. The model cotter-hole centre at 126 mm leaves 3 mm beyond the stack; physical pin/retainer fit remains unconfirmed. Bearing bore limits are **9.992–10.000 mm**, so the nominal 10 mm pin requires an actual shaft tolerance and finish.
+The 90 mm P09 outer width, two 9 mm bearings, and P10 inner faces at ±57 mm leave **3 mm unassigned axial space each side**. No spacer has been invented and P10 is not pulled inward: its fit at P08 must also be preserved. User clarification changes **JT07 only** to a threaded-end pin with **two washers total at the head, one washer at the nut end, and a lock nut**. Its former cotter is removed; JT05/JT06 retain their 10 × 130 mm clevis pins, two washers and cotters.
+
+The current **140 mm pin is a review length**. With provisional 2.5 mm washers and a 10 mm-high lock-nut envelope, the stack is 118 + 5 + 2.5 + 10 = **135.5 mm**, leaving **4.5 mm thread projection**. A 130 mm pin cannot contain this review stack. The proposed M10 × 1.5 threaded portion runs from 120 to 140 mm under the head: both bearing seats end by 118 mm, and the thread enters the far P10 hole at 121 mm. These are modelling values, not released pin/thread/nut dimensions. The lock nut's internal retention mechanism and internal thread are not inferred. The axial load path must allow bearing rotation; tightening must not be assumed to resolve the internal spaces or safely preload both races. Bearing bore limits are **9.992–10.000 mm**, requiring an actual shaft fit specification.
 
 Use **JT07 · Two Bearings and Pin** in the parts menu for an unobstructed stack inspection. `JT07-Two-Bearings.png` records that view. The full assembly remains primary-only. Geometry and GLB checks do not certify loads, bearing reactions, fits or axial retention.
 

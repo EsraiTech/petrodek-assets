@@ -30,5 +30,6 @@
     "shoe-plate.js": "752de92c7d1daf94b6434944e6e12bf26d099f72f1ccb0dc7323c82dad65d628",
     "rim-scissors.js": "ced9adb0c077bc3693f8ed15d2abae47e60aef38601b01dd62271c10d23e9b98"
   },
-  "rimScissorsAssetAdaptation": "Optional centreHoleFromTop argument preserves standalone default while allowing the solved JT07 bore."
+  "rimScissorsAssetAdaptation": "Optional centreHoleFromTop argument preserves standalone default while allowing the solved JT07 bore.",
+  "jt07RetentionAdaptation": "Asset-only jt07-threaded-pin.js replaces JT07 cotter retention after explicit user clarification: two head washers total, one end washer, lock nut. Pin 140 mm / thread M10 x 1.5 x 20 and nut envelope are provisional review dimensions; JT05/JT06 unchanged. Internal axial gaps remain unassigned."
 }
