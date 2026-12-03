@@ -39,6 +39,16 @@ All Mekseal rigid parts, clamps, pins, washers, nuts and bolts use a brushed sta
 
 ## Fabric and shoe position
 
+### Approved motion-study elevation basis
+
+The user approved **100 mm from the rim-angle top flat to the shoe top**. This supersedes the previous shoe-top review target for the next linkage solution. Parameters are recorded in `motion-study-basis.json`; they are not yet applied to the rendered assembly, whose JT07 remains open.
+
+For the example tank, measured from the rim-plate bottom: plate top 1000 mm, angle top 1025 mm, liquid 200 mm, shoe top **1125 mm**. A shoe bottom at 100 mm provides 100 mm immersion, giving a **1025 mm finished vertical envelope**, without extra immersion margin. Above-liquid extension is 925 mm. Developed blank height must account for folds separately. With the plate top 100 mm above the upper deck, the approved shoe-top target is **+225 mm relative to the upper deck** (the current render remains approximately +262.678 mm).
+
+The tank-specific lower shoe extension changes with liquid level; scissor mounting datums remain roof-relative. The upper extension criterion must still be checked for each tank: changing the bottom alone cannot correct an insufficient top elevation above liquid. Different lower extensions also require load/contact/stability checks. Secondary seals provide rain protection by user instruction; reserve their envelope without adding a secondary seal to this primary-only asset.
+
+The next study uses 100–350 mm rim space, nominal 200 mm, and one fixed JT07 hole pattern. Zero vertical drift is the design target; an acceptance tolerance has not been specified. Neither the new elevation basis nor current static mesh establishes a connected, constant-height mechanism.
+
 P08 remains fixed on the rim extension: top **+100 mm**, mounting row **+70 mm**, JT06 pivot **+20 mm**. P14 and its bracket-side hardware retain their previous placement.
 
 The latest user correction raises the shoe **50 mm** from the preceding lowered position. The shoe top is now approximately **+262.678 mm**. The main fabric attaches to the rim at **+125 mm**, spans to the shoe at **+175 mm**, and retains its 40 mm shoe-side clamping return with bolt line at **+195 mm**. The fabric developed section width is approximately **422.7 mm** (including the rim flat and shoe-side return), with a smooth downward curve, with 75 mm sag relative to the line joining the attachments. The 50 mm rise and 75 mm sag are explicit review settings for the requested slightly raised shoe and looser sheet.

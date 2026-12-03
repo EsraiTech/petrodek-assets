@@ -1,0 +1,30 @@
+{
+  "units": "mm",
+  "status": "Approved elevation basis; linkage synthesis pending",
+  "shoeTopAboveRimAngle": 100,
+  "rimAngleTopAboveRimPlateTop": 25,
+  "rimSpace": { "minimum": 100, "nominal": 200, "normalMaximum": 300, "designMaximum": 350 },
+  "exampleTank": {
+    "datum": "Bottom of outer rim plate",
+    "rimPlateHeight": 1000,
+    "designLiquidLevel": 200,
+    "rimPlateTopAboveUpperDeck": 100
+  },
+  "studyCriteria": {
+    "minimumShoeAboveLiquid": 610,
+    "minimumShoeImmersion": 100,
+    "criteriaStatus": "Working criteria; confirm applicable project API edition and requirements before manufacture",
+    "verticalDriftTarget": 0,
+    "verticalDriftAcceptanceTolerance": null,
+    "rainProtection": "Provided by secondary seal; retain its clearance envelope in primary-only study"
+  },
+  "parameterRules": [
+    "Fix shoe top 100 mm above rim-angle top in the roof-relative frame.",
+    "Keep scissor mounting datums independent of tank-specific liquid level and lower shoe extension.",
+    "Vary the shoe lower edge to provide required immersion; derive the developed blank separately from the finished vertical envelope.",
+    "Check above-liquid shoe extension separately; lengthening the bottom cannot remedy insufficient upper extension.",
+    "Solve JT07 with one fixed manufactured hole pattern throughout the 100–350 mm rim-space range.",
+    "Demonstrate shoe height retention through physical linkage constraints, not an artificial animation Y lock.",
+    "Recheck loads, contact and stability when lower shoe extension changes, even if the mechanism geometry is retained."
+  ]
+}
