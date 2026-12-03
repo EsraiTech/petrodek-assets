@@ -1,5 +1,24 @@
 {
   "metadata": {
+    "rimClampingChannels": {
+      "length": 0.25,
+      "webWidth": 0.04,
+      "depth": 0.01,
+      "thickness": 0.0016,
+      "boltPitch": 0.15,
+      "holeDiameter": 0.012,
+      "centres": [
+        -0.275,
+        0,
+        0.275
+      ],
+      "radialCentre": 0.035,
+      "fabricTop": 0.126,
+      "angleUnderside": 0.119,
+      "count": 3,
+      "boltCount": 6,
+      "hardwareGrip": 0.017000000000000015
+    },
     "bottomWebTestPoints": [
       [
         -0.27222338705653115,
@@ -44,7 +63,7 @@
       "P16": 1,
       "P02": 1,
       "P03": 4,
-      "P04": 1
+      "P04": 3
     },
     "jointRecords": [
       {
@@ -183,49 +202,172 @@
         "type": "carriage"
       },
       {
+        "kind": "joint-hardware",
         "jointId": "JT02",
         "station": null,
+        "instance": "RC1-1",
+        "type": "hex",
+        "diameter": 0.01,
+        "length": 0.05,
+        "grip": 0.017000000000000015,
+        "headWasherThickness": 0.002,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
-        "length": 0.05,
-        "type": "hex"
+        "underHeadLength": 0.05,
+        "reviewDimensions": true,
+        "reviewNotes": [
+          "Pin/bolt diameters and lengths from user joint register Rev03; all clevis pins 10 \u00d7 130 mm",
+          "Washer/head/nut/cotter dimensions and thread/neck detail are illustrative",
+          "No unspecified bush or spacer has been inserted; pivot clearances remain review values"
+        ],
+        "channelIndex": 1,
+        "sourcePartId": null,
+        "shaftStart": [
+          0.035,
+          0.11699999999999999,
+          -0.35000000000000003
+        ]
       },
       {
+        "kind": "joint-hardware",
         "jointId": "JT02",
         "station": null,
+        "instance": "RC1-2",
+        "type": "hex",
+        "diameter": 0.01,
+        "length": 0.05,
+        "grip": 0.017000000000000015,
+        "headWasherThickness": 0.002,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
-        "length": 0.05,
-        "type": "hex"
+        "underHeadLength": 0.05,
+        "reviewDimensions": true,
+        "reviewNotes": [
+          "Pin/bolt diameters and lengths from user joint register Rev03; all clevis pins 10 \u00d7 130 mm",
+          "Washer/head/nut/cotter dimensions and thread/neck detail are illustrative",
+          "No unspecified bush or spacer has been inserted; pivot clearances remain review values"
+        ],
+        "channelIndex": 1,
+        "sourcePartId": null,
+        "shaftStart": [
+          0.035,
+          0.11699999999999999,
+          -0.2
+        ]
       },
       {
+        "kind": "joint-hardware",
         "jointId": "JT02",
         "station": null,
+        "instance": "RC2-1",
+        "type": "hex",
+        "diameter": 0.01,
+        "length": 0.05,
+        "grip": 0.017000000000000015,
+        "headWasherThickness": 0.002,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
-        "length": 0.05,
-        "type": "hex"
+        "underHeadLength": 0.05,
+        "reviewDimensions": true,
+        "reviewNotes": [
+          "Pin/bolt diameters and lengths from user joint register Rev03; all clevis pins 10 \u00d7 130 mm",
+          "Washer/head/nut/cotter dimensions and thread/neck detail are illustrative",
+          "No unspecified bush or spacer has been inserted; pivot clearances remain review values"
+        ],
+        "channelIndex": 2,
+        "sourcePartId": null,
+        "shaftStart": [
+          0.035,
+          0.11699999999999999,
+          -0.075
+        ]
       },
       {
+        "kind": "joint-hardware",
         "jointId": "JT02",
         "station": null,
+        "instance": "RC2-2",
+        "type": "hex",
+        "diameter": 0.01,
+        "length": 0.05,
+        "grip": 0.017000000000000015,
+        "headWasherThickness": 0.002,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
-        "length": 0.05,
-        "type": "hex"
+        "underHeadLength": 0.05,
+        "reviewDimensions": true,
+        "reviewNotes": [
+          "Pin/bolt diameters and lengths from user joint register Rev03; all clevis pins 10 \u00d7 130 mm",
+          "Washer/head/nut/cotter dimensions and thread/neck detail are illustrative",
+          "No unspecified bush or spacer has been inserted; pivot clearances remain review values"
+        ],
+        "channelIndex": 2,
+        "sourcePartId": null,
+        "shaftStart": [
+          0.035,
+          0.11699999999999999,
+          0.075
+        ]
       },
       {
+        "kind": "joint-hardware",
         "jointId": "JT02",
         "station": null,
+        "instance": "RC3-1",
+        "type": "hex",
+        "diameter": 0.01,
+        "length": 0.05,
+        "grip": 0.017000000000000015,
+        "headWasherThickness": 0.002,
         "washerCount": 2,
         "cotterCount": 0,
         "nutCount": 1,
+        "underHeadLength": 0.05,
+        "reviewDimensions": true,
+        "reviewNotes": [
+          "Pin/bolt diameters and lengths from user joint register Rev03; all clevis pins 10 \u00d7 130 mm",
+          "Washer/head/nut/cotter dimensions and thread/neck detail are illustrative",
+          "No unspecified bush or spacer has been inserted; pivot clearances remain review values"
+        ],
+        "channelIndex": 3,
+        "sourcePartId": null,
+        "shaftStart": [
+          0.035,
+          0.11699999999999999,
+          0.2
+        ]
+      },
+      {
+        "kind": "joint-hardware",
+        "jointId": "JT02",
+        "station": null,
+        "instance": "RC3-2",
+        "type": "hex",
+        "diameter": 0.01,
         "length": 0.05,
-        "type": "hex"
+        "grip": 0.017000000000000015,
+        "headWasherThickness": 0.002,
+        "washerCount": 2,
+        "cotterCount": 0,
+        "nutCount": 1,
+        "underHeadLength": 0.05,
+        "reviewDimensions": true,
+        "reviewNotes": [
+          "Pin/bolt diameters and lengths from user joint register Rev03; all clevis pins 10 \u00d7 130 mm",
+          "Washer/head/nut/cotter dimensions and thread/neck detail are illustrative",
+          "No unspecified bush or spacer has been inserted; pivot clearances remain review values"
+        ],
+        "channelIndex": 3,
+        "sourcePartId": null,
+        "shaftStart": [
+          0.035,
+          0.11699999999999999,
+          0.35000000000000003
+        ]
       }
     ],
     "sectionWidth": 0.825,
@@ -1025,198 +1167,6 @@
           "previousY": 0.32232233047033637,
           "currentY": 0.195,
           "deltaY": -0.12732233047033636
-        },
-        {
-          "partId": "P04",
-          "jointId": null,
-          "station": null,
-          "previousY": 0,
-          "currentY": 0,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
-        },
-        {
-          "partId": null,
-          "jointId": "JT02",
-          "station": null,
-          "previousY": 0.11699999999999999,
-          "currentY": 0.11699999999999999,
-          "deltaY": 0
         }
       ],
       "pusherPlateMount": {
@@ -1627,16 +1577,16 @@
       "barrierBottom": 0.125,
       "barrierTop": 0.126,
       "clampBottom": 0.126,
-      "clampThickness": 0.003,
-      "clampTop": 0.129,
-      "washerBottom": 0.129,
-      "nutBottom": 0.131,
+      "clampThickness": 0.01,
+      "clampTop": 0.136,
+      "washerBottom": 0.136,
+      "nutBottom": 0.138,
       "secondaryInstallationSurface": 0.126
     },
     "cutaway": "Front primary fabric cropped at Z=100 mm; all parts except complete P14 cropped at \u00b1412.5 mm; section geometry is baked and exported",
     "reviewNotes": [
       "P08 restored to rim extension while shoe and fabric remain lowered. JT07 is open and explicitly reported; this is an assembly review state, not a connected or verified mechanism.",
-      "P04 standalone 30 \u00d7 3 mm clamp remains illustrative.",
+      "P04 uses three two-bolt clamping channels; reference 250 \u00d7 40 mm web, 10 mm returns, 1.6 mm sheet. Bend radius and 12 mm clearance bores remain review values.",
       "Shell follows the 15 m tank radius and extends with the shoe plate to cover the complete P14 arm footprint. Roof context remains a cropped local section.",
       "P16 is the adjacent between-station pusher, not moved onto the scissor axis."
     ],
@@ -3050,11 +3000,11 @@
         -0.27209916710853577,
         0.07292480766773224,
         -0.4124999940395355,
-        0.07673139870166779,
+        0.06000040844082832,
         0.2150000035762787,
         0.10000000149011612
       ],
-      "vertices": 15204,
+      "vertices": 15216,
       "completePart": false,
       "sourceVertexCount": null,
       "finite": true,
@@ -3761,7 +3711,7 @@
       ]
     },
     {
-      "name": "P04 \u2014 Rim Clamp / illustrative 30 x 3 mm bar",
+      "name": "P04 \u2014 Two-bolt rim clamping channel 1",
       "material": {
         "name": "Mekseal \u2014 brushed stainless steel",
         "metalness": 1,
@@ -3772,14 +3722,72 @@
       "partId": "P04",
       "jointId": null,
       "bounds": [
-        0.020000191405415535,
+        0.015000000596046448,
         0.12600000202655792,
-        -0.4124999940395355,
-        0.06671127676963806,
-        0.1289999932050705,
-        0.4124999940395355
+        -0.4000000059604645,
+        0.054999999701976776,
+        0.13600000739097595,
+        -0.15000000596046448
       ],
-      "vertices": 16554,
+      "vertices": 3180,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "P04 \u2014 Two-bolt rim clamping channel 2",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": "P04",
+      "jointId": null,
+      "bounds": [
+        0.015000000596046448,
+        0.12600000202655792,
+        -0.125,
+        0.054999999701976776,
+        0.13600000739097595,
+        0.125
+      ],
+      "vertices": 3180,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "P04 \u2014 Two-bolt rim clamping channel 3",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": "P04",
+      "jointId": null,
+      "bounds": [
+        0.015000000596046448,
+        0.12600000202655792,
+        0.15000000596046448,
+        0.054999999701976776,
+        0.13600000739097595,
+        0.4000000059604645
+      ],
+      "vertices": 3180,
       "completePart": false,
       "sourceVertexCount": null,
       "finite": true,
@@ -3801,12 +3809,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.02518504485487938,
-        0.11060000211000443,
-        0.27900001406669617,
-        0.044814955443143845,
-        0.16699999570846558,
-        0.29600000381469727
+        0.02518504470586777,
+        0.11060000016167759,
+        -0.35850000046193603,
+        0.044814955294132236,
+        0.16700000074505805,
+        -0.34149999953806404
       ],
       "vertices": 1572,
       "completePart": false,
@@ -3830,12 +3838,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.02500000037252903,
-        0.11699999868869781,
-        0.277503103017807,
-        0.044999998062849045,
-        0.11900000274181366,
-        0.29749688506126404
+        0.02500000022351742,
+        0.11699999999999999,
+        -0.3599968919530511,
+        0.044999999776482585,
+        0.1190000000949949,
+        -0.34000310804694894
       ],
       "vertices": 3024,
       "completePart": false,
@@ -3859,12 +3867,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.02500000037252903,
-        0.1289999932050705,
-        0.277503103017807,
-        0.044999998062849045,
-        0.13099999725818634,
-        0.29749688506126404
+        0.02500000022351742,
+        0.136,
+        -0.3599968919530511,
+        0.044999999776482585,
+        0.1380000000949949,
+        -0.34000310804694894
       ],
       "vertices": 3024,
       "completePart": false,
@@ -3888,12 +3896,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.02518504485487938,
-        0.13099999725818634,
-        0.27900001406669617,
-        0.044814955443143845,
-        0.13899999856948853,
-        0.29600000381469727
+        0.02518504470586777,
+        0.138,
+        -0.35850000046193603,
+        0.044814955294132236,
+        0.14600000037997962,
+        -0.34149999953806404
       ],
       "vertices": 1584,
       "completePart": false,
@@ -3917,12 +3925,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.025919828563928604,
-        0.11060000211000443,
-        0.13209889829158783,
-        0.045548755675554276,
-        0.16699999570846558,
-        0.14919620752334595
+        0.02518504470586777,
+        0.11060000016167759,
+        -0.208500000461936,
+        0.044814955294132236,
+        0.16700000074505805,
+        -0.19149999953806401
       ],
       "vertices": 1572,
       "completePart": false,
@@ -3946,12 +3954,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.025734793394804,
-        0.11699999868869781,
-        0.130648672580719,
-        0.04573379084467888,
-        0.11900000274181366,
-        0.15064643323421478
+        0.02500000022351742,
+        0.11699999999999999,
+        -0.2099968919530511,
+        0.044999999776482585,
+        0.1190000000949949,
+        -0.19000310804694892
       ],
       "vertices": 3024,
       "completePart": false,
@@ -3975,12 +3983,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.025734793394804,
-        0.1289999932050705,
-        0.130648672580719,
-        0.04573379084467888,
-        0.13099999725818634,
-        0.15064643323421478
+        0.02500000022351742,
+        0.136,
+        -0.2099968919530511,
+        0.044999999776482585,
+        0.1380000000949949,
+        -0.19000310804694892
       ],
       "vertices": 3024,
       "completePart": false,
@@ -4004,12 +4012,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.025919828563928604,
-        0.13099999725818634,
-        0.13209889829158783,
-        0.045548755675554276,
-        0.13899999856948853,
-        0.14919620752334595
+        0.02518504470586777,
+        0.138,
+        -0.208500000461936,
+        0.044814955294132236,
+        0.14600000037997962,
+        -0.19149999953806401
       ],
       "vertices": 1584,
       "completePart": false,
@@ -4033,12 +4041,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.02812410518527031,
-        0.11060000211000443,
-        -0.014786655083298683,
-        0.047750089317560196,
-        0.16699999570846558,
-        0.002406237879768014
+        0.02518504470586777,
+        0.11060000016167759,
+        -0.083500000461936,
+        0.044814955294132236,
+        0.16700000074505805,
+        -0.06649999953806399
       ],
       "vertices": 1572,
       "completePart": false,
@@ -4062,12 +4070,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.027939097955822945,
-        0.11699999868869781,
-        -0.01619008742272854,
-        0.04793509840965271,
-        0.11900000274181366,
-        0.003809669753536582
+        0.02500000022351742,
+        0.11699999999999999,
+        -0.08499689195305109,
+        0.044999999776482585,
+        0.1190000000949949,
+        -0.06500310804694891
       ],
       "vertices": 3024,
       "completePart": false,
@@ -4091,12 +4099,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.027939097955822945,
-        0.1289999932050705,
-        -0.01619008742272854,
-        0.04793509840965271,
-        0.13099999725818634,
-        0.003809669753536582
+        0.02500000022351742,
+        0.136,
+        -0.08499689195305109,
+        0.044999999776482585,
+        0.1380000000949949,
+        -0.06500310804694891
       ],
       "vertices": 3024,
       "completePart": false,
@@ -4120,12 +4128,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.02812410518527031,
-        0.13099999725818634,
-        -0.014786655083298683,
-        0.047750089317560196,
-        0.13899999856948853,
-        0.002406237879768014
+        0.02518504470586777,
+        0.138,
+        -0.083500000461936,
+        0.044814955294132236,
+        0.14600000037997962,
+        -0.066499999538064
       ],
       "vertices": 1584,
       "completePart": false,
@@ -4149,12 +4157,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.031797654926776886,
-        0.11060000211000443,
-        -0.16164198517799377,
-        0.0514187328517437,
-        0.16699999570846558,
-        -0.14435522258281708
+        0.02518504470586777,
+        0.11060000016167759,
+        0.066499999538064,
+        0.044814955294132236,
+        0.16700000074505805,
+        0.08350000046193601
       ],
       "vertices": 1572,
       "completePart": false,
@@ -4178,12 +4186,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.031610168516635895,
-        0.11699999868869781,
-        -0.16299846768379211,
-        0.05160622298717499,
-        0.11900000274181366,
-        -0.14299872517585754
+        0.02500000022351742,
+        0.11699999999999999,
+        0.06500310804694891,
+        0.044999999776482585,
+        0.1190000000949949,
+        0.08499689195305109
       ],
       "vertices": 3024,
       "completePart": false,
@@ -4207,12 +4215,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.031610168516635895,
-        0.1289999932050705,
-        -0.16299846768379211,
-        0.05160622298717499,
-        0.13099999725818634,
-        -0.14299872517585754
+        0.02500000022351742,
+        0.136,
+        0.06500310804694891,
+        0.044999999776482585,
+        0.1380000000949949,
+        0.08499689195305109
       ],
       "vertices": 3024,
       "completePart": false,
@@ -4236,12 +4244,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.031797654926776886,
-        0.13099999725818634,
-        -0.16164198517799377,
-        0.0514187328517437,
-        0.13899999856948853,
-        -0.14435522258281708
+        0.02518504470586777,
+        0.138,
+        0.066499999538064,
+        0.044814955294132236,
+        0.14600000037997962,
+        0.083500000461936
       ],
       "vertices": 1584,
       "completePart": false,
@@ -4265,12 +4273,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.036940112709999084,
-        0.11060000211000443,
-        -0.30845239758491516,
-        0.05655432119965553,
-        0.16699999570846558,
-        -0.2910734713077545
+        0.02518504470586777,
+        0.11060000016167759,
+        0.19149999953806401,
+        0.044814955294132236,
+        0.16700000074505805,
+        0.208500000461936
       ],
       "vertices": 1572,
       "completePart": false,
@@ -4294,12 +4302,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.03674770146608353,
-        0.11699999868869781,
-        -0.30976179242134094,
-        0.05674672871828079,
-        0.11900000274181366,
-        -0.28976407647132874
+        0.02500000022351742,
+        0.11699999999999999,
+        0.19000310804694892,
+        0.044999999776482585,
+        0.1190000000949949,
+        0.2099968919530511
       ],
       "vertices": 3024,
       "completePart": false,
@@ -4323,12 +4331,12 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.03674770146608353,
-        0.1289999932050705,
-        -0.30976179242134094,
-        0.05674672871828079,
-        0.13099999725818634,
-        -0.28976407647132874
+        0.02500000022351742,
+        0.136,
+        0.19000310804694892,
+        0.044999999776482585,
+        0.1380000000949949,
+        0.2099968919530511
       ],
       "vertices": 3024,
       "completePart": false,
@@ -4352,12 +4360,128 @@
       "partId": null,
       "jointId": "JT02",
       "bounds": [
-        0.036940112709999084,
-        0.13099999725818634,
-        -0.30845239758491516,
-        0.05655432119965553,
-        0.13899999856948853,
-        -0.2910734713077545
+        0.02518504470586777,
+        0.138,
+        0.19149999953806401,
+        0.044814955294132236,
+        0.14600000037997962,
+        0.208500000461936
+      ],
+      "vertices": 1584,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 hex bolt",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.02518504470586777,
+        0.11060000016167759,
+        0.34149999953806404,
+        0.044814955294132236,
+        0.16700000074505805,
+        0.35850000046193603
+      ],
+      "vertices": 1572,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.02500000022351742,
+        0.11699999999999999,
+        0.34000310804694894,
+        0.044999999776482585,
+        0.1190000000949949,
+        0.3599968919530511
+      ],
+      "vertices": 3024,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.02500000022351742,
+        0.136,
+        0.34000310804694894,
+        0.044999999776482585,
+        0.1380000000949949,
+        0.3599968919530511
+      ],
+      "vertices": 3024,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT02 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT02",
+      "bounds": [
+        0.02518504470586777,
+        0.138,
+        0.34149999953806404,
+        0.044814955294132236,
+        0.14600000037997962,
+        0.35850000046193603
       ],
       "vertices": 1584,
       "completePart": false,
@@ -4389,7 +4513,12 @@
     "oneAdjacentP16": true,
     "oneShoeSection": true,
     "primaryFabricPresent": true,
-    "primaryRimClampPresent": true,
+    "channelHolesClear": true,
+    "channelLegsSeatOnFabric": true,
+    "threeRimChannels": true,
+    "twoBoltsPerChannel": true,
+    "sixPairedRimBoltSets": true,
+    "channelGrip17": true,
     "noSecondary": true,
     "sectionWidth": true,
     "geometryFinite": true,
@@ -4411,9 +4540,9 @@
     "shoeBracketPitch75": true
   },
   "glb": {
-    "bytes": 12674672,
-    "meshCount": 99,
-    "nodes": 135
+    "bytes": 12870076,
+    "meshCount": 106,
+    "nodes": 146
   },
   "browserErrors": []
 }

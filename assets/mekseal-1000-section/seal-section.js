@@ -3,9 +3,11 @@ import {createSectionBay,PRIMARY_SEAL} from './tanklab/primary-seal.js';
 import {cropZ,clipZ} from './clip-solid.js';
 import {createSteelFinish,addSteelUV} from './steel-finish.js';
 import {createShoePlateGeometry,shoePlateHoles,SHOE_PLATE_MAIN} from './tanklab/shoe-plate.js';
+import {createRimClampingChannels,RIM_CHANNEL} from './rim-clamping-channels.js';
 import {PUSHER_PLATE} from './tanklab/pusher-plate.js';
 export function createMeksealSection(){
  const bay=createSectionBay();
+ for(const child of [...bay.children])if(child.userData.partId==='P04'||child.userData.jointId==='JT02')child.removeFromParent();
  const shoePart=bay.children.find(c=>c.userData.partId==='P01');
  const shoeGeo=createShoePlateGeometry({variant:'main',installed:true,radius:PRIMARY_SEAL.contactRadius,installedMaxSpan:.150,lapTaper:SHOE_PLATE_MAIN.thickness+.0002,includeBottomHoles:false});
  // Smooth the genuinely cylindrical web analytically. Keep folds and formed
@@ -72,7 +74,7 @@ export function createMeksealSection(){
  for(const child of bay.children){
   const d=child.userData;if(d.station!=null&&d.station!==2)continue;
   const holder=new THREE.Group();holder.name=child.name;holder.userData={...d,sourceStation:d.station??null,sourcePartId:d.partId??(d.detailCategory==='fabric'?'P02':null),sectionSample:true};if(d.jointId)holder.userData.shaftStart=new THREE.Vector3().setFromMatrixPosition(frame.clone().multiply(child.matrixWorld)).toArray();
-  child.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(frame.clone().multiply(o.matrixWorld));const cropped=d.partId==='P14'?g:cropZ(g,d.partId==='P01'?-.480:-width/2,d.partId==='P01'?.950:width/2);if(d.partId==='P14'){cropped.computeBoundingBox();cropped.userData.completePart=true;cropped.userData.sourceVertexCount=o.geometry.attributes.position.count;}if(!cropped||!cropped.attributes.position.count)return;const material=d.detailCategory==='fabric'?o.material.clone():d.partId==='P01'?smoothShoeMaterial:steelMaterial;material.side=THREE.DoubleSide;material.polygonOffset=false;if(d.detailCategory==='fabric'){material.name='Continuous primary seal — black fabric';material.metalness=0;material.roughness=.9;}
+  child.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(frame.clone().multiply(o.matrixWorld));if(d.detailCategory==='fabric'){const p=g.attributes.position;for(let i=0;i<p.count;i++){const sz=zOffset-p.getZ(i),r=Math.hypot(PRIMARY_SEAL.rimRadius-p.getX(i),sz),f=Math.max(0,Math.min(1,(r-rimExit)/(shoeRadius-rimExit))),offset=r-Math.sqrt(Math.max(0,r*r-sz*sz));p.setX(i,p.getX(i)-offset*(1-f));}g.computeVertexNormals();}const cropped=d.partId==='P14'?g:cropZ(g,d.partId==='P01'?-.480:-width/2,d.partId==='P01'?.950:width/2);if(d.partId==='P14'){cropped.computeBoundingBox();cropped.userData.completePart=true;cropped.userData.sourceVertexCount=o.geometry.attributes.position.count;}if(!cropped||!cropped.attributes.position.count)return;const material=d.detailCategory==='fabric'?o.material.clone():d.partId==='P01'?smoothShoeMaterial:steelMaterial;material.side=THREE.DoubleSide;material.polygonOffset=false;if(d.detailCategory==='fabric'){material.name='Continuous primary seal — black fabric';material.metalness=0;material.roughness=.9;}
    if(d.detailCategory!=='fabric'&&d.partId!=='P01')addSteelUV(cropped,d.partId);const mesh=new THREE.Mesh(cropped,material);mesh.name=o.name;mesh.userData={...o.userData,partId:d.partId??(d.detailCategory==='fabric'?'P02':null),jointId:d.jointId??o.userData.jointId,station:d.station??null,sourceUnscaled:true};mesh.castShadow=false;mesh.receiveShadow=false;holder.add(mesh);
    if(d.detailCategory==='fabric'){mesh.userData.partId='P02';const cut=clipZ(cropped,.10,true);cutParts.push({mesh,full:cropped,cut});}
   });
@@ -81,7 +83,12 @@ export function createMeksealSection(){
   if(d.jointId)jointRecords.push({jointId:d.jointId,station:d.station,washerCount:d.washerCount,cotterCount:d.cotterCount,nutCount:d.nutCount,length:d.length,type:d.type});
   group.add(holder);
  }
- group.userData={bottomWebTestPoints,shoeBottomHolesRemoved:true,assemblyStatus:'JT07 unresolved',product:'Mekseal 1000',designScissorsPerFullShoe:3,displayedScissorStations:1,sourceStation:2,secondarySealInstalled:false,partCounts:counts,jointRecords,sectionWidth:width,sourceZOffset:zOffset,alignment,interfaces,rimSeat:bay.userData.rimSeat,cutaway:'Front primary fabric cropped at Z=100 mm; all parts except complete P14 cropped at ±412.5 mm; section geometry is baked and exported',reviewNotes:['P08 restored to rim extension while shoe and fabric remain lowered. JT07 is open and explicitly reported; this is an assembly review state, not a connected or verified mechanism.','P04 standalone 30 × 3 mm clamp remains illustrative.','Shell follows the 15 m tank radius and extends with the shoe plate to cover the complete P14 arm footprint. Roof context remains a cropped local section.','P16 is the adjacent between-station pusher, not moved onto the scissor axis.']};
+ const paired=createRimClampingChannels(steelMaterial);
+ for(const channel of paired.channels)group.add(channel);
+ for(const set of paired.hardware){group.add(set);jointRecords.push({...set.userData});}
+ counts.P04=paired.channels.length;
+ Object.assign(bay.userData.rimSeat,{clampBottom:RIM_CHANNEL.fabricTop,clampThickness:RIM_CHANNEL.depth,clampTop:paired.top,washerBottom:paired.top,nutBottom:paired.top+.002});
+ group.userData={rimClampingChannels:{...RIM_CHANNEL,count:paired.channels.length,boltCount:paired.hardware.length,hardwareGrip:paired.grip},bottomWebTestPoints,shoeBottomHolesRemoved:true,assemblyStatus:'JT07 unresolved',product:'Mekseal 1000',designScissorsPerFullShoe:3,displayedScissorStations:1,sourceStation:2,secondarySealInstalled:false,partCounts:counts,jointRecords,sectionWidth:width,sourceZOffset:zOffset,alignment,interfaces,rimSeat:bay.userData.rimSeat,cutaway:'Front primary fabric cropped at Z=100 mm; all parts except complete P14 cropped at ±412.5 mm; section geometry is baked and exported',reviewNotes:['P08 restored to rim extension while shoe and fabric remain lowered. JT07 is open and explicitly reported; this is an assembly review state, not a connected or verified mechanism.','P04 uses three two-bolt clamping channels; reference 250 × 40 mm web, 10 mm returns, 1.6 mm sheet. Bend radius and 12 mm clearance bores remain review values.','Shell follows the 15 m tank radius and extends with the shoe plate to cover the complete P14 arm footprint. Roof context remains a cropped local section.','P16 is the adjacent between-station pusher, not moved onto the scissor axis.']};
  function setCutaway(open){for(const p of cutParts)p.mesh.geometry=open?p.cut:p.full;group.userData.fabricCutaway=!!open;}
  setCutaway(true);return {group,setCutaway,counts,skipped};
 }

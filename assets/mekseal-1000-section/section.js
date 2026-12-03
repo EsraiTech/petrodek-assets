@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from '../ddfr-rim-section/vendor/OrbitControls.js';
 import {createMeksealSection} from './seal-section.js';
+import {rimChannelBoltZ} from './rim-clamping-channels.js';
 import {GLTFExporter} from '../ddfr-rim-section/vendor/GLTFExporter.js';
 
 // Metres, Y up. This LEFT-side local section reverses TankLab's reference
@@ -27,9 +28,11 @@ plate('P17 — Outer Rim Plate / 10 mm',0,spec.rimThickness,rimBottom,spec.rimTo
 // One extruded L profile, not overlapping boxes: preserves the complete 50 mm
 // top flat, with no self-overlap or z-fighting at its inside corner.
 const x=spec.rimThickness,t=spec.angleThickness,y=spec.angleTop,L=spec.angleLeg;
-const angleShape=new THREE.Shape();angleShape.moveTo(x,y-L);for(const p of [[x+t,y-L],[x+t,y-t],[x+L,y-t],[x+L,y],[x,y]])angleShape.lineTo(...p);angleShape.closePath();
-const angleGeo=new THREE.ExtrudeGeometry(angleShape,{depth:spec.sectionWidth,bevelEnabled:false,steps:1});angleGeo.translate(0,0,-spec.sectionWidth/2);
-part('Inward Rim Angle — 50 × 50 × 6 / 25 mm lap',angleGeo);
+const angleGroup=new THREE.Group();angleGroup.name='Inward Rim Angle — 50 × 50 × 6 / paired M10 apertures';structure.add(angleGroup);
+const vertical=new THREE.Mesh(new THREE.BoxGeometry(t,L,spec.sectionWidth),steel);vertical.position.set(x+t/2,y-L/2,0);angleGroup.add(vertical);
+const flangeShape=new THREE.Shape();flangeShape.moveTo(x+t,-spec.sectionWidth/2);flangeShape.lineTo(x+L,-spec.sectionWidth/2);flangeShape.lineTo(x+L,spec.sectionWidth/2);flangeShape.lineTo(x+t,spec.sectionWidth/2);flangeShape.closePath();
+for(const z of rimChannelBoltZ){const hole=new THREE.Path();hole.absarc(.035,z,.006,0,Math.PI*2,true);flangeShape.holes.push(hole);}
+const flangeGeo=new THREE.ExtrudeGeometry(flangeShape,{depth:t,bevelEnabled:false,steps:1,curveSegments:24});flangeGeo.rotateX(Math.PI/2);flangeGeo.translate(0,y,0);const flange=new THREE.Mesh(flangeGeo,steel);flange.name='Angle top flat — six aligned 12 mm bolt holes';angleGroup.add(flange);
 // Cropped inward ends have actual zigzag cut geometry to denote continuation.
 function deck(name,top){const w=spec.sectionWidth/2,shape=new THREE.Shape();shape.moveTo(x,-w);for(const p of [[.43,-w],[.43,-.055],[.407,-.025],[.453,.025],[.43,.055],[.43,w],[x,w]])shape.lineTo(...p);shape.closePath();const geo=new THREE.ExtrudeGeometry(shape,{depth:spec.deckThickness,bevelEnabled:false,steps:1});geo.rotateX(Math.PI/2);geo.translate(0,top,0);return part(name,geo);}
 deck('P18 — Upper Roof Deck / cropped continuation',spec.upperDeckTop);
@@ -61,7 +64,7 @@ async function glb(){return await new GLTFExporter().parseAsync(structure,{binar
 const diagnosticMaterials=new WeakMap();
 window.THREE=THREE;
 window.section={primary,tankShell,controls,spec,rimBottom,scene,structure,renderer,camera,view,render,glb,diagnostic(mode){structure.traverse(o=>{if(!o.isMesh)return;if(!diagnosticMaterials.has(o))diagnosticMaterials.set(o,o.material);o.material=mode==='clay'?new THREE.MeshStandardMaterial({color:'#a9a9a9',roughness:.8,metalness:0,side:THREE.FrontSide}):mode==='normals'?new THREE.MeshNormalMaterial({side:THREE.FrontSide}):diagnosticMaterials.get(o);});render();},measure(){structure.updateMatrixWorld(true);return structure.children.map(o=>({name:o.name,bounds:new THREE.Box3().setFromObject(o).min.toArray().concat(new THREE.Box3().setFromObject(o).max.toArray()),scale:o.scale.toArray(),triangles:o.geometry.index?o.geometry.index.count/3:o.geometry.attributes.position.count/3}));}};
-document.getElementById('part-select').onchange=e=>{const id=e.target.value;if(id==='all'){view();return;}if(id==='P14'){view('p14');return;}view();e.target.value=id;for(const o of structure.children)o.visible=o===primary.group;for(const o of primary.group.children)o.visible=o.userData.sourcePartId===id;guide.visible=false;const box=new THREE.Box3().setFromObject(primary.group.children.find(o=>o.userData.sourcePartId===id));const target=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),span=Math.max(size.y,size.x,size.z,.12)*1.5;const dir=new THREE.Vector3(2.2,1,5).normalize();camera.position.copy(target).addScaledVector(dir,span/(2*Math.tan(THREE.MathUtils.degToRad(18))));controls.target.copy(target);controls.update();document.getElementById('selection-title').textContent=e.target.selectedOptions[0].textContent;render();};
+document.getElementById('part-select').onchange=e=>{const id=e.target.value;if(id==='all'){view();return;}if(id==='P14'){view('p14');return;}view();e.target.value=id;for(const o of structure.children)o.visible=o===primary.group;for(const o of primary.group.children)o.visible=o.userData.sourcePartId===id||(id==='P04'&&o.userData.jointId==='JT02');guide.visible=false;const box=new THREE.Box3();for(const o of primary.group.children.filter(o=>o.userData.sourcePartId===id))box.union(new THREE.Box3().setFromObject(o));const target=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),span=Math.max(size.y,size.x,size.z,.12)*1.5;const dir=new THREE.Vector3(2.2,1,5).normalize();camera.position.copy(target).addScaledVector(dir,span/(2*Math.tan(THREE.MathUtils.degToRad(18))));controls.target.copy(target);controls.update();document.getElementById('selection-title').textContent=e.target.selectedOptions[0].textContent;render();};
 document.getElementById('toggle-shell').onchange=e=>{tankShell.visible=e.target.checked;render();};
 document.getElementById('toggle-guide').onchange=e=>{guide.visible=e.target.checked;render();};
 document.getElementById('cutaway').onchange=e=>{primary.setCutaway(e.target.checked);render();};view();renderer.domElement.setAttribute('aria-label','Interactive Mekseal 1000 Three.js model');document.getElementById('loading').style.display='none';window.sectionReady=true;

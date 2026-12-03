@@ -13,7 +13,7 @@ This is a section of the **three-scissors-per-shoe Mekseal 1000**, showing **one
 | P01 Shoe Plate | One cropped shell-conforming main-design plate, original 45° folds and upper countersunk forms; bottom row removed |
 | P02 Continuous Primary Barrier | Rear portion shown; front portion removed in default cut-away view |
 | P03 Shoe Clamp | Four intersecting clamp sections; legs face the fabric |
-| P04 Rim Clamp | Standalone primary clamp on fabric atop the rim-angle flat |
+| P04 Rim Clamp | Three separate two-bolt rim clamping channels; legs face the fabric |
 | P07 Shoe Bracket | One |
 | P08 Rim Bracket | One, restored to the outer rim extension: top +100 mm, mounting row +70 mm |
 | P09 Shoe Scissor | One, accepted reversed channel facing retained |
@@ -49,7 +49,7 @@ The latest user correction raises the shoe **50 mm** from the preceding lowered 
 
 `tanklab-provenance.json` records the source commit and original file hashes. `tanklab/` is a versioned snapshot of the existing reviewed part factories. Its source adaptation appends an exported single-bay entry point to `primary-seal.js`. The asset adapter then lowers the connected module rigidly to match the level-barrier correction; manufactured geometry, relative pivot positions and fastener sets remain unchanged. The secondary module is a transitive import of the source factory but is never instantiated in this asset.
 
-The reference drawing is used for part identities and the primary-only hanging arrangement. The latest explicit user correction controls P08: it is bolted to the rim extension as before. The drawing is marked not to scale; its appearance is not treated as authority to lower that bracket. P04 geometry and accessory details remain provisional. No new elevation, immersion, strength or spring-load validation is asserted. The shell now follows the same 15 m tank radius as the shoe. The shell and shoe extend from Z = −480 mm to +950 mm to cover the full P14 footprint; the cropped roof context retains its 825 mm width. P14 pushes against the shoe supported by the tank shell. Existing source contact allowances and provisional spring deflection are retained. Full-tank clamp end closure remains unresolved in TankLab.
+The reference drawing is used for part identities and the primary-only hanging arrangement. The latest explicit user correction controls P08: it is bolted to the rim extension as before. The drawing is marked not to scale; its appearance is not treated as authority to lower that bracket. P04 channel bend radius, 12 mm clearance holes and accessory details remain review values. No new elevation, immersion, strength or spring-load validation is asserted. The shell now follows the same 15 m tank radius as the shoe. The shell and shoe extend from Z = −480 mm to +950 mm to cover the full P14 footprint; the cropped roof context retains its 825 mm width. P14 pushes against the shoe supported by the tank shell. Existing source contact allowances and provisional spring deflection are retained. Full-tank clamp end closure remains unresolved in TankLab.
 
 ## Verification
 
@@ -59,7 +59,7 @@ Run from the repository root:
 python assets/mekseal-1000-section/capture.py
 ```
 
-Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 38 geometry/material/state invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. Passing these checks confirms the requested bracket position and that the JT07 mismatch is reported. It does not certify a connected mechanism or manufacturing readiness.
+Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 43 geometry/material/state invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. Passing these checks confirms the requested bracket position and that the JT07 mismatch is reported. It does not certify a connected mechanism or manufacturing readiness.
 
 ## Interactive Three.js viewer
 
@@ -74,3 +74,11 @@ Deployment succeeded. The managed preview relay was unavailable, so hosted brows
 - P01 bottom-row bolt holes and pressed forms are removed from the generated geometry, not covered with disks. Upper mounting/fabric holes and the folded edges remain. The source factory now accepts `includeBottomHoles`; this asset passes `false`, while its default remains compatible with the source model.
 - P16 mounting slots and JT13 bolts are at +70 mm, matching P08’s mounting row. This raises P16 by 142.322 mm from the prior asset pose. The part’s manufactured geometry, slot spacing and hardware grip are retained.
 - P01 has a smooth steel material without colour/roughness/bump maps. Near-radial web normals are smoothed analytically; fold and countersink normals remain distinct.
+
+## Two-bolt rim clamping channels
+
+P04 replaces the continuous rim-angle bolting flat with three independent channels across the cropped section. Each channel spans two upward JT02 M10 × 50 bolts, each with two standard washers and a hex nut. Channel reference proportions are 250 mm long, 40 mm web, 10 mm returns and 1.6 mm sheet, matching the 60 mm developed-width channel reference. Its two holes are 150 mm apart and use 12 mm review clearance. Channel centres are Z = −275, 0, +275 mm; all six bolts remain supported by the 825 mm rim angle.
+
+The channel legs bear on the primary fabric at Y = 126 mm. The web top is at 136 mm; measured hardware grip is 17 mm, retaining the 50 mm bolt length. The rim angle has six matching actual apertures. The fabric seating strip is flattened over the local angle while its free span and shoe attachment retain their existing curve. Tests check both the channel apertures and fabric contact with raycasts. The new layout describes this section only, not full-tank bolt or clamp quantities.
+
+[Inspect the rim channels](Rim-Clamping-Channels.png).
