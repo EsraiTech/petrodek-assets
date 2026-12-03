@@ -1,0 +1,37 @@
+{
+  "product": "Petrodek LMS-1000 Octacore",
+  "assembly": "Item 2 Hold Down Bar",
+  "units": "mm",
+  "source": "AEL GAD.pdf / PS/AEL/2597/01 / 02.11.2019",
+  "finish": "Hot dip galvanised after fabrication",
+  "flatOverallLength": 1090,
+  "uprightCentrePitch": 880,
+  "roundBarDiameter": 16,
+  "roundBarLength": 1050,
+  "bentUprightHeightReference": 713,
+  "crossHoleRowBelowBentFlange": 430,
+  "roundCentreBelowHoleRow": 275,
+  "mountingPitch": 220,
+  "mountingSlot": [
+    12,
+    40
+  ],
+  "crossHoles": 12,
+  "weldLegCallout": 5,
+  "currentStatus": "Review model; dimensioned formed views retained over conflicting 2A 691 mm cut length",
+  "structure": "Existing DDFR shell, decks and inward rim angle retained; context only",
+  "excluded": [
+    "Foam core",
+    "Seal casing",
+    "Barriers",
+    "Secondary seal",
+    "Unspecified fasteners"
+  ],
+  "reviewItems": [
+    "2A cut length and bend allowance/radius",
+    "2F detailed shape and placement",
+    "Weld extents and process",
+    "Galvanising allowances and tolerances",
+    "Final shared bolt/fabric stack"
+  ]
+}

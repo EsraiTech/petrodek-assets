@@ -8,6 +8,12 @@ Reusable, dimensioned Three.js visual assets for Petrodek Systems. This reposito
 
 [Read the detailed Mekseal 1000 and TankLab design learnings](docs/mekseal-1000-design-learnings.md) — approved requirements, part and joint conventions, full-gap linkage analysis, bearing/washer load paths, fabrication questions, related tank interfaces and the pending review register. Review snapshot: 3 December 2026.
 
+## Petrodek LMS-1000 Octacore
+
+[Item 2 — Hold Down Bar assembly](assets/lms-1000-octacore/README.md) · [Render](assets/lms-1000-octacore/LMS-1000-Item-2-Hold-Down.png) · [Interactive model](assets/lms-1000-octacore/index.html)
+
+First component of the liquid-mounted foam seal: fabricated MS flats, Ø16 mm round bar and galvanised weld representations. Includes 2A–2F inspection controls and records the unresolved 2A cut-length discrepancy.
+
 ## Mekseal 1000 primary-seal cut section
 
 [Render](assets/mekseal-1000-section/Mekseal-1000-Primary-Section.png) · [Scissor close-up](assets/mekseal-1000-section/Scissor-Assembly-Detail.png) · [Interactive scene](assets/mekseal-1000-section/index.html) · [Assembly notes](assets/mekseal-1000-section/README.md)

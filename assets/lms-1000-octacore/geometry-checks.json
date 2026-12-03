@@ -1,0 +1,583 @@
+{
+  "parts": [
+    {
+      "name": "2A.1 \u2014 Bent upright / 50 x 5 MS flat",
+      "bounds": [
+        -0.004999999888241291,
+        -0.5670000267028809,
+        -0.4650000035762787,
+        0.07000000029802322,
+        0.13,
+        -0.41499999165534973
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 1044
+    },
+    {
+      "name": "2A.2 \u2014 Bent upright / 50 x 5 MS flat",
+      "bounds": [
+        -0.004999999888241291,
+        -0.5670000267028809,
+        0.41499999165534973,
+        0.07000000029802322,
+        0.13,
+        0.4650000035762787
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 1044
+    },
+    {
+      "name": "2B \u2014 Lower round bar / diameter 16 x 1050",
+      "bounds": [
+        -0.010499999858438969,
+        -0.5829974961280823,
+        -0.5249999761581421,
+        0.005499999970197678,
+        -0.5670024704933166,
+        0.5249999761581421
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 500
+    },
+    {
+      "name": "2C \u2014 Cross flat / 75 x 6 x 1090",
+      "bounds": [
+        0,
+        -0.3375000011920929,
+        -0.5450000166893005,
+        0.006000000052154064,
+        -0.26250001311302185,
+        0.5450000166893005
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 2552
+    },
+    {
+      "name": "2D.1 \u2014 Local doubler / 50 x 5 x 80",
+      "bounds": [
+        -0.009999999776482582,
+        -0.32500001311302185,
+        -0.47999998927116394,
+        -0.004999999888241291,
+        -0.2750000011920929,
+        -0.4000000059604645
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 520
+    },
+    {
+      "name": "2D.2 \u2014 Local doubler / 50 x 5 x 80",
+      "bounds": [
+        -0.009999999776482582,
+        -0.32500001311302185,
+        0.4000000059604645,
+        -0.004999999888241291,
+        -0.2750000011920929,
+        0.47999998927116394
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 520
+    },
+    {
+      "name": "2E \u2014 Top mounting flat / 75 x 6 x 1090",
+      "bounds": [
+        -0.004999999888241291,
+        0.13,
+        -0.5450000166893005,
+        0.07000000029802322,
+        0.13600000005215407,
+        0.5450000166893005
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 2592
+    },
+    {
+      "name": "2F.1 \u2014 Triangular gusset / 50 x 5 stock",
+      "bounds": [
+        -0.004999999888241291,
+        0.07500000029802323,
+        -0.5149999856948853,
+        0,
+        0.1250000001117587,
+        -0.4650000035762787
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "2F.2 \u2014 Triangular gusset / 50 x 5 stock",
+      "bounds": [
+        -0.004999999888241291,
+        0.07500000029802323,
+        -0.41499999165534973,
+        0,
+        0.1250000001117587,
+        -0.36500000953674316
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "2F.3 \u2014 Triangular gusset / 50 x 5 stock",
+      "bounds": [
+        -0.004999999888241291,
+        0.07500000029802323,
+        0.36500000953674316,
+        0,
+        0.1250000001117587,
+        0.41499999165534973
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "2F.4 \u2014 Triangular gusset / 50 x 5 stock",
+      "bounds": [
+        -0.004999999888241291,
+        0.07500000029802323,
+        0.4650000035762787,
+        0,
+        0.1250000001117587,
+        0.5149999856948853
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "W2A-2E.1.1 \u2014 5 mm fillet / underside",
+      "bounds": [
+        0,
+        0.12000000022351742,
+        -0.4699999988079071,
+        0.06199999898672104,
+        0.1250000001117587,
+        -0.4650000035762787
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "W2A-2E.1.2 \u2014 5 mm fillet / underside",
+      "bounds": [
+        0,
+        0.12000000022351742,
+        -0.41499999165534973,
+        0.06199999898672104,
+        0.1250000001117587,
+        -0.4099999964237213
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "W2A-2C.1.1 \u2014 5 mm fillet",
+      "bounds": [
+        -0.004999999888241291,
+        -0.3424999964237213,
+        -0.4650000035762787,
+        0,
+        -0.3375000011920929,
+        -0.41499999165534973
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "W2A-2C.1.2 \u2014 5 mm fillet",
+      "bounds": [
+        -0.004999999888241291,
+        -0.26250001311302185,
+        -0.4650000035762787,
+        0,
+        -0.25749998807907104,
+        -0.41499999165534973
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "W2A-2B.1.1 \u2014 5 mm fillet / rod connection",
+      "bounds": [
+        -0.004999999888241291,
+        -0.5720000219345093,
+        -0.4699999988079071,
+        0,
+        -0.5670000267028809,
+        -0.4650000035762787
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "W2A-2B.1.2 \u2014 5 mm fillet / rod connection",
+      "bounds": [
+        -0.004999999888241291,
+        -0.5720000219345093,
+        -0.41499999165534973,
+        0,
+        -0.5670000267028809,
+        -0.4099999964237213
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "W2A-2E.2.1 \u2014 5 mm fillet / underside",
+      "bounds": [
+        0,
+        0.12000000022351742,
+        0.4099999964237213,
+        0.06199999898672104,
+        0.1250000001117587,
+        0.41499999165534973
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "W2A-2E.2.2 \u2014 5 mm fillet / underside",
+      "bounds": [
+        0,
+        0.12000000022351742,
+        0.4650000035762787,
+        0.06199999898672104,
+        0.1250000001117587,
+        0.4699999988079071
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "W2A-2C.2.1 \u2014 5 mm fillet",
+      "bounds": [
+        -0.004999999888241291,
+        -0.3424999964237213,
+        0.41499999165534973,
+        0,
+        -0.3375000011920929,
+        0.4650000035762787
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "W2A-2C.2.2 \u2014 5 mm fillet",
+      "bounds": [
+        -0.004999999888241291,
+        -0.26250001311302185,
+        0.41499999165534973,
+        0,
+        -0.25749998807907104,
+        0.4650000035762787
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "W2A-2B.2.1 \u2014 5 mm fillet / rod connection",
+      "bounds": [
+        -0.004999999888241291,
+        -0.5720000219345093,
+        0.4099999964237213,
+        0,
+        -0.5670000267028809,
+        0.41499999165534973
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    },
+    {
+      "name": "W2A-2B.2.2 \u2014 5 mm fillet / rod connection",
+      "bounds": [
+        -0.004999999888241291,
+        -0.5720000219345093,
+        0.4650000035762787,
+        0,
+        -0.5670000267028809,
+        0.4699999988079071
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "triangles": 8
+    }
+  ],
+  "counts": {
+    "2A": 2,
+    "2B": 1,
+    "2C": 1,
+    "2D": 2,
+    "2E": 1,
+    "2F": 4,
+    "W": 12
+  },
+  "checks": {
+    "counts": true,
+    "unitScale": true,
+    "contextHidden": true,
+    "width1090": true,
+    "allGalvanised": true
+  },
+  "render": {
+    "calls": 23,
+    "triangles": 8900
+  },
+  "glb": {
+    "bytes": 665536,
+    "meshCount": 23
+  },
+  "topology": [
+    {
+      "name": "2A.1 \u2014 Bent upright / 50 x 5 MS flat",
+      "signedVolume": 0.00018893954029183726,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "2A.2 \u2014 Bent upright / 50 x 5 MS flat",
+      "signedVolume": 0.00018893954029183726,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "2B \u2014 Lower round bar / diameter 16 x 1050",
+      "signedVolume": 0.0002110275386316952,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "2C \u2014 Cross flat / 75 x 6 x 1090",
+      "signedVolume": 0.00048710842705492174,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "2D.1 \u2014 Local doubler / 50 x 5 x 80",
+      "signedVolume": 1.9434747846166247e-05,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "2D.2 \u2014 Local doubler / 50 x 5 x 80",
+      "signedVolume": 1.943474784616648e-05,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "2E \u2014 Top mounting flat / 75 x 6 x 1090",
+      "signedVolume": 0.0004770285003035472,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "2F.1 \u2014 Triangular gusset / 50 x 5 stock",
+      "signedVolume": 6.24999760184443e-06,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "2F.2 \u2014 Triangular gusset / 50 x 5 stock",
+      "signedVolume": 6.249997601844425e-06,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "2F.3 \u2014 Triangular gusset / 50 x 5 stock",
+      "signedVolume": 6.249997601844425e-06,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "2F.4 \u2014 Triangular gusset / 50 x 5 stock",
+      "signedVolume": 6.24999760184443e-06,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "W2A-2E.1.1 \u2014 5 mm fillet / underside",
+      "signedVolume": 7.749992309138347e-07,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "W2A-2E.1.2 \u2014 5 mm fillet / underside",
+      "signedVolume": 7.749992309138471e-07,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "W2A-2C.1.1 \u2014 5 mm fillet",
+      "signedVolume": 6.249995389951457e-07,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "W2A-2C.1.2 \u2014 5 mm fillet",
+      "signedVolume": 6.250032642862858e-07,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "W2A-2B.1.1 \u2014 5 mm fillet / rod connection",
+      "signedVolume": 6.249987939378998e-08,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "W2A-2B.1.2 \u2014 5 mm fillet / rod connection",
+      "signedVolume": 6.249987939380756e-08,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "W2A-2E.2.1 \u2014 5 mm fillet / underside",
+      "signedVolume": 7.749992309138457e-07,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "W2A-2E.2.2 \u2014 5 mm fillet / underside",
+      "signedVolume": 7.749992309138337e-07,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "W2A-2C.2.1 \u2014 5 mm fillet",
+      "signedVolume": 6.249995389951476e-07,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "W2A-2C.2.2 \u2014 5 mm fillet",
+      "signedVolume": 6.250032642862858e-07,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "W2A-2B.2.1 \u2014 5 mm fillet / rod connection",
+      "signedVolume": 6.249987939375419e-08,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "W2A-2B.2.2 \u2014 5 mm fillet / rod connection",
+      "signedVolume": 6.249987939378998e-08,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    }
+  ],
+  "browserErrors": []
+}
