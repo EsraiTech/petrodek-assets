@@ -1,0 +1,21 @@
+{
+  "sheetMM": [
+    420,
+    297
+  ],
+  "scale": 0.5,
+  "lengthChain": 290,
+  "tabHolePitch": 50,
+  "pivotChain": 130,
+  "pressedHoleFromTop": 250,
+  "pressedHoleFromBottom": 40,
+  "modelInsideWidth": 106,
+  "sourcePivotDiameter": 10,
+  "modelReviewPivotDiameter": 10.5,
+  "blankReference": [
+    210,
+    290
+  ],
+  "sourceDrawing": "PS/B&R/71050/10 Rev 01 \u2014 P08_Rim Bracket.pdf",
+  "modelSourceSHA256": "2962fba7a874e9578c0aa0f66911c4f635e42391d0a3389b240d50b0432b38ce"
+}
