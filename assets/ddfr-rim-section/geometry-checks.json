@@ -13,7 +13,9 @@
     "lowerDeckTopToRimBottom": 0.02,
     "deckThickness": 0.008,
     "shellThickness": 0.012,
-    "sectionWidth": 0.55,
+    "baseSectionWidth": 0.55,
+    "sideExtensionFraction": 0.25,
+    "sectionWidth": 0.8250000000000001,
     "deckProjection": 0.43,
     "illustrative": [
       "deckThickness",
@@ -30,10 +32,10 @@
       "bounds": [
         -0.2920000000521541,
         -1.1794399869155883,
-        -0.2750000059604645,
+        -0.4124999940395355,
         -0.27999999994784597,
         0.5499999869155884,
-        0.2750000059604645
+        0.4124999940395355
       ],
       "scale": [
         1,
@@ -47,10 +49,10 @@
       "bounds": [
         1.1175870905794083e-10,
         -1.0594400202941894,
-        -0.2750000059604645,
+        -0.4124999940395355,
         0.009999999888241292,
         0.10000002029418947,
-        0.2750000059604645
+        0.4124999940395355
       ],
       "scale": [
         1,
@@ -64,10 +66,10 @@
       "bounds": [
         0.009999999776482582,
         0.07500000298023224,
-        -0.2750000059604645,
+        -0.4124999940395355,
         0.05999999865889549,
         0.125,
-        0.2750000059604645
+        0.4124999940395355
       ],
       "scale": [
         1,
@@ -81,10 +83,10 @@
       "bounds": [
         0.009999999776482582,
         -0.00800000037997961,
-        -0.2750000059604645,
+        -0.4124999940395355,
         0.453000009059906,
-        1.6838894223046058e-17,
-        0.2750000059604645
+        2.5258340507388474e-17,
+        0.4124999940395355
       ],
       "scale": [
         1,
@@ -98,10 +100,10 @@
       "bounds": [
         0.009999999776482582,
         -1.0474400520324707,
-        -0.2750000059604645,
+        -0.4124999940395355,
         0.453000009059906,
         -1.0394400358200073,
-        0.2750000059604645
+        0.4124999940395355
       ],
       "scale": [
         1,
@@ -113,6 +115,7 @@
   ],
   "checks": {
     "fiveParts": true,
+    "allPartsExtendedBothSides": true,
     "unitScale": true,
     "shellLeft": true,
     "gap280mm": true,
@@ -128,7 +131,7 @@
   },
   "renderer": "WebKit WebGL",
   "glb": {
-    "bytes": 16172,
+    "bytes": 16236,
     "meshCount": 5,
     "names": [
       "Tank Shell \u2014 illustrative 12 mm local flat section",
@@ -141,35 +144,35 @@
   "topology": [
     {
       "name": "Tank Shell \u2014 illustrative 12 mm local flat section",
-      "signedVolume": 0.011414304173901199,
+      "signedVolume": 0.01712145564235586,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "P17 \u2014 Outer Rim Plate / 10 mm",
-      "signedVolume": 0.0063769202189168294,
+      "signedVolume": 0.009565379982835194,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "Inward Rim Angle \u2014 50 \u00d7 50 \u00d7 6 / 25 mm lap",
-      "signedVolume": 0.0003101999506488445,
+      "signedVolume": 0.00046529990916476015,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "P18 \u2014 Upper Roof Deck / cropped continuation",
-      "signedVolume": 0.0018480001602843446,
+      "signedVolume": 0.0027720001402907076,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "Lower Roof Deck / top 20 mm above rim bottom",
-      "signedVolume": 0.0018480038175882412,
+      "signedVolume": 0.0027720056262463457,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0

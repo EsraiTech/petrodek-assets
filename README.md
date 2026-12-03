@@ -32,10 +32,12 @@ Metres; +Y upward, +X inward toward the tank centre, +Z tangential. The tank she
 | Lower-deck position | Top surface 20 mm above outer rim plate bottom edge |
 | Deck plate thickness | 8 mm illustrative; leaves 12 mm below lower-deck underside |
 | Shell plate thickness | 12 mm illustrative |
-| Cropped inward projection / tangential width | Approximately 430 / 550 mm, illustrative |
+| Cropped inward projection / tangential width | Approximately 430 / 825 mm; tangential span extended from 550 mm |
 | Zigzag deck ends | Continuation cuts, not a physical closure |
 
 The 20 mm request is explicitly interpreted from the lower deck's **top surface** to the rim bottom. It is not a 20 mm lip beneath the plate underside. This review interpretation is isolated in `spec.lowerDeckTopToRimBottom` for correction if needed.
+
+Every part, including the rim angle, extends 137.5 mm at each tangential side: 25% of the original 550 mm per side, giving 825 mm overall (+50%). Cross-section sizes and the rim gap are retained.
 
 ### Evidence
 
@@ -46,7 +48,7 @@ The 20 mm request is explicitly interpreted from the lower deck's **top surface*
 python assets/ddfr-rim-section/capture.py
 ```
 
-All 13 dimension/orientation checks passed. Each of the five solids has positive volume, zero open/non-manifold edges and zero degenerate triangles. Browser errors: none. Single-sided clay and normal diagnostics are included. No AI-generated image is used as geometry or texture.
+All 14 dimension/orientation checks passed. Each of the five solids has positive volume, zero open/non-manifold edges and zero degenerate triangles. Browser errors: none. Single-sided clay and normal diagnostics are included. No AI-generated image is used as geometry or texture.
 
 ### Provenance
 

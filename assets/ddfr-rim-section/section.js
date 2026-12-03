@@ -4,8 +4,9 @@ import {GLTFExporter} from './vendor/GLTFExporter.js';
 
 // Metres, Y up. This LEFT-side local section reverses TankLab's reference
 // radial frame: +X runs toward the tank centre/deck; +Z is tangential.
+// Each tangential edge extends by 25% of the original 550 mm span.
 // Accepted structural dimensions; no seal geometry is imported.
-export const spec=Object.freeze({units:'metres',shellInnerX:-.280,rimShellFaceX:0,rimThickness:.010,rimTop:.100,angleLeg:.050,angleThickness:.006,angleTop:.125,upperDeckTop:0,lowerDeckTop:-(.70+.002*14.72+.31),lowerDeckTopToRimBottom:.020,deckThickness:.008,shellThickness:.012,sectionWidth:.55,deckProjection:.43,illustrative:['deckThickness','shellThickness','sectionWidth','deckProjection','flat local section; curvature omitted']});
+export const spec=Object.freeze({units:'metres',shellInnerX:-.280,rimShellFaceX:0,rimThickness:.010,rimTop:.100,angleLeg:.050,angleThickness:.006,angleTop:.125,upperDeckTop:0,lowerDeckTop:-(.70+.002*14.72+.31),lowerDeckTopToRimBottom:.020,deckThickness:.008,shellThickness:.012,baseSectionWidth:.55,sideExtensionFraction:.25,sectionWidth:.55*(1+2*.25),deckProjection:.43,illustrative:['deckThickness','shellThickness','sectionWidth','deckProjection','flat local section; curvature omitted']});
 const rimBottom=spec.lowerDeckTop-spec.lowerDeckTopToRimBottom;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#385346');
 const structure=new THREE.Group();structure.name='TankLab — Bare DDFR Left-Side Section';structure.userData={...spec,frame:'+X inward toward tank centre; +Y up; +Z tangential',rimBottom,sealsInstalled:false};scene.add(structure);
