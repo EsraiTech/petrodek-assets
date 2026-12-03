@@ -14,3 +14,5 @@ This is the dedicated visual-asset repository, separate from the TankLab app.
 - Do not modify or deploy the TankLab app as part of an asset-only change.
 
 - For `assets/mekseal-1000-section`, retain the main three-scissor product identity while displaying one middle station. Read its README and TankLab provenance before modifying source snapshots. Never add a secondary seal to this primary-only asset without a user request.
+
+- The private interactive asset viewer is recorded in `viewer-deployment.json`. Reuse that Site ID for viewer updates; it has a separate source checkout and publishing remote. Preserve owner-only access. Never replace either Git remote with the other or deploy the asset viewer to the TankLab Site.

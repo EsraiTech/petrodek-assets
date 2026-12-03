@@ -1,5 +1,7 @@
 # Petrodek Assets
 
+[Open the private interactive Three.js viewer](https://petrodek-assets-viewer.umbercape8.chatgpt.site/)
+
 Reusable, dimensioned Three.js visual assets for Petrodek Systems. This repository is separate from the TankLab application and its publishing repository.
 
 ## Mekseal 1000 primary-seal cut section

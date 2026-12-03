@@ -1604,7 +1604,7 @@
     "reviewNotes": [
       "P08 restored to rim extension while shoe and fabric remain lowered. JT07 is open and explicitly reported; this is an assembly review state, not a connected or verified mechanism.",
       "P04 standalone 30 \u00d7 3 mm clamp remains illustrative.",
-      "Current shell/roof section is flat; seal keeps the source 15 m installed curvature, giving a small local section approximation.",
+      "Shell follows the 15 m tank radius and extends with the shoe plate to cover the complete P14 arm footprint. Roof context remains a cropped local section.",
       "P16 is the adjacent between-station pusher, not moved onto the scissor axis."
     ],
     "fabricCutaway": true
@@ -1624,12 +1624,12 @@
       "bounds": [
         -0.2787916362285614,
         -0.9226776361465454,
-        -0.4124999940395355,
-        -0.24357540905475616,
+        -0.47999998927116394,
+        -0.24022357165813446,
         0.2626776397228241,
-        0.4124999940395355
+        0.949999988079071
       ],
-      "vertices": 54264,
+      "vertices": 95040,
       "completePart": false,
       "sourceVertexCount": null,
       "finite": true,
@@ -4340,6 +4340,8 @@
   "checks": {
     "steelExceptFabric": true,
     "fabricNotMetal": true,
+    "shellCoversFullP14": true,
+    "shoeCoversFullP14": true,
     "oneP09": true,
     "twoP10": true,
     "oneP07": true,
@@ -4372,7 +4374,7 @@
     "shoeBracketPitch75": true
   },
   "glb": {
-    "bytes": 12730484,
+    "bytes": 14108600,
     "meshCount": 99,
     "nodes": 135
   },

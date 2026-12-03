@@ -27,7 +27,7 @@ JT hardware comes from the existing TankLab factories: JT05/JT06/JT07 are 10 × 
 
 - Metres, +Y up, +X inward toward the tank centre. Shell on the left, roof decks on the right.
 - The original radial frame is rotated 180° about Y and translated. All manufactured part scales remain `(1,1,1)`; no negative scale or resizing.
-- Primary section parts are clipped to Z = ±412.5 mm, matching the 825 mm section width, except P14: the complete Double Pusher Bar extends past the section edges.
+- Roof context and most primary parts retain the 825 mm section width. The complete P14 is uncut; P01 and the curved shell extend from Z = −480 mm to +950 mm behind both pusher ends.
 - A 287.5 mm tangential excerpt offset includes both the middle scissor and its adjacent P16. The missing two stations lie outside this excerpt; they are not moved to the centre.
 - The front primary fabric is cut at Z = +100 mm. The viewer can restore its full width within the excerpt.
 - `clip-solid.js` clips triangle polygons and caps closed intersection loops. Cuts are actual geometry, preserved in the exported GLB, rather than renderer-only clipping planes.
@@ -49,7 +49,7 @@ The latest user correction raises the shoe **50 mm** from the preceding lowered 
 
 `tanklab-provenance.json` records the source commit and original file hashes. `tanklab/` is a versioned snapshot of the existing reviewed part factories. Its source adaptation appends an exported single-bay entry point to `primary-seal.js`. The asset adapter then lowers the connected module rigidly to match the level-barrier correction; manufactured geometry, relative pivot positions and fastener sets remain unchanged. The secondary module is a transitive import of the source factory but is never instantiated in this asset.
 
-The reference drawing is used for part identities and the primary-only hanging arrangement. The latest explicit user correction controls P08: it is bolted to the rim extension as before. The drawing is marked not to scale; its appearance is not treated as authority to lower that bracket. P04 geometry and accessory details remain provisional. No new elevation, immersion, strength or spring-load validation is asserted. Source shoe/barrier curvature follows the 15 m tank while the structural context remains the existing flat local section; the small off-centre curvature difference remains a rendering approximation. Full-tank clamp end closure remains unresolved in TankLab.
+The reference drawing is used for part identities and the primary-only hanging arrangement. The latest explicit user correction controls P08: it is bolted to the rim extension as before. The drawing is marked not to scale; its appearance is not treated as authority to lower that bracket. P04 geometry and accessory details remain provisional. No new elevation, immersion, strength or spring-load validation is asserted. The shell now follows the same 15 m tank radius as the shoe. The shell and shoe extend from Z = −480 mm to +950 mm to cover the full P14 footprint; the cropped roof context retains its 825 mm width. P14 pushes against the shoe supported by the tank shell. Existing source contact allowances and provisional spring deflection are retained. Full-tank clamp end closure remains unresolved in TankLab.
 
 ## Verification
 
@@ -59,4 +59,12 @@ Run from the repository root:
 python assets/mekseal-1000-section/capture.py
 ```
 
-Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 32 geometry/material/state invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. Passing these checks confirms the requested bracket position and that the JT07 mismatch is reported. It does not certify a connected mechanism or manufacturing readiness.
+Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 34 geometry/material/state invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. Passing these checks confirms the requested bracket position and that the JT07 mismatch is reported. It does not certify a connected mechanism or manufacturing readiness.
+
+## Interactive Three.js viewer
+
+The viewer supports perspective orbit, zoom and pan; named-part isolation; full P14 inspection; shell and fabric visibility; review-guide control; and PNG/GLB downloads. Its private Site is published from a separate Sites checkout; the TankLab application is not changed. Neutral studio reflection cards and perspective viewing show the conductor finish on planar as well as curved surfaces.
+
+[Open the private interactive viewer](https://petrodek-assets-viewer.umbercape8.chatgpt.site/)
+
+Deployment succeeded. The managed preview relay was unavailable, so hosted browser QA was not completed; model geometry and renders were checked in headless Chromium.
