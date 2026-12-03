@@ -4,6 +4,10 @@ import {cropZ,clipZ} from './clip-solid.js';
 import {createSteelFinish,addSteelUV} from './steel-finish.js';
 import {createShoePlateGeometry,shoePlateHoles,SHOE_PLATE_MAIN} from './tanklab/shoe-plate.js';
 import {createRimClampingChannels,RIM_CHANNEL} from './rim-clamping-channels.js';
+import {solveJT07,JT07_PATTERN} from './linkage-study/jt07-linkage.js';
+import {createShoeScissorGeometry} from './tanklab/shoe-scissor.js';
+import {createRimScissorsGeometry} from './tanklab/rim-scissors.js';
+import {createJT07Bearings,JT07_BEARING} from './jt07-bearings.js';
 import {PUSHER_PLATE} from './tanklab/pusher-plate.js';
 export function createMeksealSection(){
  const bay=createSectionBay();
@@ -15,30 +19,38 @@ export function createMeksealSection(){
  const sp=shoeGeo.attributes.position,sn=shoeGeo.attributes.normal;
  for(let i=0;i<sp.count;i++){const radial=new THREE.Vector3(sp.getX(i)+PRIMARY_SEAL.contactRadius,0,sp.getZ(i)).normalize(),normal=new THREE.Vector3().fromBufferAttribute(sn,i),dot=normal.dot(radial);if(Math.abs(dot)>.995){radial.multiplyScalar(Math.sign(dot));sn.setXYZ(i,...radial.toArray());}}
  shoeGeo.userData.smoothCylindricalWeb=true;shoePart.children.find(c=>c.isMesh).geometry=shoeGeo;
- // Keep the lowered shoe/fabric, but restore P08 and its attached P14/bolts
- // to the accepted rim-extension mounting datum. Never stretch an arm to close
- // an unresolved joint: seat P10 on JT06 and report its actual JT07 shortfall.
+ // Use the accepted decimal pattern. Whole-mm locations remain a proposal.
+ const solved=solveJT07((PRIMARY_SEAL.shellRadius-PRIMARY_SEAL.rimRadius)*1000);
  const oldProfile=bay.userData.fabricProfile,levelY=bay.userData.rimSeat.barrierBottom;
- const shoeRise=.050,sagDepth=.075;
- const moduleDrop=oldProfile.at(-2)[1]-levelY-shoeRise;
+ const moduleDrop=PRIMARY_SEAL.shoeTop-solved.shoeTop/1000;
+ const shoeRise=oldProfile.at(-2)[1]-moduleDrop-levelY,sagDepth=.075;
  const sourceInterfaces=JSON.parse(JSON.stringify(bay.userData.interfaces));
- const A=new THREE.Vector3(...sourceInterfaces.shoePivot);A.y-=moduleDrop;
- const C=new THREE.Vector3(...sourceInterfaces.rimPivot);
- const X=new THREE.Vector3(...sourceInterfaces.scissorCrossing);X.y-=moduleDrop;
- const oldC=C.clone();oldC.y-=moduleDrop;
- const oldVector=X.clone().sub(oldC),targetVector=X.clone().sub(C);
- const rotation=Math.atan2(targetVector.y,targetVector.x)-Math.atan2(oldVector.y,oldVector.x);
- const restoreRimArm=new THREE.Matrix4().makeTranslation(...C.toArray()).multiply(new THREE.Matrix4().makeRotationZ(rotation)).multiply(new THREE.Matrix4().makeTranslation(...oldC.clone().negate().toArray()));
- const Q=C.clone().add(targetVector.clone().normalize().multiplyScalar(oldVector.length()));
- const movedParts=new Set(['P01','P03','P07','P09','P10']);
- const movingJoints=new Set(['JT01','JT03','JT04','JT05','JT07']);
+ const sourcePoint=p=>new THREE.Vector3(PRIMARY_SEAL.rimRadius+p[0]/1000,p[1]/1000,0);
+ const A=sourcePoint(solved.shoePivot),C=sourcePoint(solved.rimPivot),X=sourcePoint(solved.crossing),Q=X.clone();
+ const th=solved.p09Angle,ex=new THREE.Vector3(Math.cos(th),-Math.sin(th),0),ey=new THREE.Vector3(Math.sin(th),Math.cos(th),0);
+ const shoeMatrix=new THREE.Matrix4().makeBasis(ex,ey,new THREE.Vector3(0,0,1));
+ shoeMatrix.setPosition(A.clone().addScaledVector(ex,-.015).addScaledVector(ey,-.235));
+ const movedParts=new Set(['P01','P03','P07']);
+ const movingJoints=new Set(['JT01','JT03','JT04','JT05']);
  const pusherSourceMountY=-.220+PUSHER_PLATE.developedLength/2-PUSHER_PLATE.slotFromMountingEnd;
  const pusherMountY=sourceInterfaces.rimBracketMount.holeY,pusherShift=pusherMountY-pusherSourceMountY;
  const poseRecords=[];
  for(const child of bay.children){const d=child.userData,previousY=child.position.y;
   if(movedParts.has(d.partId)||movingJoints.has(d.jointId))child.position.y-=moduleDrop;
   if(d.partId==='P16'||d.jointId==='JT13')child.position.y+=pusherShift;
-  if(d.partId==='P10'&&d.station===2)child.applyMatrix4(restoreRimArm);
+  if(d.partId==='P09'&&d.station===2){
+   child.children.find(o=>o.isMesh).geometry=createShoeScissorGeometry({holeDiameter:.0105,crossingY:JT07_PATTERN.p09LocalCrossingY/1000});
+   shoeMatrix.decompose(child.position,child.quaternion,child.scale);
+  }
+  if(d.partId==='P10'&&d.station===2){
+   child.userData.centreHoleFromTop=JT07_PATTERN.p10FromTop/1000;
+   const side=Math.sign(child.position.z),rx=new THREE.Vector3(0,0,side),ry=C.clone().sub(X).normalize();
+   const m=new THREE.Matrix4().makeBasis(rx,ry,rx.clone().cross(ry));
+   m.setPosition(C.clone().addScaledVector(ry,-.130).add(new THREE.Vector3(0,0,side*.057)));
+   child.children.find(o=>o.isMesh).geometry=createRimScissorsGeometry({endHoleDiameter:.0105,centreHoleDiameter:.0105,centreHoleFromTop:JT07_PATTERN.p10FromTop/1000});
+   m.decompose(child.position,child.quaternion,child.scale);
+  }
+  if(d.jointId==='JT07'&&d.station===2){child.position.x=X.x;child.position.y=X.y;}
   poseRecords.push({partId:d.partId??null,jointId:d.jointId??null,station:d.station??null,previousY,currentY:child.position.y,deltaY:child.position.y-previousY});
  }
  // Extra developed fabric forms a smooth downward curve between fixed rim
@@ -56,11 +68,12 @@ export function createMeksealSection(){
  fabricGeometry.normalizeNormals();
  const fabricPart=bay.children.find(c=>c.userData.detailCategory==='fabric');fabricPart.geometry=fabricGeometry;
  const interfaces=JSON.parse(JSON.stringify(sourceInterfaces));
+ interfaces.shoeScissorAngle=solved.p09Angle*180/Math.PI;interfaces.shoeScissorCrossingFromTopHole=JT07_PATTERN.p09FromJT05/1000;interfaces.rimScissorCrossingFromEndHole=JT07_PATTERN.p10FromJT06/1000;interfaces.shoeScissorCentreBore='Fixed JT07 axis: 249.9 mm from P09 straight top; 253.1 mm from P10 top';
  interfaces.shoePivot=A.toArray();interfaces.scissorCrossing=X.toArray();interfaces.rimScissorCrossing=Q.toArray();
  for(const key of ['shoeBracketUpperMount','shoeBracketLowerMount']){interfaces[key].shoeHoleY-=moduleDrop;interfaces[key].bracketHoleY-=moduleDrop;}
  interfaces.rimMountElevation='P08 restored to outer rim extension: mounting row +70 mm, top +100 mm; no stand-off.';
- const jointReview={jointId:'JT07',status:'OPEN — requires geometry review',gap:Q.distanceTo(X),shoeSide:X.toArray(),rimSide:Q.toArray(),rimPivot:C.toArray(),note:'P10 seated at JT06 with original 130 mm end-to-centre hole distance; P09 and shoe remain lowered. No arm length or bore position changed.'};
- const alignment={drawing:'Mekseal Sample Drawing.pdf / schematic section, not to scale; latest user correction adds fabric slack and raises shoe slightly',levelY,moduleDrop,shoeRise,sagDepth,spanLength,fabricDevelopedWidth,shoeClampBoltY:levelY+shoeRise+.020,sourceInterfaces,poseRecords,pusherPlateMount:{holeY:pusherMountY,sourceHoleY:pusherSourceMountY,upFromPrevious:moduleDrop+pusherShift},fabricProfile:fabric,jointReview};
+ const jointReview={jointId:'JT07',status:'CLOSED — planar solution, axial seating under review',gap:Q.distanceTo(X),shoeSide:X.toArray(),rimSide:Q.toArray(),rimPivot:C.toArray(),note:'Accepted decimal hole pattern; two certified-envelope bearings added. Three millimetres axial space remains between each bearing and P10; seating and pin fit require review.'};
+ const alignment={solved,shoeTop:solved.shoeTop/1000,holePattern:JT07_PATTERN,drawing:'Mekseal Sample Drawing.pdf / schematic section, not to scale; latest user correction adds fabric slack and raises shoe slightly',levelY,moduleDrop,shoeRise,sagDepth,spanLength,fabricDevelopedWidth,shoeClampBoltY:levelY+shoeRise+.020,sourceInterfaces,poseRecords,pusherPlateMount:{holeY:pusherMountY,sourceHoleY:pusherSourceMountY,upFromPrevious:moduleDrop+pusherShift},fabricProfile:fabric,jointReview};
  bay.updateMatrixWorld(true);
  const formerBottomHolePoints=shoePlateHoles({variant:'main'}).filter(h=>h.role==='lower row').map(h=>{const a=h.x/PRIMARY_SEAL.contactRadius,rr=PRIMARY_SEAL.contactRadius-(SHOE_PLATE_MAIN.thickness+.0002)*(h.x/SHOE_PLATE_MAIN.length+.5);return new THREE.Vector3(rr*Math.cos(a)-PRIMARY_SEAL.contactRadius,h.y,rr*Math.sin(a)).applyMatrix4(shoePart.matrixWorld);});
  const group=new THREE.Group();group.name='Mekseal 1000 — one middle scissor station';
@@ -83,12 +96,14 @@ export function createMeksealSection(){
   if(d.jointId)jointRecords.push({jointId:d.jointId,station:d.station,washerCount:d.washerCount,cotterCount:d.cotterCount,nutCount:d.nutCount,length:d.length,type:d.type});
   group.add(holder);
  }
+ const bearingGroups=createJT07Bearings({crossing:new THREE.Vector3(...X.toArray()).applyMatrix4(frame),material:steelMaterial});
+ for(const bearing of bearingGroups)group.add(bearing);
  const paired=createRimClampingChannels(steelMaterial);
  for(const channel of paired.channels)group.add(channel);
  for(const set of paired.hardware){group.add(set);jointRecords.push({...set.userData});}
  counts.P04=paired.channels.length;
  Object.assign(bay.userData.rimSeat,{clampBottom:RIM_CHANNEL.fabricTop,clampThickness:RIM_CHANNEL.depth,clampTop:paired.top,washerBottom:paired.top,nutBottom:paired.top+.002});
- group.userData={rimClampingChannels:{...RIM_CHANNEL,count:paired.channels.length,boltCount:paired.hardware.length,hardwareGrip:paired.grip},bottomWebTestPoints,shoeBottomHolesRemoved:true,assemblyStatus:'JT07 unresolved',product:'Mekseal 1000',designScissorsPerFullShoe:3,displayedScissorStations:1,sourceStation:2,secondarySealInstalled:false,partCounts:counts,jointRecords,sectionWidth:width,sourceZOffset:zOffset,alignment,interfaces,rimSeat:bay.userData.rimSeat,cutaway:'Front primary fabric cropped at Z=100 mm; all parts except complete P14 cropped at ±412.5 mm; section geometry is baked and exported',reviewNotes:['P08 restored to rim extension while shoe and fabric remain lowered. JT07 is open and explicitly reported; this is an assembly review state, not a connected or verified mechanism.','P04 uses three two-bolt clamping channels; reference 250 × 40 mm web, 10 mm returns, 1.6 mm sheet. Bend radius and 12 mm clearance bores remain review values.','Shell follows the 15 m tank radius and extends with the shoe plate to cover the complete P14 arm footprint. Roof context remains a cropped local section.','P16 is the adjacent between-station pusher, not moved onto the scissor axis.']};
+ group.userData={jt07Bearings:{...JT07_BEARING,count:2,p09OuterHalfWidth:.045,p10InnerHalfSpan:.057,unassignedAxialSpaceEach:.003,physicalFitReleased:false},rimClampingChannels:{...RIM_CHANNEL,count:paired.channels.length,boltCount:paired.hardware.length,hardwareGrip:paired.grip},bottomWebTestPoints,shoeBottomHolesRemoved:true,assemblyStatus:'JT07 coaxial; bearing axial seating under review',product:'Mekseal 1000',designScissorsPerFullShoe:3,displayedScissorStations:1,sourceStation:2,secondarySealInstalled:false,partCounts:counts,jointRecords,sectionWidth:width,sourceZOffset:zOffset,alignment,interfaces,rimSeat:bay.userData.rimSeat,cutaway:'Front primary fabric cropped at Z=100 mm; all parts except complete P14 cropped at ±412.5 mm; section geometry is baked and exported',reviewNotes:['JT07 uses the accepted decimal fixed-hole solution; two 30 × 10 × 9 mm bearings have 3 mm unassigned axial space each. No spacers invented. Physical seating, shaft fit and loads remain under review.','P04 uses three two-bolt clamping channels; reference 250 × 40 mm web, 10 mm returns, 1.6 mm sheet. Bend radius and 12 mm clearance bores remain review values.','Shell follows the 15 m tank radius and extends with the shoe plate to cover the complete P14 arm footprint. Roof context remains a cropped local section.','P16 is the adjacent between-station pusher, not moved onto the scissor axis.']};
  function setCutaway(open){for(const p of cutParts)p.mesh.geometry=open?p.cut:p.full;group.userData.fabricCutaway=!!open;}
  setCutaway(true);return {group,setCutaway,counts,skipped};
 }

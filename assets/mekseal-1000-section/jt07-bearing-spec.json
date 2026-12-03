@@ -1,0 +1,50 @@
+{
+  "sourceFile": "TP 6200.xls",
+  "sheet": "TP200",
+  "certificateNumber": "S1180 /18",
+  "certificateDate": "03.05.2018",
+  "bearingSymbol": "TP 200",
+  "drawing": "PD 7095",
+  "units": "mm",
+  "dimensions": {
+    "outerDiameter": 30,
+    "outerDiameterLimits": [
+      29.991,
+      30
+    ],
+    "boreDiameter": 10,
+    "boreDiameterLimits": [
+      9.992,
+      10
+    ],
+    "outerRingWidth": 9,
+    "innerRingWidth": 9,
+    "ringWidthLimits": [
+      8.88,
+      9
+    ]
+  },
+  "installation": {
+    "jointId": "JT07",
+    "quantityPerStation": 2,
+    "quantityPerThreeScissorShoe": 6,
+    "position": "One outside each P09 flange, between P09 and the corresponding P10 member",
+    "P09OuterWidth": 90,
+    "P10InnerSeparation": 114,
+    "bearingWidthEach": 9,
+    "unassignedSpaceEach": 3,
+    "outerP10Stack": 118,
+    "oversizedWasherThicknessReview": 2.5,
+    "stackIncludingTwoWashers": 123,
+    "pinUnderHeadLength": 130,
+    "pinCrossHoleFromHeadReview": 126,
+    "remainingToCrossHoleCentreReview": 3,
+    "physicalFitReleased": false
+  },
+  "fitNotes": [
+    "Bore may be below 10 mm: nominal 10 mm clevis size alone cannot establish a sliding bearing fit. Define actual pin tolerance and finish.",
+    "Existing outer washer locations retained; no additional washers or spacers invented to fill the 3 mm internal space.",
+    "The remaining 3 mm to the model cotter-hole centre is only a geometric allowance; cross-hole and cotter dimensions remain provisional.",
+    "Certificate gives envelope and ring widths, not internal ball/race dimensions; visual model is an envelope ring, not an inferred detailed bearing section."
+  ]
+}

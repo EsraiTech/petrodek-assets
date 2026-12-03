@@ -37,13 +37,23 @@ JT hardware comes from the existing TankLab factories: JT05/JT06/JT07 are 10 × 
 
 All Mekseal rigid parts, clamps, pins, washers, nuts and bolts use a brushed stainless-steel rendering material (metalness 1, base roughness 0.34), with directional grain and neutral studio reflections. P01 uses a smooth, untextured steel finish with analytic cylindrical web normals, so its surface has no alternating texture/tessellation columns. Other rigid meshes retain the brushed finish. Grain affects colour, roughness and fine bump, without displacing the geometry. The continuous primary seal remains black non-metallic fabric. This is a visual finish change, not a change to the specified manufacturing materials or geometry.
 
-## Fabric and shoe position
+## Current JT07 bearings and shoe position
+
+The supplied **TP 6200.xls**, sheet TP200, certificate **S1180/18**, drawing **PD 7095**, specifies **30 mm OD × 10 mm bore × 9 mm inner/outer ring width**. The certificate symbol reads TP 200. Two annular envelope meshes are installed at JT07, one outside each P09 flange and inside the corresponding P10 member; six per complete three-station shoe. Internal ball/race details were not supplied and are not invented. See `jt07-bearing-spec.json`.
+
+The current model now applies the accepted decimal JT07 solution at its existing **280 mm** example gap. P09 has its actual crossing bore at **249.9 mm from straight top**; both P10 members have their actual crossing bore at **253.1 mm from top**, replacing the old midpoint hole. P08 and its rim-end pivot remain fixed; shoe elevation is solved, not locked. The rounded whole-mm proposal is not substituted without acceptance of its increased theoretical variation.
+
+The 90 mm P09 outer width, two 9 mm bearings, and P10 inner faces at ±57 mm leave **3 mm unassigned axial space each side**. Existing outer washers are retained; no spacer or extra washer has been invented. Outer P10 stack is 118 mm; with two provisional 2.5 mm washers, total grip is 123 mm under a 130 mm pin. The model cotter-hole centre at 126 mm leaves 3 mm beyond the stack; physical pin/retainer fit remains unconfirmed. Bearing bore limits are **9.992–10.000 mm**, so the nominal 10 mm pin requires an actual shaft tolerance and finish.
+
+Use **JT07 · Two Bearings and Pin** in the parts menu for an unobstructed stack inspection. `JT07-Two-Bearings.png` records that view. The full assembly remains primary-only. Geometry and GLB checks do not certify loads, bearing reactions, fits or axial retention.
+
+## Previous pose notes (superseded by solved JT07 pose)
 
 ### Approved motion-study elevation basis
 
-**JT07 analysis completed:** the user accepted ±1 mm theoretical shoe-height variation. The fixed-hole solution is P09 **249.9 mm from its straight top**, P10 **253.1 mm from its top**, replacing the old crossing locations. A 25,001-position 100–350 mm sweep predicts −0.981 to +0.964 mm error under the stated toe-contact assumption. See [the linkage study](linkage-study/README.md), [dimensional PDF](linkage-study/JT07_Linkage_Analysis.pdf) and [editable workbook](linkage-study/JT07_Hole_Proposal.xlsx). These analytical parameters are not yet integrated into the preceding rendered mesh; its open JT07 status below remains an accurate description of that older asset.
+**JT07 analysis completed:** the user accepted ±1 mm theoretical shoe-height variation. The fixed-hole solution is P09 **249.9 mm from its straight top**, P10 **253.1 mm from its top**, replacing the old crossing locations. A 25,001-position 100–350 mm sweep predicts −0.981 to +0.964 mm error under the stated toe-contact assumption. See [the linkage study](linkage-study/README.md), [dimensional PDF](linkage-study/JT07_Linkage_Analysis.pdf) and [editable workbook](linkage-study/JT07_Hole_Proposal.xlsx). These analytical parameters now drive the current model; the open-joint descriptions below document the preceding pose only.
 
-The user approved **100 mm from the rim-angle top flat to the shoe top**. This supersedes the previous shoe-top review target for the next linkage solution. Parameters are recorded in `motion-study-basis.json`; they are not yet applied to the rendered assembly, whose JT07 remains open.
+The user approved **100 mm from the rim-angle top flat to the shoe top**. This supersedes the previous shoe-top review target for the next linkage solution. Parameters are recorded in `motion-study-basis.json`; they now drive the rendered assembly through `linkage-study/jt07-linkage.js`.
 
 For the example tank, measured from the rim-plate bottom: plate top 1000 mm, angle top 1025 mm, liquid 200 mm, shoe top **1125 mm**. A shoe bottom at 100 mm provides 100 mm immersion, giving a **1025 mm finished vertical envelope**, without extra immersion margin. Above-liquid extension is 925 mm. Developed blank height must account for folds separately. With the plate top 100 mm above the upper deck, the approved shoe-top target is **+225 mm relative to the upper deck** (the current render remains approximately +262.678 mm).
 
@@ -71,7 +81,7 @@ Run from the repository root:
 python assets/mekseal-1000-section/capture.py
 ```
 
-Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 43 geometry/material/state invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. Passing these checks confirms the requested bracket position and that the JT07 mismatch is reported. It does not certify a connected mechanism or manufacturing readiness.
+Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks geometry/material/state invariants, including real crossing/bearing bore raycasts, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. Passing these checks confirms the requested bracket position, solved crossing axes, two certified bearing envelopes and the explicitly unresolved axial seating. It does not certify a connected mechanism or manufacturing readiness.
 
 ## Interactive Three.js viewer
 

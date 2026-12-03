@@ -20,13 +20,15 @@
   "assetPoseCorrection": {
     "referenceFile": "Mekseal Sample Drawing.pdf",
     "referenceSha256": "d13ae28f5f1291fcd3862e54bab6bdd489521ef8da9a17fa5a54fa9675f3fccf",
-    "authority": "Latest user corrections: P08 stays bolted to rim extension; shoe raised slightly and primary fabric made wider with a downward curve.",
-    "adapter": "seal-section.js keeps P08/P14 and JT06/JT08/JT09 at their accepted placement; sets shoe 50 mm above the previous lowered pose, adds 75 mm fabric sag, aims unscaled P10 at JT07 and records its remaining unclosed gap. Snapshot shoe-plate.js has the separately documented bottom-hole option; other manufactured part dimensions are unchanged.",
+    "authority": "User-approved 100 mm shoe projection and \u00b11 mm theoretical variation; two JT07 bearings per supplied certificate.",
+    "adapter": "seal-section.js applies the accepted decimal fixed-hole solver at the existing 280 mm example gap. P08/P14 remain on accepted datums; shoe follows solved height, P09/P10 have actual new crossing bores. Two certified-envelope bearings are added without unapproved spacers; 3 mm axial space per side remains explicit.",
     "drawingScale": "Not to scale; placement derived from level fabric, not measured from drawing pixels."
   },
   "shoePlateAssetAdaptation": "shoe-plate.js adds includeBottomHoles option (default true); this asset rebuilds P01 with false. User-requested bottom-row removal only. Analytic web normals and smooth untextured steel are applied in seal-section.js.",
   "pusherPlateAssetAdaptation": "P16 and JT13 moved to P08 mounting reference +70 mm; local part geometry unchanged.",
   "assetAdaptedHashes": {
-    "shoe-plate.js": "752de92c7d1daf94b6434944e6e12bf26d099f72f1ccb0dc7323c82dad65d628"
-  }
+    "shoe-plate.js": "752de92c7d1daf94b6434944e6e12bf26d099f72f1ccb0dc7323c82dad65d628",
+    "rim-scissors.js": "ced9adb0c077bc3693f8ed15d2abae47e60aef38601b01dd62271c10d23e9b98"
+  },
+  "rimScissorsAssetAdaptation": "Optional centreHoleFromTop argument preserves standalone default while allowing the solved JT07 bore."
 }

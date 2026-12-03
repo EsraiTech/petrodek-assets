@@ -24,7 +24,7 @@ P09's 15 mm and P10's 20 mm end-hole offsets remain unchanged. P10's former 150 
 - An illustrative ±0.5 mm independent error in each pin-to-crossing pitch increases worst theoretical error to about 1.94 mm, excluding all other errors. The accepted ±1 mm theoretical result is not a finished-assembly tolerance guarantee.
 - Spring forces, contact reactions, shoe weight/buoyancy, friction, full 3D swept clearances and unequal local gaps at the three stations remain to be checked. Contact geometry alone does not establish that compressive contact is maintained under load.
 
-The source mesh factories and live viewer still show the preceding review pose. This directory supplies the solved pattern and reusable solver; it does not silently reinterpret that old pose as validated. The lower shoe extension remains tank-specific.
+The asset adapter now uses the accepted decimal pattern and reusable solver at the existing 280 mm example gap, with actual crossing bores and two certificate-sized bearings. This integration closes the geometric axes; it does not establish physical fit, load performance or axial seating. The lower shoe extension remains tank-specific.
 
 ## Coordinate and equation contract
 
