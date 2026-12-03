@@ -1,0 +1,33 @@
+{
+  "units": "mm",
+  "dimensions": {
+    "diameter": 10,
+    "overallLength": 130,
+    "crossHoleDiameter": 3.2,
+    "crossHoleCentres": [
+      4,
+      126
+    ]
+  },
+  "status": "Review geometry, not manufacturing release",
+  "confirmedByUser": [
+    "Cotter pins at both ends of JT06; retain intended pivot movement"
+  ],
+  "retainedNominal": [
+    "10 mm pin diameter",
+    "130 mm pin length, now overall for headless pin"
+  ],
+  "reviewDimensions": [
+    "3.2 mm cross-hole diameter",
+    "4 mm symmetric end offsets",
+    "Pin and cotter material/grade, shaft fit, final axial endplay"
+  ],
+  "checks": {
+    "nativeValid": true,
+    "solidCount": 1,
+    "realCrossHoles": 2,
+    "STEPReopen": true,
+    "STEPVolumeRelativeDifference": 6.961037528400776e-07,
+    "volume": 10051.416653005657
+  }
+}

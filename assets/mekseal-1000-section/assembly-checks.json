@@ -1,5 +1,23 @@
 {
   "metadata": {
+    "jt06DoubleCotterPin": {
+      "diameter": 0.01,
+      "length": 0.13,
+      "lengthReference": "overall",
+      "crossHoleDiameter": 0.0032,
+      "crossHoleCentres": [
+        0.004,
+        0.126
+      ],
+      "washerThickness": 0.0025,
+      "cotterWireDiameterReview": 0.0012,
+      "grip": 0.114,
+      "reviewDimensions": true,
+      "headless": true,
+      "cotterCount": 2,
+      "washerCount": 2,
+      "nutCount": 0
+    },
     "axialStack": {
       "innerSpan": 0.11,
       "p10InnerHalfSpan": 0.055,
@@ -134,6 +152,10 @@
       {
         "jointId": "JT03",
         "station": 2,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -151,6 +173,10 @@
       {
         "jointId": "JT04",
         "station": 2,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -168,6 +194,10 @@
       {
         "jointId": "JT05",
         "station": 2,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -185,6 +215,10 @@
       {
         "jointId": "JT08",
         "station": 2,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -202,6 +236,10 @@
       {
         "jointId": "JT08",
         "station": 2,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -219,6 +257,10 @@
       {
         "jointId": "JT09",
         "station": 2,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -236,6 +278,10 @@
       {
         "jointId": "JT13",
         "station": 2,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -253,6 +299,10 @@
       {
         "jointId": "JT13",
         "station": 2,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -270,6 +320,10 @@
       {
         "jointId": "JT01",
         "station": null,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -287,6 +341,10 @@
       {
         "jointId": "JT01",
         "station": null,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -304,6 +362,10 @@
       {
         "jointId": "JT01",
         "station": null,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -321,6 +383,10 @@
       {
         "jointId": "JT01",
         "station": null,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -338,6 +404,10 @@
       {
         "jointId": "JT01",
         "station": null,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -355,6 +425,10 @@
       {
         "jointId": "JT07",
         "station": 2,
+        "headless": null,
+        "crossHoleCount": null,
+        "axialClearanceEach": null,
+        "nominalAxialEndplay": null,
         "headWasherCount": 1,
         "nutWasherCount": 1,
         "bearingWasherCount": 2,
@@ -372,6 +446,10 @@
       {
         "jointId": "JT06",
         "station": 2,
+        "headless": true,
+        "crossHoleCount": 2,
+        "axialClearanceEach": 0.0008999999999999998,
+        "nominalAxialEndplay": 0.0017999999999999995,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -381,10 +459,10 @@
         "threadPitch": null,
         "threadProtrusion": null,
         "washerCount": 2,
-        "cotterCount": 1,
+        "cotterCount": 2,
         "nutCount": 0,
         "length": 0.13,
-        "type": "clevis"
+        "type": "double-cotter"
       },
       {
         "kind": "joint-hardware",
@@ -3910,7 +3988,7 @@
       ]
     },
     {
-      "name": "JT06 \u2014 clevis pin",
+      "name": "JT06 \u2014 headless pin with two real cross holes",
       "material": {
         "name": "Mekseal \u2014 brushed stainless steel",
         "metalness": 1,
@@ -3921,14 +3999,14 @@
       "partId": null,
       "jointId": "JT06",
       "bounds": [
-        -0.03799999877810478,
-        0.012002486735582352,
-        0.21700000762939453,
-        -0.02199999988079071,
-        0.027997512370347977,
-        0.35100001096725464
+        -0.03500000014901161,
+        0.015001554042100906,
+        0.2225000113248825,
+        -0.02500000037252903,
+        0.024998445063829422,
+        0.35249999165534973
       ],
-      "vertices": 5040,
+      "vertices": 6132,
       "completePart": false,
       "sourceVertexCount": null,
       "finite": true,
@@ -3939,7 +4017,7 @@
       ]
     },
     {
-      "name": "JT06 \u2014 head-side oversized washer",
+      "name": "JT06 \u2014 end 1 oversized washer",
       "material": {
         "name": "Mekseal \u2014 brushed stainless steel",
         "metalness": 1,
@@ -3968,7 +4046,36 @@
       ]
     },
     {
-      "name": "JT06 \u2014 cotter-side oversized washer",
+      "name": "JT06 \u2014 end 1 cotter pin",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT06",
+      "bounds": [
+        -0.041244618594646454,
+        0.01606939360499382,
+        0.34790000319480896,
+        -0.019506579264998436,
+        0.02445843257009983,
+        0.3490999937057495
+      ],
+      "vertices": 2340,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT06 \u2014 end 2 oversized washer",
       "material": {
         "name": "Mekseal \u2014 brushed stainless steel",
         "metalness": 1,
@@ -3997,7 +4104,7 @@
       ]
     },
     {
-      "name": "JT06 \u2014 cotter pin",
+      "name": "JT06 \u2014 end 2 cotter pin",
       "material": {
         "name": "Mekseal \u2014 brushed stainless steel",
         "metalness": 1,
@@ -4010,10 +4117,10 @@
       "bounds": [
         -0.040493421256542206,
         0.015541566535830498,
-        0.22040000557899475,
+        0.22589999437332153,
         -0.01875538006424904,
         0.023930605500936508,
-        0.2215999960899353
+        0.22709999978542328
       ],
       "vertices": 2340,
       "completePart": false,
@@ -4900,7 +5007,10 @@
     "jt07HeadWashersOnOuterFace": true,
     "jt07LockNutAfterWasher": true,
     "jt07ThreadedRetention": true,
-    "otherPinFastenersRetained": true,
+    "jt06RealCrossHoles": true,
+    "jt06DoubleCotterRetention": true,
+    "jt06NoHeadOrNut": true,
+    "otherPivotFamiliesPresent": true,
     "clevis10x130": true,
     "jt05AnchorCorrect": true,
     "jt06AnchorCorrect": true,
@@ -4926,9 +5036,9 @@
     "shoeBracketPitch75": true
   },
   "glb": {
-    "bytes": 18580480,
-    "meshCount": 111,
-    "nodes": 153
+    "bytes": 18692032,
+    "meshCount": 112,
+    "nodes": 154
   },
   "browserErrors": []
 }
