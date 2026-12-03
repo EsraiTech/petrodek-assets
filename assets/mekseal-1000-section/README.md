@@ -21,7 +21,7 @@ This is a section of the **three-scissors-per-shoe Mekseal 1000**, showing **one
 | P14 Double Pusher Bar | One complete part, including both arms and end tabs; exempt from section cropping |
 | P16 Pusher Plate | One adjacent between-station plate; mounting slots share P08’s +70 mm reference |
 
-JT hardware comes from the existing TankLab factories: JT05 retains a 10 × 130 mm headed clevis pin with two oversized washers and one cotter. JT06 now uses a headless 10 × 130 mm pin with two oversized washers and two cotters, one at each end. JT07 now has the user-specified threaded-end retention and washer counts, with provisional dimensions recorded below. Specified bolts retain two washers and a hex nut. Only hardware intersecting the section is included. JT16/JT17 and unspecified connectors remain deferred.
+JT hardware comes from the existing TankLab factories: JT05 and JT06 now use headless 10 × 130 mm overall pins, each with two oversized washers and two cotters, one washer/cotter outside each bracket end. JT07 now has the user-specified threaded-end retention and washer counts, with provisional dimensions recorded below. Specified bolts retain two washers and a hex nut. Only hardware intersecting the section is included. JT16/JT17 and unspecified connectors remain deferred.
 
 ## Coordinate and cutting contract
 
@@ -49,7 +49,7 @@ The corrected JT07 chain is **90 mm P09 + 9 mm bearing + 9 mm bearing + 1 mm was
 
 P10 pin-grip span between its outer web faces is **114 mm**, including two 2 mm webs. The outward channel-return tips lie outside that grip envelope. With two provisional 2.5 mm external washers and a 10 mm lock nut, the stack is **129 mm**. The **140 mm review pin** leaves 11 mm projection. The review M10 × 1.5 thread now runs from 115 to 140 mm (25 mm), beyond the bearing seat ending at 113.5 mm and beginning inside the far P10 hole (114.5–116.5 mm). Actual shaft fit, thread/nut dimensions and running clearances remain unconfirmed. JT06 hardware grip follows the reduced 114 mm outer span while retaining its specified pin/washer/cotter set.
 
-JT07 has no cotter. JT05 retains its headed pin, two washers and one cotter. JT06 now has a headless pin, two washers and a cotter at each end.
+JT07 has no cotter. JT05 and JT06 have headless pins with a washer and cotter at each end.
 
 Use **JT07 · Two Bearings and Pin** in the parts menu for an unobstructed stack inspection. `JT07-Two-Bearings.png` records that view. The full assembly remains primary-only. Geometry and GLB checks do not certify loads, bearing reactions, fits or axial retention.
 
@@ -117,8 +117,18 @@ The channel legs bear on the primary fabric at Y = 126 mm. The web top is at 136
 
 ## JT06 double-ended retention
 
-Per the latest user instruction, JT06 is a **headless 10 × 130 mm overall pin**, with **one oversized washer and one cotter pin at each end**. There is no pin head, nut or axial tightening at JT06. JT05 and JT07 are unaffected. The selected P08 hole pair and scissor pivot axes are retained.
+Per the latest user instruction, JT06 is a **headless 10 × 130 mm overall pin**, with **one oversized washer and one cotter pin at each end**. There is no pin head, nut or axial tightening at JT06. JT07 is unaffected; JT05 now also uses the headless double-cotter arrangement described below. The selected P08 hole pair and scissor pivot axes are retained.
 
 The nominal web grip is 114 mm and the two review washers are 2.5 mm each, giving a 119 mm stack centred on the pin. Review cross holes are Ø3.2 mm at 4 and 126 mm from the pin end. Model cotter wire envelopes leave approximately 0.9 mm clearance per side, or 1.8 mm total nominal axial play. These are illustrative geometric values, not specified manufacturing tolerance or proven endplay under load. Final pin fit, cross-hole ligament/strength, cotter specification and moving clearances remain to be checked. Cotters retain against axial withdrawal; they do not clamp the scissors against P08.
 
 `cad/build_jt06_pin.py` generates a true two-hole native solid, a STEP exchange and the browser mesh. `cad/jt06-pin-validation.json` records validity, real through-hole probes and STEP reopen checks. Use **JT06 · Double Cotter Pin** in the viewer; `JT06-Double-Cotters.png` shows the isolated assembly.
+
+## JT05 headless shoe-pivot retention
+
+The user also specifies a headless pin and cotters outside both sides of P07 at JT05. The shared native **10 × 130 mm overall** pin is reused without changing its diameter, two real cross-holes or scissor pivot axes. JT05 has **one oversized washer and one cotter outside each bracket side**, two washers and two cotters total. There is no pin head, nut or axial tightening. JT06/JT07 retain their existing arrangements.
+
+P07 outer width is **110 mm**, so the two provisional 2.5 mm external washers give a 115 mm stack. The existing review holes at 4/126 mm and cotter wire envelope leave about **2.9 mm nominal clearance each side** (5.8 mm total). These are review dimensions, not specified operating endplay or a strength validation. Final cross-hole location, cotter size, shaft fit and endplay need confirmation.
+
+The pin-body source is `cad/build_jt06_pin.py` / `jt06-pin-solid.js`: JT05 and JT06 now share the same native pin geometry but have independent grips, labels and washer positions. `createDoubleCotterPivotPin` in `jt06-double-cotter-pin.js` constructs each stack. P07's model internal clear width is 106 mm; P09's outer width is 90 mm, leaving **8 mm internal lateral space per side**. This pre-existing centring clearance is preserved without adding unspecified internal spacers.
+
+Select **JT05 · Shoe Pivot Double Cotter Pin** for isolated inspection. Geometry checks include true transverse pin apertures, washers outside P07, positive retainer clearance and preserved JT05 pivot alignment; the GLB retains both cotters.

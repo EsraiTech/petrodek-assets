@@ -1,5 +1,24 @@
 {
   "metadata": {
+    "jt05DoubleCotterPin": {
+      "diameter": 0.01,
+      "length": 0.13,
+      "lengthReference": "overall",
+      "crossHoleDiameter": 0.0032,
+      "crossHoleCentres": [
+        0.004,
+        0.126
+      ],
+      "washerThickness": 0.0025,
+      "cotterWireDiameterReview": 0.0012,
+      "grip": 0.11,
+      "reviewDimensions": true,
+      "headless": true,
+      "cotterCount": 2,
+      "washerCount": 2,
+      "nutCount": 0,
+      "internalShoeScissorGapEach": 0.008
+    },
     "jt06DoubleCotterPin": {
       "diameter": 0.01,
       "length": 0.13,
@@ -190,27 +209,6 @@
         "nutCount": 1,
         "length": 0.03,
         "type": "carriage"
-      },
-      {
-        "jointId": "JT05",
-        "station": 2,
-        "headless": null,
-        "crossHoleCount": null,
-        "axialClearanceEach": null,
-        "nominalAxialEndplay": null,
-        "headWasherCount": null,
-        "nutWasherCount": null,
-        "bearingWasherCount": null,
-        "washersPerEnd": null,
-        "threadStart": null,
-        "threadLength": null,
-        "threadPitch": null,
-        "threadProtrusion": null,
-        "washerCount": 2,
-        "cotterCount": 1,
-        "nutCount": 0,
-        "length": 0.13,
-        "type": "clevis"
       },
       {
         "jointId": "JT08",
@@ -450,6 +448,27 @@
         "crossHoleCount": 2,
         "axialClearanceEach": 0.0008999999999999998,
         "nominalAxialEndplay": 0.0017999999999999995,
+        "headWasherCount": null,
+        "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
+        "threadStart": null,
+        "threadLength": null,
+        "threadPitch": null,
+        "threadProtrusion": null,
+        "washerCount": 2,
+        "cotterCount": 2,
+        "nutCount": 0,
+        "length": 0.13,
+        "type": "double-cotter"
+      },
+      {
+        "jointId": "JT05",
+        "station": 2,
+        "headless": true,
+        "crossHoleCount": 2,
+        "axialClearanceEach": 0.0029000000000000015,
+        "nominalAxialEndplay": 0.005800000000000003,
         "headWasherCount": null,
         "nutWasherCount": null,
         "bearingWasherCount": null,
@@ -2335,122 +2354,6 @@
       ]
     },
     {
-      "name": "JT05 \u2014 clevis pin",
-      "material": {
-        "name": "Mekseal \u2014 brushed stainless steel",
-        "metalness": 1,
-        "roughness": 0.34,
-        "grain": true,
-        "uv": true
-      },
-      "partId": null,
-      "jointId": "JT05",
-      "bounds": [
-        -0.25428080558776855,
-        0.011060752905905247,
-        0.2150000035762787,
-        -0.23828080296516418,
-        0.027055779471993446,
-        0.3490000069141388
-      ],
-      "vertices": 5040,
-      "completePart": false,
-      "sourceVertexCount": null,
-      "finite": true,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "name": "JT05 \u2014 head-side oversized washer",
-      "material": {
-        "name": "Mekseal \u2014 brushed stainless steel",
-        "metalness": 1,
-        "roughness": 0.34,
-        "grain": true,
-        "uv": true
-      },
-      "partId": null,
-      "jointId": "JT05",
-      "bounds": [
-        -0.2612808048725128,
-        0.0040629273280501366,
-        0.3425000011920929,
-        -0.23128080368041992,
-        0.034053605049848557,
-        0.3449999988079071
-      ],
-      "vertices": 3024,
-      "completePart": false,
-      "sourceVertexCount": null,
-      "finite": true,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "name": "JT05 \u2014 cotter-side oversized washer",
-      "material": {
-        "name": "Mekseal \u2014 brushed stainless steel",
-        "metalness": 1,
-        "roughness": 0.34,
-        "grain": true,
-        "uv": true
-      },
-      "partId": null,
-      "jointId": "JT05",
-      "bounds": [
-        -0.2612808048725128,
-        0.0040629273280501366,
-        0.23000000417232513,
-        -0.23128080368041992,
-        0.034053605049848557,
-        0.23250000178813934
-      ],
-      "vertices": 3024,
-      "completePart": false,
-      "sourceVertexCount": null,
-      "finite": true,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "name": "JT05 \u2014 cotter pin",
-      "material": {
-        "name": "Mekseal \u2014 brushed stainless steel",
-        "metalness": 1,
-        "roughness": 0.34,
-        "grain": true,
-        "uv": true
-      },
-      "partId": null,
-      "jointId": "JT05",
-      "bounds": [
-        -0.2567742168903351,
-        0.014599832706153393,
-        0.2184000015258789,
-        -0.23503617942333221,
-        0.02298887073993683,
-        0.21960000693798065
-      ],
-      "vertices": 2340,
-      "completePart": false,
-      "sourceVertexCount": null,
-      "finite": true,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
       "name": "JT08 \u2014 hex bolt",
       "material": {
         "name": "Mekseal \u2014 brushed stainless steel",
@@ -4133,6 +4036,151 @@
       ]
     },
     {
+      "name": "JT05 \u2014 headless pin with two real cross holes",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT05",
+      "bounds": [
+        -0.251280814409256,
+        0.014059820212423801,
+        0.2225000113248825,
+        -0.24128079414367676,
+        0.02405671216547489,
+        0.35249999165534973
+      ],
+      "vertices": 6132,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT05 \u2014 end 1 oversized washer",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT05",
+      "bounds": [
+        -0.2612808048725128,
+        0.0040629273280501366,
+        0.3425000011920929,
+        -0.23128080368041992,
+        0.034053605049848557,
+        0.3449999988079071
+      ],
+      "vertices": 3024,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT05 \u2014 end 1 cotter pin",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT05",
+      "bounds": [
+        -0.25752541422843933,
+        0.01512766070663929,
+        0.34790000319480896,
+        -0.23578737676143646,
+        0.0235166996717453,
+        0.3490999937057495
+      ],
+      "vertices": 2340,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT05 \u2014 end 2 oversized washer",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT05",
+      "bounds": [
+        -0.2612808048725128,
+        0.0040629273280501366,
+        0.23000000417232513,
+        -0.23128080368041992,
+        0.034053605049848557,
+        0.23250000178813934
+      ],
+      "vertices": 3024,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT05 \u2014 end 2 cotter pin",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT05",
+      "bounds": [
+        -0.2567742168903351,
+        0.014599832706153393,
+        0.22589999437332153,
+        -0.23503617942333221,
+        0.02298887073993683,
+        0.22709999978542328
+      ],
+      "vertices": 2340,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
       "name": "JT07 \u2014 Bearing A / 30 \u00d7 10 \u00d7 9 mm",
       "material": {
         "name": "Mekseal \u2014 brushed stainless steel",
@@ -5008,10 +5056,13 @@
     "jt07LockNutAfterWasher": true,
     "jt07ThreadedRetention": true,
     "jt06RealCrossHoles": true,
+    "jt05DoubleCotterRetention": true,
+    "jt05RealCrossHoles": true,
+    "jt05WashersOutsideBracket": true,
     "jt06DoubleCotterRetention": true,
     "jt06NoHeadOrNut": true,
     "otherPivotFamiliesPresent": true,
-    "clevis10x130": true,
+    "bothPins10x130": true,
     "jt05AnchorCorrect": true,
     "jt06AnchorCorrect": true,
     "jt07ShoeAnchorCorrect": true,
@@ -5036,9 +5087,9 @@
     "shoeBracketPitch75": true
   },
   "glb": {
-    "bytes": 18692032,
-    "meshCount": 112,
-    "nodes": 154
+    "bytes": 18803696,
+    "meshCount": 113,
+    "nodes": 155
   },
   "browserErrors": []
 }
