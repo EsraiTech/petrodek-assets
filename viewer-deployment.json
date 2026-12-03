@@ -3,7 +3,7 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "34f2677448c7b931ae3b62831bb307548ef5ff2f",
-  "deployment_id": "appgdep_6b117a5e200081918defbc03618c30ea",
+  "source_commit": "830d880e6107ef61ef7ef248999f27107513c911",
+  "deployment_id": "appgdep_6b11808cba288191a87dcab3eb63a8b9",
   "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site."
 }

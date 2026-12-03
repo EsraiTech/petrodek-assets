@@ -132,3 +132,9 @@ P07 outer width is **110 mm**, so the two provisional 2.5 mm external washers gi
 The pin-body source is `cad/build_jt06_pin.py` / `jt06-pin-solid.js`: JT05 and JT06 now share the same native pin geometry but have independent grips, labels and washer positions. `createDoubleCotterPivotPin` in `jt06-double-cotter-pin.js` constructs each stack. P07's model internal clear width is 106 mm; P09's outer width is 90 mm, leaving **8 mm internal lateral space per side**. This pre-existing centring clearance is preserved without adding unspecified internal spacers.
 
 Select **JT05 · Shoe Pivot Double Cotter Pin** for isolated inspection. Geometry checks include true transverse pin apertures, washers outside P07, positive retainer clearance and preserved JT05 pivot alignment; the GLB retains both cotters.
+
+## Pending design reviews in the viewer
+
+`pending-reviews.js` is the visible review register: 14 active items in four groups, plus JT16/JT17 separately labelled as deferred by user request. The sidebar jump link opens this section and each active item can open an existing part or assembly view. The register distinguishes confirmed geometry from unresolved fits, bearing function, manufacturing values and physical validation; the historical 108 mm open JT07 pose is not treated as a current issue.
+
+Keep this list aligned with the current specifications and remove or revise an item when it is resolved. It is a design-review list, not a fabrication approval or a user-editable task tracker. Local UI checks cover item counts, group expansion, inspection controls, independent sidebar scroll and mobile overflow; no model geometry is changed by this UI update.

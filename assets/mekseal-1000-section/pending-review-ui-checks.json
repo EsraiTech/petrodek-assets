@@ -1,0 +1,12 @@
+{
+  "activeItems": 14,
+  "deferredItems": 2,
+  "inspectionTargetsValid": true,
+  "JT05AndJT06InspectionClicks": true,
+  "viewerStaysFixedDuringPanelScroll": true,
+  "allGroupsExpand": true,
+  "mobileNoHorizontalOverflow": true,
+  "mobileJumpShowsHeading": true,
+  "browserErrors": [],
+  "scope": "Local headless UI checks; no geometry change"
+}
