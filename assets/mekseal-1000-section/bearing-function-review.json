@@ -1,0 +1,41 @@
+{
+  "status": "Functional bearing mounting not released; nominal axial fit only",
+  "certificateFacts": {
+    "symbol": "TP 200",
+    "envelopeMM": [
+      10,
+      30,
+      9
+    ],
+    "rollingElement": "Certificate includes ball hardness",
+    "notSpecified": [
+      "Complete bearing designation and seal suffix",
+      "Inner-ring face / shoulder diameter",
+      "Outer-ring locating seat and fits",
+      "Load ratings and application life"
+    ]
+  },
+  "motionStudy": {
+    "gapRangeMM": [
+      100,
+      350
+    ],
+    "relativeArmAngleDegrees": [
+      8.883524,
+      75.425899
+    ],
+    "fullStrokeRelativeTravelDegrees": 66.542375
+  },
+  "engineeringFindings": [
+    "A nominal 1 mm washer closes the 110 mm width chain but does not establish free bearing rotation.",
+    "Current arm bores are pin-sized; a positive outer-ring seat or a defined rolling track is not represented in the model.",
+    "Internal washer OD 20 mm remains a review envelope and may contact the seal or an unintended bearing surface. Its diameter cannot be approved from the test certificate.",
+    "Define the moving member attached to each ring and the axial clamping load path before tightening a lock nut or releasing washer geometry.",
+    "Evaluate sealed ball bearings in designed carriers and self-lubricating plain bushes for slow oscillation. No substitute bearing is installed."
+  ],
+  "sources": [
+    "https://www.gmn.de/en/ball-bearings/products/6200/",
+    "https://www.nskeurope.com/eu-en/tools-resources/troubleshooting/damage-by-type/false-brinelling/",
+    "https://cdn.skfmediahub.skf.com/api/public/0901d19680229dfc/pdf_preview_medium/0901d19680229dfc_pdf_preview_medium.pdf"
+  ]
+}

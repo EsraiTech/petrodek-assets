@@ -31,5 +31,6 @@
     "rim-scissors.js": "ced9adb0c077bc3693f8ed15d2abae47e60aef38601b01dd62271c10d23e9b98"
   },
   "rimScissorsAssetAdaptation": "Optional centreHoleFromTop argument preserves standalone default while allowing the solved JT07 bore.",
-  "jt07RetentionAdaptation": "Latest user correction: four washers total, two per end. One 3 mm internal washer at each bearing/P10 gap and one external washer under head/nut. JT07 has lock nut instead of cotter; 140 mm pin and thread/nut/washer envelopes remain review values. P09/P10/bearing positions and JT05/JT06 unchanged."
+  "jt07RetentionAdaptation": "Latest user correction: four washers total, two per end. One 3 mm internal washer at each bearing/P10 gap and one external washer under head/nut. JT07 has lock nut instead of cotter; 140 mm pin and thread/nut/washer envelopes remain review values. P09/P10/bearing positions and JT05/JT06 unchanged.",
+  "axialStackCorrection": "P08 is one 110 mm outside-width bracket, straddled by paired P10. Removed source review stand-off of 2 mm per side; P10 inner span now 110 mm and outer span 114 mm. Two 1 mm bearing washers close the nominal 90 + 18 + 2 = 110 mm JT07 chain. Four washers total retained. JT06 grip updated to outer span; planar hole solution unchanged."
 }

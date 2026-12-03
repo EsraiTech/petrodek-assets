@@ -9,6 +9,8 @@ import {createShoeScissorGeometry} from './tanklab/shoe-scissor.js';
 import {createRimScissorsGeometry} from './tanklab/rim-scissors.js';
 import {createJT07Bearings,JT07_BEARING} from './jt07-bearings.js';
 import {createJT07ThreadedPin,JT07_PIN} from './jt07-threaded-pin.js';
+import {JT07_STACK} from './jt07-stack.js';
+import {createJointHardware} from './tanklab/primary-hardware.js';
 import {PUSHER_PLATE} from './tanklab/pusher-plate.js';
 export function createMeksealSection(){
  const bay=createSectionBay();
@@ -47,7 +49,7 @@ export function createMeksealSection(){
    child.userData.centreHoleFromTop=JT07_PATTERN.p10FromTop/1000;
    const side=Math.sign(child.position.z),rx=new THREE.Vector3(0,0,side),ry=C.clone().sub(X).normalize();
    const m=new THREE.Matrix4().makeBasis(rx,ry,rx.clone().cross(ry));
-   m.setPosition(C.clone().addScaledVector(ry,-.130).add(new THREE.Vector3(0,0,side*.057)));
+   m.setPosition(C.clone().addScaledVector(ry,-.130).add(new THREE.Vector3(0,0,side*JT07_STACK.p10InnerHalfSpan)));
    child.children.find(o=>o.isMesh).geometry=createRimScissorsGeometry({endHoleDiameter:.0105,centreHoleDiameter:.0105,centreHoleFromTop:JT07_PATTERN.p10FromTop/1000});
    m.decompose(child.position,child.quaternion,child.scale);
   }
@@ -55,7 +57,9 @@ export function createMeksealSection(){
   poseRecords.push({partId:d.partId??null,jointId:d.jointId??null,station:d.station??null,previousY,currentY:child.position.y,deltaY:child.position.y-previousY});
  }
  const oldJT07=bay.children.find(o=>o.userData.jointId==='JT07'&&o.userData.station===2);oldJT07.removeFromParent();
- const threadedJT07=createJT07ThreadedPin();threadedJT07.position.set(X.x,X.y,-.059-JT07_PIN.headWasherCount*JT07_PIN.washerThickness);bay.add(threadedJT07);
+ const threadedJT07=createJT07ThreadedPin();threadedJT07.position.set(X.x,X.y,-JT07_STACK.outerSpan/2-JT07_PIN.headWasherCount*JT07_PIN.washerThickness);bay.add(threadedJT07);
+ const oldJT06=bay.children.find(o=>o.userData.jointId==='JT06'&&o.userData.station===2);oldJT06.removeFromParent();
+ const rimPin=createJointHardware('JT06',{grip:JT07_STACK.outerSpan,station:2});rimPin.position.set(C.x,C.y,-JT07_STACK.outerSpan/2-.0025);rimPin.userData.detailCategory='mechanism';bay.add(rimPin);
  // Extra developed fabric forms a smooth downward curve between fixed rim
  // attachment and raised shoe attachment; retain the 40 mm clamping return.
  // P04 and JT02 stay on the existing angle flat; no secondary seal is added.
@@ -75,7 +79,7 @@ export function createMeksealSection(){
  interfaces.shoePivot=A.toArray();interfaces.scissorCrossing=X.toArray();interfaces.rimScissorCrossing=Q.toArray();
  for(const key of ['shoeBracketUpperMount','shoeBracketLowerMount']){interfaces[key].shoeHoleY-=moduleDrop;interfaces[key].bracketHoleY-=moduleDrop;}
  interfaces.rimMountElevation='P08 restored to outer rim extension: mounting row +70 mm, top +100 mm; no stand-off.';
- const jointReview={jointId:'JT07',status:'CLOSED — planar solution, axial seating under review',gap:Q.distanceTo(X),shoeSide:X.toArray(),rimSide:Q.toArray(),rimPivot:C.toArray(),note:'Accepted decimal hole pattern; two certified-envelope bearings added. JT07 has four washers total: one internal bearing washer and one external washer per end, plus lock nut. The 3 mm gaps are filled without moving P10.'};
+ const jointReview={jointId:'JT07',status:'CLOSED — planar solution, axial seating under review',gap:Q.distanceTo(X),shoeSide:X.toArray(),rimSide:Q.toArray(),rimPivot:C.toArray(),note:'Accepted decimal hole pattern; two certified-envelope bearings added. JT07 has four washers total: one internal bearing washer and one external washer per end, plus lock nut. P10 now seats at the P08 outer faces; two 1 mm internal washers fill the nominal bearing gaps.'};
  const alignment={solved,shoeTop:solved.shoeTop/1000,holePattern:JT07_PATTERN,drawing:'Mekseal Sample Drawing.pdf / schematic section, not to scale; latest user correction adds fabric slack and raises shoe slightly',levelY,moduleDrop,shoeRise,sagDepth,spanLength,fabricDevelopedWidth,shoeClampBoltY:levelY+shoeRise+.020,sourceInterfaces,poseRecords,pusherPlateMount:{holeY:pusherMountY,sourceHoleY:pusherSourceMountY,upFromPrevious:moduleDrop+pusherShift},fabricProfile:fabric,jointReview};
  bay.updateMatrixWorld(true);
  const formerBottomHolePoints=shoePlateHoles({variant:'main'}).filter(h=>h.role==='lower row').map(h=>{const a=h.x/PRIMARY_SEAL.contactRadius,rr=PRIMARY_SEAL.contactRadius-(SHOE_PLATE_MAIN.thickness+.0002)*(h.x/SHOE_PLATE_MAIN.length+.5);return new THREE.Vector3(rr*Math.cos(a)-PRIMARY_SEAL.contactRadius,h.y,rr*Math.sin(a)).applyMatrix4(shoePart.matrixWorld);});
@@ -106,7 +110,7 @@ export function createMeksealSection(){
  for(const set of paired.hardware){group.add(set);jointRecords.push({...set.userData});}
  counts.P04=paired.channels.length;
  Object.assign(bay.userData.rimSeat,{clampBottom:RIM_CHANNEL.fabricTop,clampThickness:RIM_CHANNEL.depth,clampTop:paired.top,washerBottom:paired.top,nutBottom:paired.top+.002});
- group.userData={jt07ThreadedPin:{...JT07_PIN,washerCount:4,cotterCount:0,lengthStatus:'140 mm review length; not released for fabrication'},jt07Bearings:{...JT07_BEARING,count:2,p09OuterHalfWidth:.045,p10InnerHalfSpan:.057,unassignedAxialSpaceEach:0,bearingWasherThickness:.003,physicalFitReleased:false},rimClampingChannels:{...RIM_CHANNEL,count:paired.channels.length,boltCount:paired.hardware.length,hardwareGrip:paired.grip},bottomWebTestPoints,shoeBottomHolesRemoved:true,assemblyStatus:'JT07 coaxial; bearing axial seating under review',product:'Mekseal 1000',designScissorsPerFullShoe:3,displayedScissorStations:1,sourceStation:2,secondarySealInstalled:false,partCounts:counts,jointRecords,sectionWidth:width,sourceZOffset:zOffset,alignment,interfaces,rimSeat:bay.userData.rimSeat,cutaway:'Front primary fabric cropped at Z=100 mm; all parts except complete P14 cropped at ±412.5 mm; section geometry is baked and exported',reviewNotes:['JT07 uses the accepted decimal fixed-hole solution; two 30 × 10 × 9 mm bearings each have an adjacent 3 mm washer filling the prior gap. Four washers total; two per end. Physical seating, shaft fit and loads remain under review.','P04 uses three two-bolt clamping channels; reference 250 × 40 mm web, 10 mm returns, 1.6 mm sheet. Bend radius and 12 mm clearance bores remain review values.','Shell follows the 15 m tank radius and extends with the shoe plate to cover the complete P14 arm footprint. Roof context remains a cropped local section.','P16 is the adjacent between-station pusher, not moved onto the scissor axis.']};
+ group.userData={axialStack:JT07_STACK,jt07ThreadedPin:{...JT07_PIN,washerCount:4,cotterCount:0,lengthStatus:'140 mm review length; not released for fabrication'},jt07Bearings:{...JT07_BEARING,count:2,p09OuterHalfWidth:.045,p10InnerHalfSpan:JT07_STACK.p10InnerHalfSpan,unassignedAxialSpaceEach:0,bearingWasherThickness:JT07_STACK.bearingWasherThickness,physicalFitReleased:false},rimClampingChannels:{...RIM_CHANNEL,count:paired.channels.length,boltCount:paired.hardware.length,hardwareGrip:paired.grip},bottomWebTestPoints,shoeBottomHolesRemoved:true,assemblyStatus:'JT07 coaxial; bearing axial seating under review',product:'Mekseal 1000',designScissorsPerFullShoe:3,displayedScissorStations:1,sourceStation:2,secondarySealInstalled:false,partCounts:counts,jointRecords,sectionWidth:width,sourceZOffset:zOffset,alignment,interfaces,rimSeat:bay.userData.rimSeat,cutaway:'Front primary fabric cropped at Z=100 mm; all parts except complete P14 cropped at ±412.5 mm; section geometry is baked and exported',reviewNotes:['JT07 uses the accepted decimal fixed-hole solution; two 30 × 10 × 9 mm bearings each have an adjacent 1 mm washer in the corrected 110 mm clear span. Four washers total; two per end. Physical seating, shaft fit and loads remain under review.','P04 uses three two-bolt clamping channels; reference 250 × 40 mm web, 10 mm returns, 1.6 mm sheet. Bend radius and 12 mm clearance bores remain review values.','Shell follows the 15 m tank radius and extends with the shoe plate to cover the complete P14 arm footprint. Roof context remains a cropped local section.','P16 is the adjacent between-station pusher, not moved onto the scissor axis.']};
  function setCutaway(open){for(const p of cutParts)p.mesh.geometry=open?p.cut:p.full;group.userData.fabricCutaway=!!open;}
  setCutaway(true);return {group,setCutaway,counts,skipped};
 }
