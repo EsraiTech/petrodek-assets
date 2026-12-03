@@ -33,6 +33,10 @@ JT hardware comes from the existing TankLab factories: JT05/JT06/JT07 are 10 × 
 - `clip-solid.js` clips triangle polygons and caps closed intersection loops. Cuts are actual geometry, preserved in the exported GLB, rather than renderer-only clipping planes.
 - The inward 50 × 50 × 6 mm angle, 100 mm rim upstand, 25 mm angle lap and lower deck top 20 mm above the rim bottom are retained from the bare asset.
 
+## Materials
+
+All Mekseal rigid parts, clamps, pins, washers, nuts and bolts use a satin stainless-steel rendering material (metalness 1, roughness 0.26) under neutral studio reflections. The continuous primary seal remains black non-metallic fabric. This is a visual finish change, not a change to the specified manufacturing materials or geometry.
+
 ## Fabric and shoe position
 
 P08 remains fixed on the rim extension: top **+100 mm**, mounting row **+70 mm**, JT06 pivot **+20 mm**. P14 and its bracket-side hardware retain their previous placement.
@@ -55,4 +59,4 @@ Run from the repository root:
 python assets/mekseal-1000-section/capture.py
 ```
 
-Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 28 geometry/state invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. Passing these checks confirms the requested bracket position and that the JT07 mismatch is reported. It does not certify a connected mechanism or manufacturing readiness.
+Requires Chromium and Python Playwright. The script uses real Three.js r170/WebGL in headless Chromium, checks 30 geometry/material/state invariants, captures fixed section/detail views and single-sided clay/normal diagnostics, then exports and reopens the GLB bytes. `assembly-checks.json` contains named-part bounds and results. Passing these checks confirms the requested bracket position and that the JT07 mismatch is reported. It does not certify a connected mechanism or manufacturing readiness.

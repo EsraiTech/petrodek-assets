@@ -38,8 +38,9 @@ structure.userData.sealsInstalled=true;structure.userData.primaryProduct='Meksea
 const hemi=new THREE.HemisphereLight('#d7e8f2','#354435',1.1);scene.add(hemi);
 const key=new THREE.DirectionalLight('#fff5e6',3.2);key.position.set(2.3,3.5,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.1,far:12});key.shadow.normalBias=.0004;key.shadow.bias=-.00002;scene.add(key);
 // Broad studio cards in a reflection-only environment. No mesh/geometry noise.
-const studio=new THREE.Scene();studio.background=new THREE.Color('#738480');
+const studio=new THREE.Scene();studio.background=new THREE.Color('#66727e');
 for(const [px,py,pz,sx,sy,intensity] of [[-2,2,3,3,4,3.2],[3,1,1,2,3,1.8],[0,3,-2,3,2,2]]){const card=new THREE.Mesh(new THREE.PlaneGeometry(sx,sy),new THREE.MeshBasicMaterial({color:new THREE.Color().setScalar(intensity)}));card.position.set(px,py,pz);card.lookAt(0,0,0);studio.add(card);}
+for(const [px,py,pz,w,h] of [[.2,-.4,3.5,2.2,4],[-.4,-.5,-3,1.6,4]]){const card=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color().setScalar(3.5)}));card.position.set(px,py,pz);card.lookAt(0,-.3,0);studio.add(card);}
 const host=document.getElementById('viewer');const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
 const pmrem=new THREE.PMREMGenerator(renderer);const env=pmrem.fromScene(studio,.05);scene.environment=env.texture;scene.environmentIntensity=.65;pmrem.dispose();
 const camera=new THREE.OrthographicCamera(-1,1,1,-1,.01,30);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=false;controls.minZoom=.4;controls.maxZoom=18;

@@ -52,10 +52,11 @@ export function createMeksealSection(){
  // between-station P16 at original Z≈575 mm within this 825 mm excerpt.
  const zOffset=.2875,frame=new THREE.Matrix4().makeTranslation(PRIMARY_SEAL.rimRadius,0,zOffset).multiply(new THREE.Matrix4().makeRotationY(Math.PI));
  const width=.825,cutParts=[],counts={},jointRecords=[],skipped=[];
+ const steelMaterial=new THREE.MeshStandardMaterial({name:'Mekseal — satin stainless steel',color:'#bcc3ca',metalness:1,roughness:.26,envMapIntensity:1.35,side:THREE.DoubleSide});
  for(const child of bay.children){
   const d=child.userData;if(d.station!=null&&d.station!==2)continue;
   const holder=new THREE.Group();holder.name=child.name;holder.userData={...d,sourceStation:d.station??null,sourcePartId:d.partId??(d.detailCategory==='fabric'?'P02':null),sectionSample:true};if(d.jointId)holder.userData.shaftStart=new THREE.Vector3().setFromMatrixPosition(frame.clone().multiply(child.matrixWorld)).toArray();
-  child.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(frame.clone().multiply(o.matrixWorld));const cropped=cropZ(g,-width/2,width/2);if(!cropped||!cropped.attributes.position.count)return;const material=o.material.clone();material.side=THREE.DoubleSide;material.polygonOffset=false;
+  child.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(frame.clone().multiply(o.matrixWorld));const cropped=cropZ(g,-width/2,width/2);if(!cropped||!cropped.attributes.position.count)return;const material=d.detailCategory==='fabric'?o.material.clone():steelMaterial;material.side=THREE.DoubleSide;material.polygonOffset=false;if(d.detailCategory==='fabric'){material.name='Continuous primary seal — black fabric';material.metalness=0;material.roughness=.9;}
    const mesh=new THREE.Mesh(cropped,material);mesh.name=o.name;mesh.userData={...o.userData,partId:d.partId??(d.detailCategory==='fabric'?'P02':null),jointId:d.jointId??o.userData.jointId,station:d.station??null,sourceUnscaled:true};mesh.castShadow=false;mesh.receiveShadow=false;holder.add(mesh);
    if(d.detailCategory==='fabric'){mesh.userData.partId='P02';const cut=clipZ(cropped,.10,true);cutParts.push({mesh,full:cropped,cut});}
   });

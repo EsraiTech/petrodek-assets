@@ -1612,6 +1612,11 @@
   "meshes": [
     {
       "name": "Shoe Plate \u2014 SS304 / 18 SWG / formed countersinks",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P01",
       "jointId": null,
       "bounds": [
@@ -1632,6 +1637,11 @@
     },
     {
       "name": "Shoe Bracket \u2014 MKS10004 / SS304 / 14 GA",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P07",
       "jointId": null,
       "bounds": [
@@ -1652,6 +1662,11 @@
     },
     {
       "name": "Rim Bracket \u2014 MKS10003 / SS304 / 14 GA",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P08",
       "jointId": null,
       "bounds": [
@@ -1672,6 +1687,11 @@
     },
     {
       "name": "Shoe Scissor \u2014 open channel and curved web toe",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P09",
       "jointId": null,
       "bounds": [
@@ -1692,6 +1712,11 @@
     },
     {
       "name": "Rim Scissors \u2014 web with end and centre through-holes",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P10",
       "jointId": null,
       "bounds": [
@@ -1712,6 +1737,11 @@
     },
     {
       "name": "Rim Scissors \u2014 web with end and centre through-holes",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P10",
       "jointId": null,
       "bounds": [
@@ -1732,6 +1762,11 @@
     },
     {
       "name": "Finished Double Pusher Bar \u2014 SS304 / 16 GA",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P14",
       "jointId": null,
       "bounds": [
@@ -1752,6 +1787,11 @@
     },
     {
       "name": "JT03 \u2014 carriage bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT03",
       "bounds": [
@@ -1772,6 +1812,11 @@
     },
     {
       "name": "JT03 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT03",
       "bounds": [
@@ -1792,6 +1837,11 @@
     },
     {
       "name": "JT03 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT03",
       "bounds": [
@@ -1812,6 +1862,11 @@
     },
     {
       "name": "JT03 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT03",
       "bounds": [
@@ -1832,6 +1887,11 @@
     },
     {
       "name": "JT04 \u2014 carriage bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT04",
       "bounds": [
@@ -1852,6 +1912,11 @@
     },
     {
       "name": "JT04 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT04",
       "bounds": [
@@ -1872,6 +1937,11 @@
     },
     {
       "name": "JT04 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT04",
       "bounds": [
@@ -1892,6 +1962,11 @@
     },
     {
       "name": "JT04 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT04",
       "bounds": [
@@ -1912,6 +1987,11 @@
     },
     {
       "name": "JT05 \u2014 clevis pin",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT05",
       "bounds": [
@@ -1932,6 +2012,11 @@
     },
     {
       "name": "JT05 \u2014 head-side oversized washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT05",
       "bounds": [
@@ -1952,6 +2037,11 @@
     },
     {
       "name": "JT05 \u2014 cotter-side oversized washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT05",
       "bounds": [
@@ -1972,6 +2062,11 @@
     },
     {
       "name": "JT05 \u2014 cotter pin",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT05",
       "bounds": [
@@ -1992,6 +2087,11 @@
     },
     {
       "name": "JT06 \u2014 clevis pin",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT06",
       "bounds": [
@@ -2012,6 +2112,11 @@
     },
     {
       "name": "JT06 \u2014 head-side oversized washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT06",
       "bounds": [
@@ -2032,6 +2137,11 @@
     },
     {
       "name": "JT06 \u2014 cotter-side oversized washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT06",
       "bounds": [
@@ -2052,6 +2162,11 @@
     },
     {
       "name": "JT06 \u2014 cotter pin",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT06",
       "bounds": [
@@ -2072,6 +2187,11 @@
     },
     {
       "name": "JT07 \u2014 clevis pin",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT07",
       "bounds": [
@@ -2092,6 +2212,11 @@
     },
     {
       "name": "JT07 \u2014 head-side oversized washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT07",
       "bounds": [
@@ -2112,6 +2237,11 @@
     },
     {
       "name": "JT07 \u2014 cotter-side oversized washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT07",
       "bounds": [
@@ -2132,6 +2262,11 @@
     },
     {
       "name": "JT07 \u2014 cotter pin",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT07",
       "bounds": [
@@ -2152,6 +2287,11 @@
     },
     {
       "name": "JT08 \u2014 hex bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT08",
       "bounds": [
@@ -2172,6 +2312,11 @@
     },
     {
       "name": "JT08 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT08",
       "bounds": [
@@ -2192,6 +2337,11 @@
     },
     {
       "name": "JT08 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT08",
       "bounds": [
@@ -2212,6 +2362,11 @@
     },
     {
       "name": "JT08 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT08",
       "bounds": [
@@ -2232,6 +2387,11 @@
     },
     {
       "name": "JT08 \u2014 hex bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT08",
       "bounds": [
@@ -2252,6 +2412,11 @@
     },
     {
       "name": "JT08 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT08",
       "bounds": [
@@ -2272,6 +2437,11 @@
     },
     {
       "name": "JT08 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT08",
       "bounds": [
@@ -2292,6 +2462,11 @@
     },
     {
       "name": "JT08 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT08",
       "bounds": [
@@ -2312,6 +2487,11 @@
     },
     {
       "name": "JT09 \u2014 carriage bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT09",
       "bounds": [
@@ -2332,6 +2512,11 @@
     },
     {
       "name": "JT09 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT09",
       "bounds": [
@@ -2352,6 +2537,11 @@
     },
     {
       "name": "JT09 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT09",
       "bounds": [
@@ -2372,6 +2562,11 @@
     },
     {
       "name": "JT09 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT09",
       "bounds": [
@@ -2392,6 +2587,11 @@
     },
     {
       "name": "Pusher Plate \u2014 MKS1000011 / SS304 / 16 GA",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P16",
       "jointId": null,
       "bounds": [
@@ -2412,6 +2612,11 @@
     },
     {
       "name": "JT13 \u2014 hex bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT13",
       "bounds": [
@@ -2432,6 +2637,11 @@
     },
     {
       "name": "JT13 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT13",
       "bounds": [
@@ -2452,6 +2662,11 @@
     },
     {
       "name": "JT13 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT13",
       "bounds": [
@@ -2472,6 +2687,11 @@
     },
     {
       "name": "JT13 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT13",
       "bounds": [
@@ -2492,6 +2712,11 @@
     },
     {
       "name": "JT13 \u2014 hex bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT13",
       "bounds": [
@@ -2512,6 +2737,11 @@
     },
     {
       "name": "JT13 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT13",
       "bounds": [
@@ -2532,6 +2762,11 @@
     },
     {
       "name": "JT13 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT13",
       "bounds": [
@@ -2552,6 +2787,11 @@
     },
     {
       "name": "JT13 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT13",
       "bounds": [
@@ -2572,6 +2812,11 @@
     },
     {
       "name": "Continuous black primary fabric seal",
+      "material": {
+        "name": "Continuous primary seal \u2014 black fabric",
+        "metalness": 0,
+        "roughness": 0.9
+      },
       "partId": "P02",
       "jointId": null,
       "bounds": [
@@ -2592,6 +2837,11 @@
     },
     {
       "name": "",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P03",
       "jointId": null,
       "bounds": [
@@ -2612,6 +2862,11 @@
     },
     {
       "name": "JT01 \u2014 carriage bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2632,6 +2887,11 @@
     },
     {
       "name": "JT01 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2652,6 +2912,11 @@
     },
     {
       "name": "JT01 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2672,6 +2937,11 @@
     },
     {
       "name": "JT01 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2692,6 +2962,11 @@
     },
     {
       "name": "",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P03",
       "jointId": null,
       "bounds": [
@@ -2712,6 +2987,11 @@
     },
     {
       "name": "JT01 \u2014 carriage bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2732,6 +3012,11 @@
     },
     {
       "name": "JT01 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2752,6 +3037,11 @@
     },
     {
       "name": "JT01 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2772,6 +3062,11 @@
     },
     {
       "name": "JT01 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2792,6 +3087,11 @@
     },
     {
       "name": "JT01 \u2014 carriage bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2812,6 +3112,11 @@
     },
     {
       "name": "JT01 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2832,6 +3137,11 @@
     },
     {
       "name": "JT01 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2852,6 +3162,11 @@
     },
     {
       "name": "JT01 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2872,6 +3187,11 @@
     },
     {
       "name": "",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P03",
       "jointId": null,
       "bounds": [
@@ -2892,6 +3212,11 @@
     },
     {
       "name": "JT01 \u2014 carriage bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2912,6 +3237,11 @@
     },
     {
       "name": "JT01 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2932,6 +3262,11 @@
     },
     {
       "name": "JT01 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2952,6 +3287,11 @@
     },
     {
       "name": "JT01 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2972,6 +3312,11 @@
     },
     {
       "name": "JT01 \u2014 carriage bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -2992,6 +3337,11 @@
     },
     {
       "name": "JT01 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -3012,6 +3362,11 @@
     },
     {
       "name": "JT01 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -3032,6 +3387,11 @@
     },
     {
       "name": "JT01 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT01",
       "bounds": [
@@ -3052,6 +3412,11 @@
     },
     {
       "name": "",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P03",
       "jointId": null,
       "bounds": [
@@ -3072,6 +3437,11 @@
     },
     {
       "name": "P04 \u2014 Rim Clamp / illustrative 30 x 3 mm bar",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": "P04",
       "jointId": null,
       "bounds": [
@@ -3092,6 +3462,11 @@
     },
     {
       "name": "JT02 \u2014 hex bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3112,6 +3487,11 @@
     },
     {
       "name": "JT02 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3132,6 +3512,11 @@
     },
     {
       "name": "JT02 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3152,6 +3537,11 @@
     },
     {
       "name": "JT02 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3172,6 +3562,11 @@
     },
     {
       "name": "JT02 \u2014 hex bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3192,6 +3587,11 @@
     },
     {
       "name": "JT02 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3212,6 +3612,11 @@
     },
     {
       "name": "JT02 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3232,6 +3637,11 @@
     },
     {
       "name": "JT02 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3252,6 +3662,11 @@
     },
     {
       "name": "JT02 \u2014 hex bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3272,6 +3687,11 @@
     },
     {
       "name": "JT02 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3292,6 +3712,11 @@
     },
     {
       "name": "JT02 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3312,6 +3737,11 @@
     },
     {
       "name": "JT02 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3332,6 +3762,11 @@
     },
     {
       "name": "JT02 \u2014 hex bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3352,6 +3787,11 @@
     },
     {
       "name": "JT02 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3372,6 +3812,11 @@
     },
     {
       "name": "JT02 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3392,6 +3837,11 @@
     },
     {
       "name": "JT02 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3412,6 +3862,11 @@
     },
     {
       "name": "JT02 \u2014 hex bolt",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3432,6 +3887,11 @@
     },
     {
       "name": "JT02 \u2014 head-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3452,6 +3912,11 @@
     },
     {
       "name": "JT02 \u2014 nut-side standard washer",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3472,6 +3937,11 @@
     },
     {
       "name": "JT02 \u2014 hex nut",
+      "material": {
+        "name": "Mekseal \u2014 satin stainless steel",
+        "metalness": 1,
+        "roughness": 0.26
+      },
       "partId": null,
       "jointId": "JT02",
       "bounds": [
@@ -3492,6 +3962,8 @@
     }
   ],
   "checks": {
+    "steelExceptFabric": true,
+    "fabricNotMetal": true,
     "oneP09": true,
     "twoP10": true,
     "oneP07": true,
@@ -3522,7 +3994,7 @@
     "shoeBracketPitch75": true
   },
   "glb": {
-    "bytes": 9577100,
+    "bytes": 9565296,
     "meshCount": 99,
     "nodes": 135
   },
