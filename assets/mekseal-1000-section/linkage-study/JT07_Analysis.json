@@ -1,0 +1,78 @@
+{
+  "status": "PASS user-accepted \u00b11 mm theoretical criterion; contact/load/3D release checks pending",
+  "units": "mm",
+  "topology": "JT05 shoe pin; JT06 rim pin; JT07 crossing; JT12 P09 toe slides on rim plane",
+  "contactStatus": "JT12 mating condition remains provisional in TankLab register; confirm before fabrication",
+  "target": {
+    "shoeTopAboveDeck": 225,
+    "shoeTopAboveAngle": 100,
+    "JT05AboveDeck": 19.82233047033631,
+    "JT06AboveDeck": 20.0,
+    "gapRange": [
+      100,
+      350
+    ]
+  },
+  "continuousOptimum": {
+    "p09PivotPitch": 234.92046438760667,
+    "p10PivotPitch": 233.10236095242237,
+    "p09FromTop": 249.92046438760667,
+    "p10FromTop": 253.10236095242237,
+    "maxAbsDrift": 0.9674019339746565,
+    "peakToPeakDrift": 1.934803511242336
+  },
+  "roundedReviewCandidate": {
+    "p09FromStraightTop": 249.89999999999995,
+    "p09JT05toJT07": 234.89999999999995,
+    "p09CrossingLocalY": 0.10000000000005116,
+    "p09CrossingLocalX": 15,
+    "p10FromTop": 253.09999999999994,
+    "p10JT06toJT07": 233.09999999999994,
+    "p10CrossingLocalY": -103.09999999999994,
+    "boreDiameterReviewOnly": 10.5,
+    "maxAbsDrift": 0.9806170080370862,
+    "driftMin": -0.9806170080370862,
+    "driftMax": 0.9638818305434711,
+    "peakToPeakDrift": 1.9444988385805573
+  },
+  "checks": {
+    "denseSweepSamples": 25001,
+    "step": 0.01,
+    "shaftClosureResidual": 2.842170943040401e-14,
+    "toePlaneResidual": 1.2789769243681803e-13,
+    "sampledToeSupportError": 1.6882125919437385e-08,
+    "minCrossingAngleDegrees": 8.883524063319166,
+    "p09HoleEdgeLigament": 9.75,
+    "p10LowerEndLigament": 41.65000000000006
+  },
+  "contactAllowanceSensitivity": {
+    "offset4mmOptimum": {
+      "p09PivotPitch": 237.62079755175625,
+      "p10PivotPitch": 236.28771164229713,
+      "p09FromTop": 252.62079755175625,
+      "p10FromTop": 256.28771164229715,
+      "maxAbsDrift": 0.7496142731758937,
+      "peakToPeakDrift": 1.4992285463517305
+    },
+    "fixedCandidateAt4mmMaxDrift": 3.877817386725667,
+    "warning": "4 mm source display clearance is not used as a physical contact plane in the main solution"
+  },
+  "limits": [
+    "Planar rigid kinematics only; not a spring/contact-force or structural validation",
+    "No artificial Y lock; shoe height is solved from circle closure and toe support",
+    "User accepted +/-1 mm theoretical variation; no new holes applied to manufactured factories or live viewer",
+    "Joint clearance, friction, deflection, wear, full 3D swept clashes and unequal-gap three-station coupling not included",
+    "Existing P10 midpoint hole must be omitted on any new candidate part, not left as an unreviewed additional hole"
+  ],
+  "holeLocationSensitivity": {
+    "pitchErrorsPlusMinus0_5mmWorstAbsDrift": 1.9447359742864592,
+    "note": "Illustrative tolerance sensitivity only; not a prescribed tolerance. Pin clearance and other errors excluded."
+  },
+  "sourceSHA256": {
+    "shoe-scissor.js": "5990c99a715e96e7f2700ca07fecbdda84c31dc447c11064bb4347295c022683",
+    "rim-scissors.js": "69899f42a0917e37f944237599645227a21739a675924c2ae8ed1cf577278657",
+    "primary-seal.js": "486ae8b65a7baa991b825ecca7e37d287774008d517bb3e95acdf487c90cced1",
+    "shoe-bracket.js": "f5196d080d4e71c4f6dd5185904a7c791d527c18b6d47171dcc04c958e8b71f1",
+    "shoe-plate.js": "752de92c7d1daf94b6434944e6e12bf26d099f72f1ccb0dc7323c82dad65d628"
+  }
+}

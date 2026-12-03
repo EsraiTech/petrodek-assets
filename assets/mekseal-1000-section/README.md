@@ -41,6 +41,8 @@ All Mekseal rigid parts, clamps, pins, washers, nuts and bolts use a brushed sta
 
 ### Approved motion-study elevation basis
 
+**JT07 analysis completed:** the user accepted ±1 mm theoretical shoe-height variation. The fixed-hole solution is P09 **249.9 mm from its straight top**, P10 **253.1 mm from its top**, replacing the old crossing locations. A 25,001-position 100–350 mm sweep predicts −0.981 to +0.964 mm error under the stated toe-contact assumption. See [the linkage study](linkage-study/README.md), [dimensional PDF](linkage-study/JT07_Linkage_Analysis.pdf) and [editable workbook](linkage-study/JT07_Hole_Proposal.xlsx). These analytical parameters are not yet integrated into the preceding rendered mesh; its open JT07 status below remains an accurate description of that older asset.
+
 The user approved **100 mm from the rim-angle top flat to the shoe top**. This supersedes the previous shoe-top review target for the next linkage solution. Parameters are recorded in `motion-study-basis.json`; they are not yet applied to the rendered assembly, whose JT07 remains open.
 
 For the example tank, measured from the rim-plate bottom: plate top 1000 mm, angle top 1025 mm, liquid 200 mm, shoe top **1125 mm**. A shoe bottom at 100 mm provides 100 mm immersion, giving a **1025 mm finished vertical envelope**, without extra immersion margin. Above-liquid extension is 925 mm. Developed blank height must account for folds separately. With the plate top 100 mm above the upper deck, the approved shoe-top target is **+225 mm relative to the upper deck** (the current render remains approximately +262.678 mm).
