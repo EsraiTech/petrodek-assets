@@ -5,7 +5,8 @@ import * as THREE from 'three';
 export const JT07_PIN=Object.freeze({diameter:.010,length:.140,headDiameter:.016,
  headThickness:.005,threadStart:.120,threadLength:.020,threadPitch:.0015,
  threadRootRadius:.0041,outerP10Stack:.118,washerThickness:.0025,
- washerID:.0105,washerOD:.030,headWasherCount:2,nutWasherCount:1,
+ washerID:.0105,washerOD:.030,headWasherCount:1,nutWasherCount:1,
+ bearingWasherCount:2,bearingWasherThickness:.003,bearingWasherOD:.020,
  lockNutHeight:.010,lockNutAcrossFlats:.017,reviewDimensions:true});
 
 function turned(profile){
@@ -42,23 +43,26 @@ function nut(c){
 }
 export function createJT07ThreadedPin(){
  const c=JT07_PIN,g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:'#8b98a6',metalness:1,roughness:.34});
- g.name='JT07 — Threaded pivot pin / two head washers / lock nut';
+ g.name='JT07 — Threaded pivot pin / four washers / lock nut';
  const part=(geo,name,z,role)=>{const o=new THREE.Mesh(geo,m);o.name='JT07 — '+name;o.position.z=z;o.userData={jointId:'JT07',hardwareRole:role};g.add(o);return o;};
  part(turned([[0,-c.headThickness],[c.headDiameter/2,-c.headThickness],[c.headDiameter/2,0],[0,0],[0,-c.headThickness]]),'pin head',0,'pin head');
  part(shaft(c),'smooth bearing seats and threaded end',0,'threaded pivot pin');
- const washer=()=>turned([[c.washerID/2,0],[c.washerOD/2,0],[c.washerOD/2,c.washerThickness],[c.washerID/2,c.washerThickness],[c.washerID/2,0]]);
- for(let i=0;i<2;i++)part(washer(),`head washer ${i+1}`,i*c.washerThickness,'head-side oversized washer');
- const nutWasherZ=2*c.washerThickness+c.outerP10Stack,nutZ=nutWasherZ+c.washerThickness;
+ const washer=(od=c.washerOD,t=c.washerThickness)=>turned([[c.washerID/2,0],[od/2,0],[od/2,t],[c.washerID/2,t],[c.washerID/2,0]]);
+ part(washer(),'head washer',0,'head-side oversized washer');
+ const p10Thickness=.002,headOffset=c.headWasherCount*c.washerThickness;
+ part(washer(c.bearingWasherOD,c.bearingWasherThickness),'head-side bearing washer / 3 mm',headOffset+p10Thickness,'internal bearing washer');
+ part(washer(c.bearingWasherOD,c.bearingWasherThickness),'nut-side bearing washer / 3 mm',headOffset+c.outerP10Stack-p10Thickness-c.bearingWasherThickness,'internal bearing washer');
+ const nutWasherZ=c.headWasherCount*c.washerThickness+c.outerP10Stack,nutZ=nutWasherZ+c.washerThickness;
  part(washer(),'nut-side washer',nutWasherZ,'nut-side oversized washer');
  part(nut(c),'lock nut — review envelope',nutZ,'lock nut');
  const protrusion=c.length-(nutZ+c.lockNutHeight);
  if(protrusion<2*c.threadPitch)throw new Error('JT07 review pin does not contain lock nut plus two pitches');
  g.userData={kind:'joint-hardware',jointId:'JT07',station:2,detailCategory:'mechanism',type:'threaded-clevis',diameter:c.diameter,length:c.length,
-  grip:c.outerP10Stack,washerCount:3,headWasherCount:2,nutWasherCount:1,nutCount:1,cotterCount:0,
+  grip:c.outerP10Stack,washerCount:4,headWasherCount:1,nutWasherCount:1,bearingWasherCount:2,washersPerEnd:2,nutCount:1,cotterCount:0,
   threadStart:c.threadStart,threadLength:c.threadLength,threadPitch:c.threadPitch,
   nutStart:nutZ,nutHeight:c.lockNutHeight,threadProtrusion:protrusion,reviewDimensions:true,
-  reviewNotes:['JT07 only: two washers total at head, one at nut end and lock nut, per user clarification.',
+  reviewNotes:['JT07 only: two washers at each end, four total; one internal bearing washer plus one external washer per end, per latest user correction.',
    '140 mm length, M10 × 1.5 × 20 mm thread, washer/head/nut envelopes are review dimensions; actual pin fit and nut type pending.',
    'Thread starts beyond both bearing seats and extends through the nut-side P10 hole. No cotter at JT07.',
-   'Lock-nut internals are not specified; envelope is not a certified nut type. No new internal spacer added.']};return g;
+   'Lock-nut internals are not specified; envelope is not a certified nut type. Two 3 mm internal washers fill existing gaps. Their 20 mm OD and 10.5 mm bore are review dimensions; bearing race seating is not certified.']};return g;
 }

@@ -13,12 +13,15 @@
       "washerThickness": 0.0025,
       "washerID": 0.0105,
       "washerOD": 0.03,
-      "headWasherCount": 2,
+      "headWasherCount": 1,
       "nutWasherCount": 1,
+      "bearingWasherCount": 2,
+      "bearingWasherThickness": 0.003,
+      "bearingWasherOD": 0.02,
       "lockNutHeight": 0.01,
       "lockNutAcrossFlats": 0.017,
       "reviewDimensions": true,
-      "washerCount": 3,
+      "washerCount": 4,
       "cotterCount": 0,
       "lengthStatus": "140 mm review length; not released for fabrication"
     },
@@ -44,7 +47,8 @@
       "count": 2,
       "p09OuterHalfWidth": 0.045,
       "p10InnerHalfSpan": 0.057,
-      "unassignedAxialSpaceEach": 0.003,
+      "unassignedAxialSpaceEach": 0,
+      "bearingWasherThickness": 0.003,
       "physicalFitReleased": false
     },
     "rimClampingChannels": {
@@ -118,6 +122,8 @@
         "station": 2,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -133,6 +139,8 @@
         "station": 2,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -148,6 +156,8 @@
         "station": 2,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -163,6 +173,8 @@
         "station": 2,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -178,6 +190,8 @@
         "station": 2,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -193,6 +207,8 @@
         "station": 2,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -208,6 +224,8 @@
         "station": 2,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -223,6 +241,8 @@
         "station": 2,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -238,6 +258,8 @@
         "station": 2,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -253,6 +275,8 @@
         "station": null,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -268,6 +292,8 @@
         "station": null,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -283,6 +309,8 @@
         "station": null,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -298,6 +326,8 @@
         "station": null,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -313,6 +343,8 @@
         "station": null,
         "headWasherCount": null,
         "nutWasherCount": null,
+        "bearingWasherCount": null,
+        "washersPerEnd": null,
         "threadStart": null,
         "threadLength": null,
         "threadPitch": null,
@@ -326,13 +358,15 @@
       {
         "jointId": "JT07",
         "station": 2,
-        "headWasherCount": 2,
+        "headWasherCount": 1,
         "nutWasherCount": 1,
+        "bearingWasherCount": 2,
+        "washersPerEnd": 2,
         "threadStart": 0.12,
         "threadLength": 0.02,
         "threadPitch": 0.0015,
-        "threadProtrusion": 0.004500000000000004,
-        "washerCount": 3,
+        "threadProtrusion": 0.007000000000000006,
+        "washerCount": 4,
         "cotterCount": 0,
         "nutCount": 1,
         "length": 0.14,
@@ -1642,7 +1676,7 @@
           0.02,
           0
         ],
-        "note": "Accepted decimal hole pattern; two certified-envelope bearings added. JT07 has two head washers, one end washer and a lock nut on a 140 mm review pin; 3 mm internal space each side remains unassigned."
+        "note": "Accepted decimal hole pattern; two certified-envelope bearings added. JT07 has four washers total: one internal bearing washer and one external washer per end, plus lock nut. The 3 mm gaps are filled without moving P10."
       }
     },
     "interfaces": {
@@ -1765,7 +1799,7 @@
     },
     "cutaway": "Front primary fabric cropped at Z=100 mm; all parts except complete P14 cropped at \u00b1412.5 mm; section geometry is baked and exported",
     "reviewNotes": [
-      "JT07 uses the accepted decimal fixed-hole solution; two 30 \u00d7 10 \u00d7 9 mm bearings have 3 mm unassigned axial space each. No spacers invented. Physical seating, shaft fit and loads remain under review.",
+      "JT07 uses the accepted decimal fixed-hole solution; two 30 \u00d7 10 \u00d7 9 mm bearings each have an adjacent 3 mm washer filling the prior gap. Four washers total; two per end. Physical seating, shaft fit and loads remain under review.",
       "P04 uses three two-bolt clamping channels; reference 250 \u00d7 40 mm web, 10 mm returns, 1.6 mm sheet. Bend radius and 12 mm clearance bores remain review values.",
       "Shell follows the 15 m tank radius and extends with the shoe plate to cover the complete P14 arm footprint. Roof context remains a cropped local section.",
       "P16 is the adjacent between-station pusher, not moved onto the scissor axis."
@@ -3788,10 +3822,10 @@
       "bounds": [
         -0.1432894468307495,
         -0.1959657222032547,
-        0.351500004529953,
+        0.3490000069141388,
         -0.12728945910930634,
         -0.17996571958065033,
-        0.3564999997615814
+        0.3540000021457672
       ],
       "vertices": 485,
       "completePart": false,
@@ -3817,10 +3851,10 @@
       "bounds": [
         -0.14028945565223694,
         -0.19296571612358093,
-        0.21150000393390656,
+        0.20900000631809235,
         -0.1302894502878189,
         -0.1829657256603241,
-        0.351500004529953
+        0.3490000069141388
       ],
       "vertices": 185472,
       "completePart": false,
@@ -3833,36 +3867,7 @@
       ]
     },
     {
-      "name": "JT07 \u2014 head washer 1",
-      "material": {
-        "name": "Mekseal \u2014 brushed stainless steel",
-        "metalness": 1,
-        "roughness": 0.34,
-        "grain": true,
-        "uv": true
-      },
-      "partId": null,
-      "jointId": "JT07",
-      "bounds": [
-        -0.15028944611549377,
-        -0.20296572148799896,
-        0.3490000069141388,
-        -0.12028945237398148,
-        -0.17296572029590607,
-        0.351500004529953
-      ],
-      "vertices": 485,
-      "completePart": false,
-      "sourceVertexCount": null,
-      "finite": true,
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    {
-      "name": "JT07 \u2014 head washer 2",
+      "name": "JT07 \u2014 head washer",
       "material": {
         "name": "Mekseal \u2014 brushed stainless steel",
         "metalness": 1,
@@ -3879,6 +3884,64 @@
         -0.12028945237398148,
         -0.17296572029590607,
         0.3490000069141388
+      ],
+      "vertices": 485,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT07 \u2014 head-side bearing washer / 3 mm",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT07",
+      "bounds": [
+        -0.14528945088386536,
+        -0.19796572625637054,
+        0.34150001406669617,
+        -0.1252894550561905,
+        -0.17796571552753448,
+        0.34450000524520874
+      ],
+      "vertices": 485,
+      "completePart": false,
+      "sourceVertexCount": null,
+      "finite": true,
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "JT07 \u2014 nut-side bearing washer / 3 mm",
+      "material": {
+        "name": "Mekseal \u2014 brushed stainless steel",
+        "metalness": 1,
+        "roughness": 0.34,
+        "grain": true,
+        "uv": true
+      },
+      "partId": null,
+      "jointId": "JT07",
+      "bounds": [
+        -0.14528945088386536,
+        -0.19796572625637054,
+        0.2304999977350235,
+        -0.1252894550561905,
+        -0.17796571552753448,
+        0.23350000381469727
       ],
       "vertices": 485,
       "completePart": false,
@@ -4840,14 +4903,15 @@
     "realBearingBoresClear": true,
     "twoCertifiedBearings": true,
     "bearingDimensions": true,
-    "bearingSeatingNotConcealed": true,
+    "bearingGapsFilled": true,
+    "actualInternalWasherContacts": true,
     "mechanismBelowShoeAttachment": true,
     "shoeBracketPitch75": true
   },
   "glb": {
-    "bytes": 18558284,
-    "meshCount": 110,
-    "nodes": 152
+    "bytes": 18579976,
+    "meshCount": 111,
+    "nodes": 153
   },
   "browserErrors": []
 }
