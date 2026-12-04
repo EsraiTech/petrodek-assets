@@ -37,6 +37,8 @@ with sync_playwright() as p:
  assert report['squareButtFaceChecks']=={'runs':16,'totalFaceLengthMM':800}
  report['weldFaceVisibility']=page.evaluate('()=>section.probeWeldFaces()')
  assert len(report['weldFaceVisibility'])==16 and all(r['pass'] for r in report['weldFaceVisibility']),report['weldFaceVisibility']
+ report['rodFilletChecks']=page.evaluate('()=>section.probeRodFillets()')
+ assert len(report['rodFilletChecks'])==4 and all(r['pass'] for r in report['rodFilletChecks']),report['rodFilletChecks']
  report['jointInspectionChecks']={'selectableJoints':22,'cameraAndLabelModes':True,'connectedPartNotes':True}
 
  (root/'joint-register.json').write_text(json.dumps(joints,indent=2)+'\n')
@@ -49,7 +51,7 @@ with sync_playwright() as p:
 
  for view,name in [('iso','LMS-1000-Item-2-Hold-Down'),('front','Item-2-Elevation'),('side','Item-2-End-View-AA'),('angle','Item-2-Top-Joint'),('bottom','Item-2-Rod-Joint')]:
   page.evaluate('(v)=>section.view(v)',view);page.wait_for_timeout(100);page.locator('#viewer').screenshot(path=str(root/(name+'.png')))
-  if view=='iso':page.locator('#viewer').screenshot(path=str(root/'Item-2-Part-Names-Rev06.png'))
+  if view=='iso':page.locator('#viewer').screenshot(path=str(root/'Item-2-Part-Names-Rev07.png'))
  page.evaluate("section.view('iso');section.labels.setMode('joints');section.render()");page.locator('#viewer').screenshot(path=str(root/'Item-2-Joint-Names.png'))
  for j in ['JT01','JT02','JT03','JT04']:
   page.evaluate('(id)=>section.inspectJoint(id)',j)
@@ -58,6 +60,12 @@ with sync_playwright() as p:
    page.evaluate('(side)=>section.jointFace(side)',side)
    page.locator('#viewer').screenshot(path=str(root/(j+'-Square-Butt-'+side+'.png')))
 
+ for j in ['JT05','JT06']:
+  page.evaluate('(id)=>section.inspectJoint(id)',j)
+  page.locator('#viewer').screenshot(path=str(root/(j+'-Rod-Fillets.png')))
+  for side in ['front','back']:
+   page.evaluate('(side)=>section.jointFace(side)',side)
+   page.locator('#viewer').screenshot(path=str(root/(j+'-Rod-Fillet-'+side+'.png')))
  page.evaluate("section.view();section.labels.setMode('interfaces');section.render()");page.locator('#viewer').screenshot(path=str(root/'Item-2-Future-Interfaces.png'))
  page.evaluate("section.labels.setMode('off');section.render()")
  for k,offset in enumerate([(2,1,4),(-3,.5,-4),(3,1,-4),(-2,-.3,4)]):
@@ -73,7 +81,9 @@ with sync_playwright() as p:
  chunklen,kind=struct.unpack_from('<II',glb,12);doc=json.loads(glb[20:20+chunklen]);assert len(doc['meshes'])==33
  weld_nodes=[n for n in doc['nodes'] if n.get('extras',{}).get('weldRun')]
  assert len(weld_nodes)==16 and sum(n['extras']['weldRun']['side']=='Back' for n in weld_nodes)==8
- report['glb']={'bytes':len(glb),'meshCount':len(doc['meshes']),'weldFaceCount':len(weld_nodes),'backWeldFaceCount':8}
+ rod_nodes=[n for n in doc['nodes'] if n.get('extras',{}).get('rodRun')]
+ assert len(rod_nodes)==4
+ report['glb']={'rodFilletCount':len(rod_nodes),'bytes':len(glb),'meshCount':len(doc['meshes']),'weldFaceCount':len(weld_nodes),'backWeldFaceCount':8}
  report['topology']=page.evaluate("()=>section.assembly.children.map(o=>{const g=o.geometry,p=g.attributes.position,ix=g.index,edges=new Map();let volume=0,degenerate=0;const vertex=i=>[p.getX(i),p.getY(i),p.getZ(i)],key=v=>v.map(x=>Math.round(x*1e7)).join(',');for(let j=0;j<(ix?ix.count:p.count);j+=3){const vs=[0,1,2].map(k=>vertex(ix?ix.getX(j+k):j+k));const [a,b,c]=vs;volume+=(a[0]*(b[1]*c[2]-b[2]*c[1])+a[1]*(b[2]*c[0]-b[0]*c[2])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6;const ks=vs.map(key);if(new Set(ks).size<3)degenerate++;for(let k=0;k<3;k++){const edge=[ks[k],ks[(k+1)%3]].sort().join('|');edges.set(edge,(edges.get(edge)||0)+1);}}return {name:o.name,signedVolume:volume,degenerate,openEdges:[...edges.values()].filter(n=>n===1).length,nonManifoldEdges:[...edges.values()].filter(n=>n>2).length};})")
  assert all(t['signedVolume']>0 and t['degenerate']==0 and t['openEdges']==0 and t['nonManifoldEdges']==0 for t in report['topology']),report['topology']
 

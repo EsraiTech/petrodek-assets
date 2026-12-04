@@ -3,6 +3,9 @@
   "status": "Review; not fabrication release",
   "finish": "All hardware hot dip galvanised after fabrication, per user instruction",
   "checks": {
+    "rodCentredFrontBack": true,
+    "fourRodFilletRuns50mm": true,
+    "rodWeldsClearParentSolids": true,
     "all2FGussetsFlushWith2EUnderside": true,
     "2EDeckwardShift5": true,
     "squareButtInterfaces50mm": true,
@@ -23,6 +26,76 @@
     "rodDiameter16": true,
     "nativeSingleSolidPerComponent": true
   },
+  "rodFilletRuns": [
+    {
+      "joint": "JT05",
+      "side": "Front",
+      "lengthMM": 50,
+      "legMM": 5,
+      "rodCentreXMM": -2.5,
+      "projectionEachFaceMM": 5.5,
+      "positionMM": [
+        -5,
+        -618.5,
+        -440
+      ],
+      "zBoundsMM": [
+        -465,
+        -415
+      ]
+    },
+    {
+      "joint": "JT05",
+      "side": "Back",
+      "lengthMM": 50,
+      "legMM": 5,
+      "rodCentreXMM": -2.5,
+      "projectionEachFaceMM": 5.5,
+      "positionMM": [
+        0,
+        -618.5,
+        -440
+      ],
+      "zBoundsMM": [
+        -465,
+        -415
+      ]
+    },
+    {
+      "joint": "JT06",
+      "side": "Front",
+      "lengthMM": 50,
+      "legMM": 5,
+      "rodCentreXMM": -2.5,
+      "projectionEachFaceMM": 5.5,
+      "positionMM": [
+        -5,
+        -618.5,
+        440
+      ],
+      "zBoundsMM": [
+        415,
+        465
+      ]
+    },
+    {
+      "joint": "JT06",
+      "side": "Back",
+      "lengthMM": 50,
+      "legMM": 5,
+      "rodCentreXMM": -2.5,
+      "projectionEachFaceMM": 5.5,
+      "positionMM": [
+        0,
+        -618.5,
+        440
+      ],
+      "zBoundsMM": [
+        415,
+        465
+      ]
+    }
+  ],
   "squareButtRuns": [
     {
       "joint": "JT07",
@@ -298,8 +371,8 @@
     }
   ],
   "renderSolidCount": 33,
-  "nativeVolumeMM3": 1302823.699511834,
-  "renderVolumeMM3": 1302823.6995118342,
+  "nativeVolumeMM3": 1304530.5078243304,
+  "renderVolumeMM3": 1304530.5078243306,
   "solidCount": 17,
   "parts": [
     {
@@ -460,28 +533,28 @@
     },
     {
       "item": "W",
-      "name": "W2A-2B.1.1 \u2014 5 mm fillet / rod connection",
-      "volumeMM3": 62.5,
+      "name": "JT05 \u2014 Front fillet weld / 50 mm run",
+      "volumeMM3": 489.2020781241152,
       "boundsMM": [
-        -5.0,
-        -626.0,
-        -470.0,
-        0.0,
-        -621.0,
-        -465.0
+        -8.97376212403185,
+        -624.299957025574,
+        -465.0,
+        -2.4999999999999996,
+        -616.0,
+        -415.0
       ]
     },
     {
       "item": "W",
-      "name": "W2A-2B.1.2 \u2014 5 mm fillet / rod connection",
-      "volumeMM3": 62.500000000000014,
+      "name": "JT05 \u2014 Back fillet weld / 50 mm run",
+      "volumeMM3": 489.20207812411513,
       "boundsMM": [
-        -5.0,
-        -626.0,
-        -415.0,
-        0.0,
-        -621.0,
-        -410.0
+        -2.5,
+        -624.299957025574,
+        -465.0,
+        3.9737621240318504,
+        -616.0,
+        -415.0
       ]
     },
     {
@@ -499,28 +572,28 @@
     },
     {
       "item": "W",
-      "name": "W2A-2B.2.1 \u2014 5 mm fillet / rod connection",
-      "volumeMM3": 62.500000000000014,
+      "name": "JT06 \u2014 Front fillet weld / 50 mm run",
+      "volumeMM3": 489.2020781241152,
       "boundsMM": [
-        -5.0,
-        -626.0,
-        410.0,
-        0.0,
-        -621.0,
-        415.0
+        -8.97376212403185,
+        -624.299957025574,
+        415.0,
+        -2.4999999999999996,
+        -616.0,
+        465.0
       ]
     },
     {
       "item": "W",
-      "name": "W2A-2B.2.2 \u2014 5 mm fillet / rod connection",
-      "volumeMM3": 62.5,
+      "name": "JT06 \u2014 Back fillet weld / 50 mm run",
+      "volumeMM3": 489.20207812411513,
       "boundsMM": [
-        -5.0,
-        -626.0,
-        465.0,
-        0.0,
-        -621.0,
-        470.0
+        -2.5,
+        -624.299957025574,
+        415.0,
+        3.9737621240318504,
+        -616.0,
+        465.0
       ]
     }
   ],

@@ -172,5 +172,27 @@
     "skinPartitionWidthMM": 2,
     "skinPartitionDepthMM": 0.1,
     "physicalMeaning": "Presentation subdivision only, not a weld preparation or penetration specification; native stock unchanged and render volume conserved"
+  },
+  "JT05_JT06": {
+    "type": "Fillet weld, front and back",
+    "runEachFaceMM": 50,
+    "runEachJointMM": 100,
+    "combinedRunMM": 200,
+    "nominalLegMM": 5,
+    "legBasis": "Retained from existing reference/model",
+    "rodDiameterMM": 16,
+    "flatThicknessMM": 5,
+    "rodAxisXMM": -2.5,
+    "projectionFrontMM": 5.5,
+    "projectionBackMM": 5.5,
+    "JT05_zBoundsMM": [
+      -465,
+      -415
+    ],
+    "JT06_zBoundsMM": [
+      415,
+      465
+    ],
+    "geometry": "Continuous curved-root fillets following the rod surface; centred rod, existing elevation retained"
   }
 }

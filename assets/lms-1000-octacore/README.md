@@ -1,8 +1,8 @@
 # Petrodek LMS-1000 Octacore — Item 2 Hold Down Bar
 
-![Current user-corrected assembly with part names](Item-2-Part-Names-Rev06.png)
+![Current user-corrected assembly with part names](Item-2-Part-Names-Rev07.png)
 
-[Part Names — Rev06](Item-2-Part-Names-Rev06.png) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Interactive Three.js Model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [JT01 Weld](JT01-Flush-Fillet-150.png) · [JT02 Weld](JT02-Flush-Fillet-150.png) · [JT01 Butt Welds — Front](JT01-Square-Butt-front.png) · [Back](JT01-Square-Butt-back.png) · [Centre Welds — Front](JT03-Square-Butt-front.png) · [Back](JT03-Square-Butt-back.png) · [Rod Joint](Item-2-Rod-Joint.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD Assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
+[Part Names — Rev07](Item-2-Part-Names-Rev07.png) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Interactive Three.js Model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [JT01 Weld](JT01-Flush-Fillet-150.png) · [JT02 Weld](JT02-Flush-Fillet-150.png) · [JT01 Butt Welds — Front](JT01-Square-Butt-front.png) · [Back](JT01-Square-Butt-back.png) · [Centre Welds — Front](JT03-Square-Butt-front.png) · [Back](JT03-Square-Butt-back.png) · [Rod Joint](Item-2-Rod-Joint.png) · [JT05 Fillets](JT05-Rod-Fillets.png) · [Front](JT05-Rod-Fillet-front.png) · [Back](JT05-Rod-Fillet-back.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD Assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
 
 ## Governing design — user correction, 4 December 2026
 
@@ -96,11 +96,21 @@ The earlier shader-only seam indication is superseded. Each front and rear run i
 
 For presentation, the mesh compiler partitions a narrow 2 mm-wide, 0.1 mm-deep surface skin across each seam into a weld-face region. Those values are **visual partition dimensions only**: they are not a root gap, weld penetration, machining operation or preparation specification. The adjacent render stock is partitioned by the same face region, so there is no coplanar overlay, added bead, raised square plate or change in the assembly's external envelope or total volume. Native CAD stock is kept unpartitioned, with the run schedule in its accompanying validation record.
 
-Use **Butt Welds · Front** and **Butt Welds · Back** after selecting either top or centre group. Ray tests shoot toward every seam from its specified side and require the explicit weld-face mesh to be the first surface hit. This checks rear visibility directly. Both sides are also captured in fixed views, and the exported GLB is checked for all 16 named face regions.
+Use **Welds · Front** and **Welds · Back** after selecting either top or centre group. Ray tests shoot toward every seam from its specified side and require the explicit weld-face mesh to be the first surface hit. This checks rear visibility directly. Both sides are also captured in fixed views, and the exported GLB is checked for all 16 named face regions. The four rod fillet meshes are checked separately.
 
 The 2E slots move with the corrected deckward plate shift, to X = 50 mm centreline, retaining their left-to-right orientation, size and pitch. The radial 2A slots still overlap them at the two end mounting stations.
 
-Rod-connection fillets remain earlier review representations. Square butt types and face-run lengths at top and centre locations are confirmed; preparation, penetration/root fit and welding procedure remain unspecified.
+### JT05/JT06 — centred rod and continuous front/back fillets
+
+At each 2A-to-2B connection there is now **one 50 mm continuous fillet on the front and one 50 mm continuous fillet on the back**. JT05 and JT06 each have 100 mm of run length, 200 mm total across the two rod joints. These are actual curved-root weld solids, replacing the earlier short end markers.
+
+The Ø16 mm rod is centred on the 5 mm flat thickness: its axis is X = −2.5 mm, halfway between faces X = −5 and 0. Its surface reaches X = −10.5 and +5.5 mm, giving **5.5 mm equal projection front and back**. The weld roots follow the rod's 8 mm radius. The existing rod elevation and flat geometry are retained; the weld profile fills the connection without parent-solid interpenetration.
+
+The existing **nominal 5 mm fillet leg** is retained from the earlier reference/model. The flat-side leg is 5 mm and the rod-side leg follows a 5 mm arc from the face/rod intersection reference. The user's new explicit dimension is the 50 mm run on each face. Welding procedure and final production details remain separate.
+
+Each run spans the complete 50 mm width of its upright: JT05 Z = −465 to −415 mm; JT06 Z = +415 to +465 mm. Four separately named fillet meshes, with side and length metadata, are retained in the GLB. Select JT05 or JT06 and use **Welds · Front / Back** to inspect them. Visibility rays test the actual fillet as the first surface hit from each side.
+
+ Square butt types and face-run lengths at top and centre locations are confirmed; preparation, penetration/root fit and welding procedure remain unspecified.
 
 All weld representations use the same galvanised finish. Drilling, forming and welding precede galvanising. No coating growth, vent/drain provision, process qualification or structural strength is inferred from the visual model.
 
@@ -118,7 +128,7 @@ Joint references are scoped to Octacore: the render abbreviates the IDs, while t
 | --- | --- |
 | JT01 / JT02 | Each complete 2F–2A–2F top edge to 2E: 5 mm flush fillet, 150 mm run per joint |
 | JT03 / JT04 | Inner 2A–2C square butt seams; 50 mm front and 50 mm back each; centre-group parents |
-| JT05 / JT06 | Each 2A lower end to round bar 2B |
+| JT05 / JT06 | Each 2A lower end to 2B: 50 mm continuous fillet front + 50 mm back; rod centred through flat thickness |
 | JT07–JT10 | Four vertical 2F-to-2A square butt connections; 50 mm front and 50 mm back at each |
 | JT11–JT15 | Five future top mounting stations, increasing Z |
 | JT16–JT20 | Five future centre-row seal-attachment stations, increasing Z |
@@ -141,4 +151,4 @@ python -m http.server 3000 --bind 0.0.0.0
 # Interactive route: /assets/lms-1000-octacore/
 ```
 
-Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev06** and this user-corrected schedule.
+Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev07** and this user-corrected schedule.

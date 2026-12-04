@@ -34,18 +34,18 @@
   {
     "id": "LMS-1000-JT05",
     "reference": "JT05",
-    "name": "2A.1\u20132B \u00b7 Rod Connection",
+    "name": "Rod / Flat \u00b7 50 Front + 50 Back",
     "parts": "2A.1 / 2B",
-    "type": "Welded",
-    "status": "5 mm callout; extents to confirm"
+    "type": "Front and back fillet welds",
+    "status": "Confirmed: continuous 50 mm front and 50 mm back, 100 mm at this rod joint. Rod centred on 5 mm flat: 5.5 mm projection each face. Existing nominal 5 mm fillet leg retained."
   },
   {
     "id": "LMS-1000-JT06",
     "reference": "JT06",
-    "name": "2A.2\u20132B \u00b7 Rod Connection",
+    "name": "Rod / Flat \u00b7 50 Front + 50 Back",
     "parts": "2A.2 / 2B",
-    "type": "Welded",
-    "status": "5 mm callout; extents to confirm"
+    "type": "Front and back fillet welds",
+    "status": "Confirmed: continuous 50 mm front and 50 mm back, 100 mm at this rod joint. Rod centred on 5 mm flat: 5.5 mm projection each face. Existing nominal 5 mm fillet leg retained."
   },
   {
     "id": "LMS-1000-JT07",
