@@ -28,7 +28,7 @@
   "reviewItems": [
     "2A bend radius and final formed bend deduction; 691 cut length confirmed",
     "Centre-line butt-weld details",
-    "2F detailed shape and weld extent",
+    "2F corner details and vertical gusset-to-upright welds",
     "Galvanising allowance and tolerances",
     "Final bolt/fabric stack"
   ],
@@ -74,6 +74,49 @@
         465,
         545
       ]
+    ]
+  },
+  "2E": {
+    "section": [
+      75,
+      6
+    ],
+    "length": 1090,
+    "radialShiftShellward": 5,
+    "xBounds": [
+      -10,
+      65
+    ],
+    "slotCentreX": 40,
+    "slotLongAxis": "Tangential / left to right; rotated 90 degrees",
+    "slotSize": [
+      12,
+      40
+    ],
+    "slotPitch": 220
+  },
+  "JT01_JT02": {
+    "weldType": "Flush fillet",
+    "legSize": 5,
+    "runLengthEach": 150,
+    "combinedRunLength": 300,
+    "path": "2F + 2A + 2F = 50 + 50 + 50 mm",
+    "allGussetTopsLocalY": 0,
+    "weldXBounds": [
+      -10,
+      -5
+    ],
+    "weldYBounds": [
+      -5,
+      0
+    ],
+    "JT01_zBounds": [
+      -515,
+      -365
+    ],
+    "JT02_zBounds": [
+      365,
+      515
     ]
   }
 }

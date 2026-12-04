@@ -3,17 +3,22 @@
   "status": "Review; not fabrication release",
   "finish": "All hardware hot dip galvanised after fabrication, per user instruction",
   "checks": {
+    "all2FGussetsFlushWith2EUnderside": true,
+    "2EShellwardShift5": true,
+    "JT01JT02Each150mmFlushFillet5": true,
+    "weldsClearBaseSolids": true,
     "approved2ACutLength691": true,
     "idealFoldSectionArea": true,
     "2C830BetweenUprights": true,
     "2D80OutwardInPlane": true,
+    "2ESlotsTangentialLeftRight": true,
     "nativeCrossHoleAndSlotProbes": true,
     "allNativeSolidsValid": true,
     "overallWidth1090": true,
     "rodDiameter16": true,
     "nativeSingleSolidPerComponent": true
   },
-  "solidCount": 23,
+  "solidCount": 21,
   "parts": [
     {
       "item": "2A",
@@ -96,12 +101,12 @@
     {
       "item": "2E",
       "name": "2E \u2014 Top mounting flat / 75 x 6 x 1090",
-      "volumeMM3": 477027.0799341234,
+      "volumeMM3": 477027.0799341231,
       "boundsMM": [
-        -5.0,
+        -10.0,
         0.0,
         -545.0,
-        70.0,
+        65.0,
         6.0,
         545.0
       ]
@@ -112,10 +117,10 @@
       "volumeMM3": 6249.999999999999,
       "boundsMM": [
         -5.0,
-        -55.0,
+        -50.0,
         -515.0,
         0.0,
-        -5.0,
+        0.0,
         -465.0
       ]
     },
@@ -125,10 +130,10 @@
       "volumeMM3": 6249.999999999999,
       "boundsMM": [
         -5.0,
-        -55.0,
+        -50.0,
         -415.0,
         0.0,
-        -5.0,
+        0.0,
         -365.0
       ]
     },
@@ -138,10 +143,10 @@
       "volumeMM3": 6249.999999999999,
       "boundsMM": [
         -5.0,
-        -55.0,
+        -50.0,
         365.0,
         0.0,
-        -5.0,
+        0.0,
         415.0
       ]
     },
@@ -151,37 +156,24 @@
       "volumeMM3": 6249.999999999999,
       "boundsMM": [
         -5.0,
-        -55.0,
+        -50.0,
         465.0,
         0.0,
-        -5.0,
+        0.0,
         515.0
       ]
     },
     {
       "item": "W",
-      "name": "W2A-2E.1.1 \u2014 5 mm fillet / underside",
-      "volumeMM3": 775.0,
+      "name": "JT01 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
+      "volumeMM3": 1875.0,
       "boundsMM": [
-        0.0,
         -10.0,
-        -470.0,
-        62.0,
         -5.0,
-        -465.0
-      ]
-    },
-    {
-      "item": "W",
-      "name": "W2A-2E.1.2 \u2014 5 mm fillet / underside",
-      "volumeMM3": 775.0,
-      "boundsMM": [
+        -515.0,
+        -5.0,
         0.0,
-        -10.0,
-        -415.0,
-        62.0,
-        -5.0,
-        -410.0
+        -365.0
       ]
     },
     {
@@ -212,28 +204,15 @@
     },
     {
       "item": "W",
-      "name": "W2A-2E.2.1 \u2014 5 mm fillet / underside",
-      "volumeMM3": 775.0,
+      "name": "JT02 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
+      "volumeMM3": 1875.0,
       "boundsMM": [
-        0.0,
         -10.0,
-        410.0,
-        62.0,
         -5.0,
-        415.0
-      ]
-    },
-    {
-      "item": "W",
-      "name": "W2A-2E.2.2 \u2014 5 mm fillet / underside",
-      "volumeMM3": 775.0,
-      "boundsMM": [
+        365.0,
+        -5.0,
         0.0,
-        -10.0,
-        465.0,
-        62.0,
-        -5.0,
-        470.0
+        515.0
       ]
     },
     {
@@ -317,7 +296,7 @@
   ],
   "openItems": [
     "2A cut length is confirmed as 691 mm; final bend radius/deduction to confirm",
-    "2F corner cuts and placement, detailed weld extent and process to confirm",
+    "JT01/JT02 5 mm flush fillets and 150 mm runs confirmed; remaining welds/process and 2F corner details to confirm",
     "HDG coating thickness, vent/drain provisions and fabrication tolerances not specified",
     "No bolts or seal components added at this part-building stage"
   ]

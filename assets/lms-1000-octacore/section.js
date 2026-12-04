@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {annotationLayer,JOINTS} from './annotations.js';
-import {HOLD_DOWN_SOLIDS} from './hold-down-solids.js';
+import {annotationLayer,JOINTS} from './annotations.js?v=04';
+import {HOLD_DOWN_SOLIDS} from './hold-down-solids.js?v=04';
 import {OrbitControls} from '../ddfr-rim-section/vendor/OrbitControls.js';
 import {GLTFExporter} from '../ddfr-rim-section/vendor/GLTFExporter.js';
 

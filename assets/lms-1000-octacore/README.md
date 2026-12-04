@@ -1,8 +1,8 @@
 # Petrodek LMS-1000 Octacore — Item 2 Hold Down Bar
 
-![Current user-corrected assembly with part names](Item-2-Part-Names-Rev03.png)
+![Current user-corrected assembly with part names](Item-2-Part-Names-Rev04.png)
 
-[Part Names — Rev03](Item-2-Part-Names-Rev03.png) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Interactive Three.js Model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [Rod Joint](Item-2-Rod-Joint.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD Assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
+[Part Names — Rev04](Item-2-Part-Names-Rev04.png) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Interactive Three.js Model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [JT01 Weld](JT01-Flush-Fillet-150.png) · [JT02 Weld](JT02-Flush-Fillet-150.png) · [Rod Joint](Item-2-Rod-Joint.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD Assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
 
 ## Governing design — user correction, 4 December 2026
 
@@ -29,7 +29,7 @@ All fabricated hardware is **hot dip galvanised after fabrication**, per the use
 
 The 2A centre spacing remains 880 mm, giving 830 mm between their inside edges. 2C terminates at those edges. Each 2D starts at an outside upright edge and extends 80 mm outward. The five pieces share the same radial plane, 5 mm thickness and 50 mm vertical width. There are no stacked square plates.
 
-The centre row retains the three Ø12 mm holes in 2C and two holes through the 2A uprights at 220 mm pitch. No hole is invented in either 2D outward extension. The top retains five 12 × 40 mm overall capsule slots at 220 mm pitch. The lower rod remains Ø16 × 1,050 mm. These unchanged details follow the earlier reference/model and remain subject to later user corrections.
+The centre row retains the three Ø12 mm holes in 2C and two holes through the 2A uprights at 220 mm pitch. No hole is invented in either 2D outward extension. 2E has five 12 × 40 mm overall capsule slots at 220 mm pitch. Their long axes are now tangential, running left to right along the flat, rotated 90° from the original model. The 2A return slots retain their earlier radial orientation. The lower rod remains Ø16 × 1,050 mm. These unchanged details follow the earlier reference/model and remain subject to later user corrections.
 
 ## 2A cut length and formed review shape
 
@@ -56,7 +56,17 @@ The first 2A upright is at Z = −440 mm and the second at +440 mm. Their inside
 
 The context preview seats the underside of the bent 2A flange on the rim-angle top, +125 mm above the upper deck. Thus local Y = 0 is at +130 mm in the viewer. The complete bolt/fabric stack is reserved for later assembly. The context is not rescaled to reproduce a different tank flotation level.
 
-The original AEL callouts include 5 mm fillet welds at the top and rod connections. Those remain represented. The corrected coplanar centre line introduces butt interfaces, represented by narrow seam indicators at the 2A/2C and 2A/2D ends. A butt weld must not be mistaken for the earlier lap/fillet arrangement. Its preparation, section, extent and process have not been released. Gusset weld details likewise remain to be resolved.
+### Confirmed JT01/JT02 top connections
+
+Each joint has **one continuous 150 mm run**, covering **2F + 2A + 2F = 50 + 50 + 50 mm**. This is 150 mm at JT01 and another 150 mm at JT02, 300 mm total. Each is a **5 mm flush fillet**, modelled with two 5 mm legs and a flat diagonal face, rather than a convex bead. This geometric representation does not prescribe a grinding process or a qualified welding procedure.
+
+All four 2F top edges are at local Y = 0, in line with the 2A top and the underside of 2E. The 75 mm-wide 2E flat is shifted **5 mm shellward**: its radial span is now X = −10 to +65 mm. The shell-facing vertical stock surface is X = −5 mm, providing the 5 mm projection to the plate edge for the weld. The fillet occupies X = −10 to −5 mm and Y = −5 to 0 mm, directly beneath 2E. It does not protrude above the plate or overlap the parent stock volume.
+
+JT01 spans Z = −515 to −365 mm, across 2F.1–2A.1–2F.2. JT02 spans +365 to +515 mm, across 2F.3–2A.2–2F.4. These replace the earlier short radial seam representations. Gusset top welds in JT07–JT10 are part of JT01/JT02, not additional runs counted a second time. Gusset-to-upright vertical welds still need separate definition.
+
+The 2E slots move with the plate, from X = 45 to X = 40 mm centreline, keeping their size and tangential pitch. The longer radial 2A slots still overlap them at the two end mounting stations; their orientation has not been changed by implication.
+
+Rod-connection fillets and the coplanar centre-line butt-seam indicators remain as earlier review representations. Butt-weld preparation, section, extents and process remain to be defined.
 
 All weld representations use the same galvanised finish. Drilling, forming and welding precede galvanising. No coating growth, vent/drain provision, process qualification or structural strength is inferred from the visual model.
 
@@ -72,7 +82,7 @@ Joint references are scoped to Octacore: the render abbreviates the IDs, while t
 
 | References | Connection |
 | --- | --- |
-| JT01 / JT02 | Each 2A upright to 2E top flat |
+| JT01 / JT02 | Each complete 2F–2A–2F top edge to 2E: 5 mm flush fillet, 150 mm run per joint |
 | JT03 / JT04 | Each 2A inside edge to the adjoining end of 2C; corrected butt interfaces |
 | JT05 / JT06 | Each 2A lower end to round bar 2B |
 | JT07–JT10 | Four gusset corner groups, each covering gusset-to-upright and gusset-to-top-flat interfaces |
@@ -80,13 +90,13 @@ Joint references are scoped to Octacore: the render abbreviates the IDs, while t
 | JT16–JT20 | Five future centre-row seal-attachment stations, increasing Z |
 | JT21 / JT22 | Each 2A outside edge to its 2D outward extension |
 
-The future interfaces identify locations for later hardware/fabric; they are not installed bolts. Additional identifiers JT21/JT22 preserve the earlier numbering while recording the newly clarified 2D connections. Weld naming does not approve a weld schedule.
+The future interfaces identify locations for later hardware/fabric; they are not installed bolts. Additional identifiers JT21/JT22 preserve the earlier numbering while recording the newly clarified 2D connections. The JT01/JT02 nominal geometry and run lengths are user-confirmed. Remaining weld details are not approved merely by naming their joints.
 
 ## Verification and reproduction
 
-The native script builds **23 individually valid closed solids**: 11 stock pieces and 12 connection representations. Checks verify the 691 mm blank basis, 830 mm centre flat, two 80 mm outward flats, their 50 × 5 mm sections and common plane, 1,090 mm overall width, Ø16 mm rod and real through apertures.
+The native script builds **21 individually valid closed solids**: 11 stock pieces and 10 connection representations. Checks verify the 691 mm blank basis, 830 mm centre flat, two 80 mm outward flats, their 50 × 5 mm sections and common plane, 1,090 mm overall width, Ø16 mm rod and real through apertures. Additional native checks confirm slot orientation, the 5 mm plate shift, all gusset tops meeting the plate underside, each weld’s 150 mm length and 5 mm legs, and zero volumetric intersection between those fillets and the parent stock.
 
-Browser/export checks verify counts, unit scale, six labelled part references, 22 scoped joint IDs and labelled PNG generation. The exported GLB is reopened and all 23 emitted meshes are checked for positive volume, no degenerates and no open/non-manifold edges. Five fixed views, four orbit views, clay and normal diagnostics, and a context view are captured in Chromium using Three.js r170 WebGL.
+Browser/export checks verify counts, unit scale, six labelled part references, 22 scoped joint IDs and labelled PNG generation. The exported GLB is reopened and all 21 emitted meshes are checked for positive volume, no degenerates and no open/non-manifold edges. Five fixed views, four orbit views, clay and normal diagnostics, and a context view are captured in Chromium using Three.js r170 WebGL.
 
 See [native checks](cad/native-checks.json), [browser/export/topology checks](geometry-checks.json) and [specification](spec.json). These verify the stated geometry and presentation, not manufacturing tolerances, weld strength or coating compliance.
 
@@ -97,4 +107,4 @@ python -m http.server 3000 --bind 0.0.0.0
 # Interactive route: /assets/lms-1000-octacore/
 ```
 
-Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev03** and this user-corrected schedule.
+Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev04** and this user-corrected schedule.

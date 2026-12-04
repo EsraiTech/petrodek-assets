@@ -105,10 +105,10 @@
     {
       "name": "2E \u2014 Top mounting flat / 75 x 6 x 1090",
       "bounds": [
-        -0.004999999888241291,
+        -0.009999999776482582,
         0.13,
         -0.5450000166893005,
-        0.07000000029802322,
+        0.06499999761581421,
         0.13600000005215407,
         0.5450000166893005
       ],
@@ -117,16 +117,16 @@
         1,
         1
       ],
-      "triangles": 2592
+      "triangles": 2612
     },
     {
       "name": "2F.1 \u2014 Triangular gusset / 50 x 5 stock",
       "bounds": [
         -0.004999999888241291,
-        0.07500000029802323,
+        0.07999999925494194,
         -0.5149999856948853,
         0,
-        0.1250000001117587,
+        0.13,
         -0.4650000035762787
       ],
       "scale": [
@@ -140,10 +140,10 @@
       "name": "2F.2 \u2014 Triangular gusset / 50 x 5 stock",
       "bounds": [
         -0.004999999888241291,
-        0.07500000029802323,
+        0.07999999925494194,
         -0.41499999165534973,
         0,
-        0.1250000001117587,
+        0.13,
         -0.36500000953674316
       ],
       "scale": [
@@ -157,10 +157,10 @@
       "name": "2F.3 \u2014 Triangular gusset / 50 x 5 stock",
       "bounds": [
         -0.004999999888241291,
-        0.07500000029802323,
+        0.07999999925494194,
         0.36500000953674316,
         0,
-        0.1250000001117587,
+        0.13,
         0.41499999165534973
       ],
       "scale": [
@@ -174,10 +174,10 @@
       "name": "2F.4 \u2014 Triangular gusset / 50 x 5 stock",
       "bounds": [
         -0.004999999888241291,
-        0.07500000029802323,
+        0.07999999925494194,
         0.4650000035762787,
         0,
-        0.1250000001117587,
+        0.13,
         0.5149999856948853
       ],
       "scale": [
@@ -188,31 +188,14 @@
       "triangles": 8
     },
     {
-      "name": "W2A-2E.1.1 \u2014 5 mm fillet / underside",
+      "name": "JT01 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
       "bounds": [
-        0,
-        0.12000000022351742,
-        -0.4699999988079071,
-        0.06199999898672104,
+        -0.009999999776482582,
         0.1250000001117587,
-        -0.4650000035762787
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "triangles": 8
-    },
-    {
-      "name": "W2A-2E.1.2 \u2014 5 mm fillet / underside",
-      "bounds": [
-        0,
-        0.12000000022351742,
-        -0.41499999165534973,
-        0.06199999898672104,
-        0.1250000001117587,
-        -0.4099999964237213
+        -0.5149999856948853,
+        -0.004999999888241291,
+        0.13,
+        -0.36500000953674316
       ],
       "scale": [
         1,
@@ -256,31 +239,14 @@
       "triangles": 8
     },
     {
-      "name": "W2A-2E.2.1 \u2014 5 mm fillet / underside",
+      "name": "JT02 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
       "bounds": [
-        0,
-        0.12000000022351742,
-        0.4099999964237213,
-        0.06199999898672104,
+        -0.009999999776482582,
         0.1250000001117587,
-        0.41499999165534973
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "triangles": 8
-    },
-    {
-      "name": "W2A-2E.2.2 \u2014 5 mm fillet / underside",
-      "bounds": [
-        0,
-        0.12000000022351742,
-        0.4650000035762787,
-        0.06199999898672104,
-        0.1250000001117587,
-        0.4699999988079071
+        0.36500000953674316,
+        -0.004999999888241291,
+        0.13,
+        0.5149999856948853
       ],
       "scale": [
         1,
@@ -399,7 +365,7 @@
     "2D": 2,
     "2E": 1,
     "2F": 4,
-    "W": 12
+    "W": 10
   },
   "checks": {
     "counts": true,
@@ -411,8 +377,8 @@
     "allGalvanised": true
   },
   "render": {
-    "calls": 23,
-    "triangles": 6884
+    "calls": 21,
+    "triangles": 6888
   },
   "jointInspectionChecks": {
     "selectableJoints": 22,
@@ -427,8 +393,8 @@
     "labelledPNGExport": true
   },
   "glb": {
-    "bytes": 520444,
-    "meshCount": 23
+    "bytes": 518676,
+    "meshCount": 21
   },
   "topology": [
     {
@@ -475,49 +441,42 @@
     },
     {
       "name": "2E \u2014 Top mounting flat / 75 x 6 x 1090",
-      "signedVolume": 0.0004770285003035472,
+      "signedVolume": 0.000477028467690846,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "2F.1 \u2014 Triangular gusset / 50 x 5 stock",
-      "signedVolume": 6.24999760184443e-06,
+      "signedVolume": 6.249997718259707e-06,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "2F.2 \u2014 Triangular gusset / 50 x 5 stock",
-      "signedVolume": 6.249997601844425e-06,
+      "signedVolume": 6.24999771825971e-06,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "2F.3 \u2014 Triangular gusset / 50 x 5 stock",
-      "signedVolume": 6.249997601844425e-06,
+      "signedVolume": 6.249997718259712e-06,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "2F.4 \u2014 Triangular gusset / 50 x 5 stock",
-      "signedVolume": 6.24999760184443e-06,
+      "signedVolume": 6.249997718259705e-06,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
-      "name": "W2A-2E.1.1 \u2014 5 mm fillet / underside",
-      "signedVolume": 7.749992309138347e-07,
-      "degenerate": 0,
-      "openEdges": 0,
-      "nonManifoldEdges": 0
-    },
-    {
-      "name": "W2A-2E.1.2 \u2014 5 mm fillet / underside",
-      "signedVolume": 7.749992309138471e-07,
+      "name": "JT01 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
+      "signedVolume": 1.874999618157759e-06,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
@@ -537,15 +496,8 @@
       "nonManifoldEdges": 0
     },
     {
-      "name": "W2A-2E.2.1 \u2014 5 mm fillet / underside",
-      "signedVolume": 7.749992309138457e-07,
-      "degenerate": 0,
-      "openEdges": 0,
-      "nonManifoldEdges": 0
-    },
-    {
-      "name": "W2A-2E.2.2 \u2014 5 mm fillet / underside",
-      "signedVolume": 7.749992309138337e-07,
+      "name": "JT02 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
+      "signedVolume": 1.874999618157759e-06,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
