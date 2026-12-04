@@ -21,7 +21,7 @@
     "name": "2A.1\u20132C \u00b7 Centre Flat",
     "parts": "2A.1 / 2C",
     "type": "Welded",
-    "status": "Joint detail to confirm; square 2D removed"
+    "status": "Coplanar butt joint; weld detail to confirm"
   },
   {
     "id": "LMS-1000-JT04",
@@ -29,7 +29,7 @@
     "name": "2A.2\u20132C \u00b7 Centre Flat",
     "parts": "2A.2 / 2C",
     "type": "Welded",
-    "status": "Joint detail to confirm; square 2D removed"
+    "status": "Coplanar butt joint; weld detail to confirm"
   },
   {
     "id": "LMS-1000-JT05",
@@ -158,5 +158,21 @@
     "parts": "2C / future seal attachment / 2A",
     "type": "Future bolted interface",
     "status": "Hardware and fabric layers not installed; detail to confirm"
+  },
+  {
+    "id": "LMS-1000-JT21",
+    "reference": "JT21",
+    "name": "2A.1\u20132D.1 \u00b7 Outward Flat",
+    "parts": "2A.1 / 2D.1",
+    "type": "Welded butt interface",
+    "status": "User-defined in-line outward flat; weld detail to confirm"
+  },
+  {
+    "id": "LMS-1000-JT22",
+    "reference": "JT22",
+    "name": "2A.2\u20132D.2 \u00b7 Outward Flat",
+    "parts": "2A.2 / 2D.2",
+    "type": "Welded butt interface",
+    "status": "User-defined in-line outward flat; weld detail to confirm"
   }
 ]

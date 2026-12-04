@@ -12,7 +12,7 @@ Reusable, dimensioned Three.js visual assets for Petrodek Systems. This reposito
 
 [Item 2 — Hold Down Bar assembly](assets/lms-1000-octacore/README.md) · [Render](assets/lms-1000-octacore/LMS-1000-Item-2-Hold-Down.png) · [Interactive model](assets/lms-1000-octacore/index.html)
 
-First component of the liquid-mounted foam seal: fabricated MS flats, Ø16 mm round bar and galvanised weld representations. Includes 2A–2F inspection controls and records the unresolved 2A cut-length discrepancy.
+First component of the liquid-mounted foam seal: fabricated MS flats, Ø16 mm round bar and galvanised weld representations. Includes 2A–2F inspection controls, user-corrected 2C/2D flats and the confirmed 691 mm 2A cut length.
 
 ## Mekseal 1000 primary-seal cut section
 

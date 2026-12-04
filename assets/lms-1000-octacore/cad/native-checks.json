@@ -3,21 +3,25 @@
   "status": "Review; not fabrication release",
   "finish": "All hardware hot dip galvanised after fabrication, per user instruction",
   "checks": {
+    "approved2ACutLength691": true,
+    "idealFoldSectionArea": true,
+    "2C830BetweenUprights": true,
+    "2D80OutwardInPlane": true,
     "nativeCrossHoleAndSlotProbes": true,
     "allNativeSolidsValid": true,
     "overallWidth1090": true,
     "rodDiameter16": true,
     "nativeSingleSolidPerComponent": true
   },
-  "solidCount": 21,
+  "solidCount": 23,
   "parts": [
     {
       "item": "2A",
-      "name": "2A.1 \u2014 Bent upright / 50 x 5 MS flat",
-      "volumeMM3": 188939.02664470772,
+      "name": "2A.1 \u2014 Bent upright / 50 x 5 x 691 cut MS flat",
+      "volumeMM3": 169939.02664470766,
       "boundsMM": [
         -5.0,
-        -697.0,
+        -621.0,
         -465.0,
         70.0,
         0.0,
@@ -26,11 +30,11 @@
     },
     {
       "item": "2A",
-      "name": "2A.2 \u2014 Bent upright / 50 x 5 MS flat",
-      "volumeMM3": 188939.02664470772,
+      "name": "2A.2 \u2014 Bent upright / 50 x 5 x 691 cut MS flat",
+      "volumeMM3": 169939.02664470766,
       "boundsMM": [
         -5.0,
-        -697.0,
+        -621.0,
         415.0,
         70.0,
         0.0,
@@ -43,23 +47,49 @@
       "volumeMM3": 211115.02632123398,
       "boundsMM": [
         -10.5,
-        -712.9975134560066,
+        -636.9975134560066,
         -525.0,
         5.5,
-        -697.0024865439934,
+        -621.0024865439934,
         525.0
       ]
     },
     {
       "item": "2C",
-      "name": "2C \u2014 Cross flat / 75 x 6 x 1090",
-      "volumeMM3": 487107.0799341229,
+      "name": "2C \u2014 Between-upright flat / 50 x 5 x 830",
+      "volumeMM3": 205803.5399670615,
       "boundsMM": [
+        -5.0,
+        -455.0,
+        -415.0,
         0.0,
-        -467.5,
+        -405.0,
+        415.0
+      ]
+    },
+    {
+      "item": "2D",
+      "name": "2D.1 \u2014 Outward flange flat / 50 x 5 x 80",
+      "volumeMM3": 19999.999999999996,
+      "boundsMM": [
+        -5.0,
+        -455.0,
         -545.0,
-        6.0,
-        -392.5,
+        0.0,
+        -405.0,
+        -465.0
+      ]
+    },
+    {
+      "item": "2D",
+      "name": "2D.2 \u2014 Outward flange flat / 50 x 5 x 80",
+      "volumeMM3": 19999.999999999996,
+      "boundsMM": [
+        -5.0,
+        -455.0,
+        465.0,
+        0.0,
+        -405.0,
         545.0
       ]
     },
@@ -156,40 +186,14 @@
     },
     {
       "item": "W",
-      "name": "W2A-2C.1.1 \u2014 5 mm fillet",
-      "volumeMM3": 624.9999999999999,
-      "boundsMM": [
-        -5.0,
-        -472.5,
-        -465.0,
-        0.0,
-        -467.5,
-        -415.0
-      ]
-    },
-    {
-      "item": "W",
-      "name": "W2A-2C.1.2 \u2014 5 mm fillet",
-      "volumeMM3": 624.9999999999999,
-      "boundsMM": [
-        -5.0,
-        -392.5,
-        -465.0,
-        0.0,
-        -387.5,
-        -415.0
-      ]
-    },
-    {
-      "item": "W",
       "name": "W2A-2B.1.1 \u2014 5 mm fillet / rod connection",
       "volumeMM3": 62.5,
       "boundsMM": [
         -5.0,
-        -702.0,
+        -626.0,
         -470.0,
         0.0,
-        -697.0,
+        -621.0,
         -465.0
       ]
     },
@@ -199,10 +203,10 @@
       "volumeMM3": 62.500000000000014,
       "boundsMM": [
         -5.0,
-        -702.0,
+        -626.0,
         -415.0,
         0.0,
-        -697.0,
+        -621.0,
         -410.0
       ]
     },
@@ -234,40 +238,14 @@
     },
     {
       "item": "W",
-      "name": "W2A-2C.2.1 \u2014 5 mm fillet",
-      "volumeMM3": 624.9999999999999,
-      "boundsMM": [
-        -5.0,
-        -472.5,
-        415.0,
-        0.0,
-        -467.5,
-        465.0
-      ]
-    },
-    {
-      "item": "W",
-      "name": "W2A-2C.2.2 \u2014 5 mm fillet",
-      "volumeMM3": 624.9999999999999,
-      "boundsMM": [
-        -5.0,
-        -392.5,
-        415.0,
-        0.0,
-        -387.5,
-        465.0
-      ]
-    },
-    {
-      "item": "W",
       "name": "W2A-2B.2.1 \u2014 5 mm fillet / rod connection",
       "volumeMM3": 62.500000000000014,
       "boundsMM": [
         -5.0,
-        -702.0,
+        -626.0,
         410.0,
         0.0,
-        -697.0,
+        -621.0,
         415.0
       ]
     },
@@ -277,17 +255,68 @@
       "volumeMM3": 62.5,
       "boundsMM": [
         -5.0,
-        -702.0,
+        -626.0,
         465.0,
         0.0,
-        -697.0,
+        -621.0,
         470.0
+      ]
+    },
+    {
+      "item": "W",
+      "name": "JT03 \u2014 Centre-line butt seam / review",
+      "volumeMM3": 59.999999999999964,
+      "boundsMM": [
+        -5.6,
+        -455.0,
+        -416.0,
+        -5.0,
+        -405.0,
+        -414.0
+      ]
+    },
+    {
+      "item": "W",
+      "name": "JT04 \u2014 Centre-line butt seam / review",
+      "volumeMM3": 59.999999999999964,
+      "boundsMM": [
+        -5.6,
+        -455.0,
+        414.0,
+        -5.0,
+        -405.0,
+        416.0
+      ]
+    },
+    {
+      "item": "W",
+      "name": "JT21 \u2014 Centre-line butt seam / review",
+      "volumeMM3": 59.999999999999964,
+      "boundsMM": [
+        -5.6,
+        -455.0,
+        -466.0,
+        -5.0,
+        -405.0,
+        -464.0
+      ]
+    },
+    {
+      "item": "W",
+      "name": "JT22 \u2014 Centre-line butt seam / review",
+      "volumeMM3": 59.999999999999964,
+      "boundsMM": [
+        -5.6,
+        -455.0,
+        464.0,
+        -5.0,
+        -405.0,
+        466.0
       ]
     }
   ],
   "openItems": [
-    "2A listed 691 mm cut length does not reconcile with dimensioned formed assembly",
-    "2A bend radius/allowance and actual blank to confirm",
+    "2A cut length is confirmed as 691 mm; final bend radius/deduction to confirm",
     "2F corner cuts and placement, detailed weld extent and process to confirm",
     "HDG coating thickness, vent/drain provisions and fabrication tolerances not specified",
     "No bolts or seal components added at this part-building stage"

@@ -1,8 +1,8 @@
 id,reference,name,parts,type,status
 LMS-1000-JT01,JT01,2A.1–2E · Top Connection,2A.1 / 2E,Welded,5 mm callout; extents to confirm
 LMS-1000-JT02,JT02,2A.2–2E · Top Connection,2A.2 / 2E,Welded,5 mm callout; extents to confirm
-LMS-1000-JT03,JT03,2A.1–2C · Centre Flat,2A.1 / 2C,Welded,Joint detail to confirm; square 2D removed
-LMS-1000-JT04,JT04,2A.2–2C · Centre Flat,2A.2 / 2C,Welded,Joint detail to confirm; square 2D removed
+LMS-1000-JT03,JT03,2A.1–2C · Centre Flat,2A.1 / 2C,Welded,Coplanar butt joint; weld detail to confirm
+LMS-1000-JT04,JT04,2A.2–2C · Centre Flat,2A.2 / 2C,Welded,Coplanar butt joint; weld detail to confirm
 LMS-1000-JT05,JT05,2A.1–2B · Rod Connection,2A.1 / 2B,Welded,5 mm callout; extents to confirm
 LMS-1000-JT06,JT06,2A.2–2B · Rod Connection,2A.2 / 2B,Welded,5 mm callout; extents to confirm
 LMS-1000-JT07,JT07,2F.1 · Outer Gusset,2F.1 / 2A.1 / 2E,Gusset corner welds,Two interfaces: gusset-to-upright and gusset-to-top flat; extents to confirm
@@ -19,3 +19,5 @@ LMS-1000-JT17,JT17,Centre-Flat Attachment Station 2,2C / future seal attachment,
 LMS-1000-JT18,JT18,Centre-Flat Attachment Station 3,2C / future seal attachment,Future bolted interface,Hardware and fabric layers not installed; detail to confirm
 LMS-1000-JT19,JT19,Centre-Flat Attachment Station 4,2C / future seal attachment,Future bolted interface,Hardware and fabric layers not installed; detail to confirm
 LMS-1000-JT20,JT20,Centre-Flat Attachment Station 5,2C / future seal attachment / 2A,Future bolted interface,Hardware and fabric layers not installed; detail to confirm
+LMS-1000-JT21,JT21,2A.1–2D.1 · Outward Flat,2A.1 / 2D.1,Welded butt interface,User-defined in-line outward flat; weld detail to confirm
+LMS-1000-JT22,JT22,2A.2–2D.2 · Outward Flat,2A.2 / 2D.2,Welded butt interface,User-defined in-line outward flat; weld detail to confirm

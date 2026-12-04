@@ -2,15 +2,13 @@
   "product": "Petrodek LMS-1000 Octacore",
   "assembly": "Item 2 Hold Down Bar",
   "units": "mm",
-  "source": "AEL GAD.pdf / PS/AEL/2597/01 / 02.11.2019",
+  "source": "User-corrected governing Octacore design, 4 December 2026; AEL GAD background only",
   "finish": "Hot dip galvanised after fabrication",
   "flatOverallLength": 1090,
   "uprightCentrePitch": 880,
   "roundBarDiameter": 16,
   "roundBarLength": 1050,
-  "bentUprightHeightReference": 713,
   "crossHoleRowBelowBentFlange": 430,
-  "roundCentreBelowHoleRow": 275,
   "mountingPitch": 220,
   "mountingSlot": [
     12,
@@ -18,7 +16,7 @@
   ],
   "crossHoles": 12,
   "weldLegCallout": 5,
-  "currentStatus": "Review model; dimensioned formed views retained over conflicting 2A 691 mm cut length",
+  "currentStatus": "Confirmed 2A cut length 691 mm; 2C between uprights and 2D outward extensions govern over AEL errors",
   "structure": "Existing DDFR shell, decks and inward rim angle retained; context only",
   "excluded": [
     "Foam core",
@@ -28,14 +26,54 @@
     "Unspecified fasteners"
   ],
   "reviewItems": [
-    "2A cut length and bend allowance/radius",
-    "2F detailed shape and placement",
-    "Weld extents and process",
-    "Galvanising allowances and tolerances",
-    "Final shared bolt/fabric stack"
+    "2A bend radius and final formed bend deduction; 691 cut length confirmed",
+    "Centre-line butt-weld details",
+    "2F detailed shape and weld extent",
+    "Galvanising allowance and tolerances",
+    "Final bolt/fabric stack"
   ],
-  "removedByUser": [
-    "2D: two square pieces at centre-flat end holes, 4 December 2026"
-  ],
-  "jointNamespace": "LMS-1000-JT01 through LMS-1000-JT20"
+  "jointNamespace": "LMS-1000-JT01 through LMS-1000-JT22",
+  "2A": {
+    "quantity": 2,
+    "section": [
+      50,
+      5
+    ],
+    "cutLength": 691,
+    "retainedOutsideTopReturn": 75,
+    "idealFoldVerticalExtent": 621,
+    "formedStatus": "Ideal area-equivalent sharp fold; finite bend radius and deduction not yet specified"
+  },
+  "2C": {
+    "quantity": 1,
+    "section": [
+      50,
+      5
+    ],
+    "length": 830,
+    "position": "Between the inside edges of the two 2A uprights",
+    "zEnds": [
+      -415,
+      415
+    ]
+  },
+  "2D": {
+    "quantity": 2,
+    "section": [
+      50,
+      5
+    ],
+    "length": 80,
+    "position": "Outward extensions, coplanar and in line with 2C",
+    "zEnds": [
+      [
+        -545,
+        -465
+      ],
+      [
+        465,
+        545
+      ]
+    ]
+  }
 }
