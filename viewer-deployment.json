@@ -3,10 +3,10 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "b4eae8748cfe40c2c817136de5ed6a5c8413965c",
-  "deployment_id": "appgdep_6b12dab32ebc8191a0515f183c0d1ba0",
+  "source_commit": "e39980cff45e6f6730519ee97bb053b9c546568b",
+  "deployment_id": "appgdep_6b12ddda61188191bf7c734c5255e843",
   "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site.",
   "octacore_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/",
-  "octacore_asset_commit": "18028865a9c3a723e1830c7c84f932497d2269ef",
-  "verification": "Revision 07 private deployment succeeded. Four continuous 50 mm rod fillets visible from their respective front/back faces and retained in GLB. Centred rod gives 5.5 mm projection each face. Existing 16 square-butt face checks and 33-mesh topology checks pass."
+  "octacore_asset_commit": "e5b8279a67583274b9db1854a9d2f34f4f33f670",
+  "verification": "Revision 08 private deployment succeeded. Both 2A upper slotted returns removed; retained body and rod poses verified. Native, weld visibility and 33-mesh export/topology checks pass."
 }
