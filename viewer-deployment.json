@@ -3,7 +3,10 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "830d880e6107ef61ef7ef248999f27107513c911",
-  "deployment_id": "appgdep_6b11808cba288191a87dcab3eb63a8b9",
-  "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site."
+  "source_commit": "d15433fe8913c62ab7ff1920e1cb1011245634d8",
+  "deployment_id": "appgdep_6b12a11281b081918ad818dfe075859e",
+  "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site.",
+  "octacore_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/",
+  "octacore_asset_commit": "82311c4872e05761f0ec33879154fff0caf2e472",
+  "verification": "Native and dedicated assembly browser checks passed, including all 22 joint selectors; private deployment succeeded. Managed Sites preview relay timed out."
 }
