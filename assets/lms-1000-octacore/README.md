@@ -2,7 +2,7 @@
 
 ![Hold Down Bar review render](LMS-1000-Item-2-Hold-Down.png)
 
-[Interactive Three.js model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [Rod Joint](Item-2-Rod-Joint.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
+[Interactive Three.js model](index.html) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Future Interfaces](Item-2-Future-Interfaces.png) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [Rod Joint](Item-2-Rod-Joint.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
 
 First part-building step for **Petrodek LMS-1000 Octacore Liquid Mounted Foam Seal**. Only Item 2 is built; the foam, casing, barriers and secondary seal will be added in later steps. The existing shell, double-deck and inward angle retain their geometry and can be shown as mounting context. The complete 1,090 mm assembly is not cropped to the 825 mm deck excerpt.
 
@@ -12,7 +12,7 @@ The user's Octacore product image establishes the product arrangement. The previ
 
 Latest user instruction: **MS flats and Ø16 mm round bar, with hardware hot dip galvanised after fabrication**. This overrides an earlier stainless-steel appearance convention for Mekseal; Octacore is a separate product. Galvanised grey is a visual approximation, not a specified zinc coating thickness or finish standard.
 
-Item numbers 2A–2F retain the AEL identities. Mekseal Pxx and JTxx identifiers are not reused or silently reassigned to this product.
+Item references retain the AEL identities. The two square pieces previously modelled as 2D were removed by explicit user correction on 4 December 2026; 2D is not renumbered or reassigned. Mekseal Pxx and JTxx identifiers are not reused or silently reassigned to this product.
 
 ## Component contract
 
@@ -21,7 +21,7 @@ Item numbers 2A–2F retain the AEL identities. Mekseal Pxx and JTxx identifiers
 | 2A | 2 | Bent upright; 50 × 5 mm MS flat, 75 mm overall formed top return |
 | 2B | 1 | Ø16 × 1,050 mm MS round bar |
 | 2C | 1 | 75 × 6 × 1,090 mm MS cross flat |
-| 2D | 2 | 50 × 5 × 80 mm local flats at upright/cross-flat connections |
+| 2D | Removed | Two square pieces at the centre-flat end holes removed by user correction |
 | 2E | 1 | 75 × 6 × 1,090 mm top mounting flat |
 | 2F | 4 | Triangular corner pieces interpreted from 50 × 5 × 50 mm flat-stock details |
 
@@ -35,7 +35,7 @@ Local Y = 0 is the top of the bent 2A flange / underside of 2E. The horizontal f
 
 The context preview seats the underside of 2A's bent flange on the existing rim angle top at +125 mm above the upper deck. This puts local Y = 0 at +130 mm. This is a review mounting interpretation: final shared bolt stack, seal fabric layers and fit must be resolved as those parts are added. The retained shell/deck context is not resized to reproduce a different tank's flotation datum.
 
-2C is placed against one face of each upright; 2D is on the other face. The round bar contacts the lower upright ends. Gussets sit below the top member beside each upright. The 2F outline/orientation and final bend radius remain review details, rather than pixel-derived manufacturing dimensions.
+2C is placed against one face of each upright. There are no square 2D pieces on the opposite face. The round bar contacts the lower upright ends. Gussets sit below the top member beside each upright. The 2F outline/orientation and final bend radius remain review details, rather than pixel-derived manufacturing dimensions.
 
 ## Weld and finish treatment
 
@@ -53,12 +53,12 @@ Other review details: 2F cuts/position, complete weld extents, actual inside ben
 
 ## Validation and reproduction
 
-- Native FreeCAD script builds 23 individually valid closed solids: 11 fabricated stock pieces and 12 representative weld solids.
+- Native FreeCAD script builds 21 individually valid closed solids: nine fabricated stock pieces and 12 representative weld solids.
 - Direct small-cylinder probes confirm the Ø12 holes and top slots are actual through apertures.
 - Browser checks verify component counts, unit scale, complete 1,090 mm width and finish metadata.
 - The capture script checks each emitted mesh for positive volume, no degenerate triangles, no open edges and no non-manifold edges.
 - Five fixed views, four orbit views, clay and normal diagnostics, and the shell/deck context are captured using Three.js r170 / Chromium WebGL. No generative image supplies geometry or texture.
-- GLB is reopened to verify its header and 23 mesh identities; it contains the standalone Hold Down Bar, with the context hidden at export.
+- GLB is reopened to verify its header and 21 mesh identities; it contains the standalone Hold Down Bar, with the context hidden at export.
 
 See [native checks](cad/native-checks.json) and [browser/export/topology checks](geometry-checks.json). These establish review geometry, not weld strength, coating compliance or manufacturing suitability.
 
@@ -73,3 +73,20 @@ python -m http.server 3000 --bind 0.0.0.0
 ```
 
 Shared Three.js vendor code and its license are reused from the existing DDFR asset. The reference-reading, geometry, camera, material, lighting and validation skills guide the build. Fixed-view checks cover this static part review; loaded behaviour and a complete Octacore seal assembly are outside this first step.
+
+## Part and joint labels — 4 December 2026
+
+The default render now names 2A, 2B, 2C, 2E and 2F using the drawing references and stock sizes. Arrow leaders are rendered in the browser and included in Save PNG. Part Names, Weld Joints and Future Interfaces are separate selectable annotation modes; Hide Labels restores an unobstructed view. Labels follow the camera, while the GLB retains only named manufactured/weld meshes.
+
+[Joint register](joint-register.json) and [editable CSV](Joint-Register.csv) contain 20 product-scoped IDs. The images shorten these to JT01–JT20; their full IDs are **LMS-1000-JT01** through **LMS-1000-JT20**, so they cannot be confused with Mekseal joints. Component suffixes .1/.2 identify the uprights at local Z −440/+440 mm. The four gussets are numbered from negative to positive Z.
+
+| Reference | Connection |
+| --- | --- |
+| JT01 / JT02 | Each 2A upright to top flat 2E |
+| JT03 / JT04 | Each 2A upright to centre flat 2C |
+| JT05 / JT06 | Each 2A upright to round bar 2B |
+| JT07–JT10 | Four gusset corner connections; each includes gusset-to-upright and gusset-to-top-flat interfaces |
+| JT11–JT15 | Five future top mounting stations, increasing local Z |
+| JT16–JT20 | Five future centre-flat seal-attachment stations, increasing local Z |
+
+The last ten are interfaces reserved for later hardware/fabric, not newly installed bolts. Joint naming does not approve a weld schedule or hardware selection. Gusset corner IDs deliberately group their two weld interfaces; these can receive sub-identifiers when the detailed weld schedule is developed.

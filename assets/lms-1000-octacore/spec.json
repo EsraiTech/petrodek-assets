@@ -33,5 +33,9 @@
     "Weld extents and process",
     "Galvanising allowances and tolerances",
     "Final shared bolt/fabric stack"
-  ]
+  ],
+  "removedByUser": [
+    "2D: two square pieces at centre-flat end holes, 4 December 2026"
+  ],
+  "jointNamespace": "LMS-1000-JT01 through LMS-1000-JT20"
 }

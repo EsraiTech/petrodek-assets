@@ -1,0 +1,44 @@
+// Octacore IDs are product-scoped; they do not change Mekseal JTxx identities.
+export const PART_LABELS=[
+ {id:'2E',name:'MS Flat · 75 × 6 × 1090',point:[.04,.136,0],side:'right',row:.12},
+ {id:'2F',name:'MS Flat Gussets · 50 × 5 × 50',point:[-.005,.10,-.49],side:'left',row:.22},
+ {id:'2A',name:'MS Flats · 50 × 5 (2 Nos.)',point:[-.005,-.08,.44],side:'right',row:.40},
+ {id:'2C',name:'MS Flat · 75 × 6 × 1090',point:[0,-.30,0],side:'left',row:.60},
+ {id:'2B',name:'Round Bar · Ø16 × 1050',point:[-.0025,-.575,0],side:'right',row:.81},
+];
+export const JOINTS=[
+ {id:'JT01',name:'2A.1–2E · Top Connection',point:[0,.125,-.44],side:'left',row:.15,parts:'2A.1 / 2E',type:'Welded',status:'5 mm callout; extents to confirm'},
+ {id:'JT02',name:'2A.2–2E · Top Connection',point:[0,.125,.44],side:'right',row:.15,parts:'2A.2 / 2E',type:'Welded',status:'5 mm callout; extents to confirm'},
+ {id:'JT03',name:'2A.1–2C · Centre Flat',point:[0,-.30,-.44],side:'left',row:.59,parts:'2A.1 / 2C',type:'Welded',status:'Joint detail to confirm; square 2D removed'},
+ {id:'JT04',name:'2A.2–2C · Centre Flat',point:[0,-.30,.44],side:'right',row:.59,parts:'2A.2 / 2C',type:'Welded',status:'Joint detail to confirm; square 2D removed'},
+ {id:'JT05',name:'2A.1–2B · Rod Connection',point:[-.0025,-.567,-.44],side:'left',row:.83,parts:'2A.1 / 2B',type:'Welded',status:'5 mm callout; extents to confirm'},
+ {id:'JT06',name:'2A.2–2B · Rod Connection',point:[-.0025,-.567,.44],side:'right',row:.83,parts:'2A.2 / 2B',type:'Welded',status:'5 mm callout; extents to confirm'},
+ {id:'JT07',name:'2F.1 · Outer Gusset',point:[-.005,.115,-.485],side:'left',row:.27,parts:'2F.1 / 2A.1 / 2E',type:'Gusset corner welds',status:'Two interfaces: gusset-to-upright and gusset-to-top flat; extents to confirm'},
+ {id:'JT08',name:'2F.2 · Inner Gusset',point:[-.005,.115,-.395],side:'left',row:.39,parts:'2F.2 / 2A.1 / 2E',type:'Gusset corner welds',status:'Two interfaces: gusset-to-upright and gusset-to-top flat; extents to confirm'},
+ {id:'JT09',name:'2F.3 · Inner Gusset',point:[-.005,.115,.395],side:'right',row:.39,parts:'2F.3 / 2A.2 / 2E',type:'Gusset corner welds',status:'Two interfaces: gusset-to-upright and gusset-to-top flat; extents to confirm'},
+ {id:'JT10',name:'2F.4 · Outer Gusset',point:[-.005,.115,.485],side:'right',row:.27,parts:'2F.4 / 2A.2 / 2E',type:'Gusset corner welds',status:'Two interfaces: gusset-to-upright and gusset-to-top flat; extents to confirm'},
+];
+for(let i=0;i<5;i++)JOINTS.push({id:'JT'+String(11+i).padStart(2,'0'),name:'Top Mounting Station '+(i+1),point:[.045,.130,-.44+.22*i],parts:'2E / rim-angle mounting stack'+((i===0||i===4)?' / 2A flange':''),type:'Future bolted interface',status:'Hardware and fabric stack not installed; mounting detail to confirm'});
+for(let i=0;i<5;i++)JOINTS.push({id:'JT'+String(16+i).padStart(2,'0'),name:'Centre-Flat Attachment Station '+(i+1),point:[0,-.30,-.44+.22*i],parts:'2C / future seal attachment'+((i===0||i===4)?' / 2A':''),type:'Future bolted interface',status:'Hardware and fabric layers not installed; detail to confirm'});
+export function annotationLayer({THREE,host,camera}){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('aria-label','Part and joint callouts');Object.assign(svg.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none'});host.appendChild(svg);
+ let mode='parts';
+ function update(){const {width:w,height:h}=host.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('width',w);svg.setAttribute('height',h);svg.replaceChildren();if(mode==='off')return;
+ const f=Math.max(10,Math.min(18,w/82)),bw=Math.min(w*.245,330),bh=f*3.2;
+ const el=(tag,attrs,text)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text)n.textContent=text;svg.appendChild(n);return n;};
+ const defs=el('defs',{});defs.innerHTML='<marker id="leaderArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#e8c77a"/></marker>';
+ el('text',{x:w*.035,y:h*.045,fill:'#f2f5f3','font-family':'Arial, sans-serif','font-size':f*1.35,'font-weight':'700'},'PETRODEK LMS-1000 OCTACORE');
+ el('text',{x:w*.035,y:h*.045+f*1.8,fill:'#d5e1da','font-family':'Arial, sans-serif','font-size':f},mode==='parts'?'Item 2 · Hold Down Bar — Drawing Part References':'Item 2 · Joint References — Octacore Scope');
+ const list=mode==='parts'?PART_LABELS:mode==='joints'?JOINTS.slice(0,10):JOINTS.slice(10).map((j,i)=>({...j,side:i<5?'left':'right',row:.18+(i%5)*.15}));
+ for(const q of list){const p=new THREE.Vector3(...q.point).project(camera),px=(p.x+1)*w/2,py=(1-p.y)*h/2;
+ const x=q.side==='left'?w*.025:w-w*.025-bw,y=q.row*h;
+ const ex=q.side==='left'?x+bw:x,ey=y+bh/2;
+ el('path',{d:`M ${ex} ${ey} L ${ex+(q.side==='left'?12:-12)} ${ey} L ${px} ${py}`,fill:'none',stroke:'#e8c77a','stroke-width':1.5,'marker-end':'url(#leaderArrow)'});
+ el('rect',{x,y,width:bw,height:bh,rx:5,fill:'#193329','fill-opacity':'.94',stroke:'#6d897a','stroke-width':1});
+ el('text',{x:x+10,y:y+f*1.3,fill:'#f0d28d','font-family':'Arial, sans-serif','font-size':f*1.1,'font-weight':'700'},q.id);
+ el('text',{x:x+10,y:y+f*2.55,fill:'#f5f7f4','font-family':'Arial, sans-serif','font-size':f*.82},q.name);
+ }
+ }
+ return {svg,update,get mode(){return mode;},setMode(v){mode=v;update();}};
+}

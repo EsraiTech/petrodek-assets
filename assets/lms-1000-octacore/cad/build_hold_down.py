@@ -30,8 +30,7 @@ add('2B','2B — Lower round bar / diameter 16 x 1050',Part.makeCylinder(8,1050,
 s=box(0,-467.5,-545,6,75,1090)
 for z in [-440,-220,0,220,440]:s=borex(s,-430,z)
 add('2C','2C — Cross flat / 75 x 6 x 1090',s)
-for j,z in enumerate([-440,440],1):
- add('2D',f'2D.{j} — Local doubler / 50 x 5 x 80',borex(box(-10,-455,z-40,5,50,80),-430,z))
+# 2D square pieces removed by user correction; retain source IDs.
 s=box(-5,0,-545,75,6,1090)
 for z in [-440,-220,0,220,440]:s=slot(s,z)
 add('2E','2E — Top mounting flat / 75 x 6 x 1090',s)

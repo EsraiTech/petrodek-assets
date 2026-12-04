@@ -69,40 +69,6 @@
       "triangles": 2552
     },
     {
-      "name": "2D.1 \u2014 Local doubler / 50 x 5 x 80",
-      "bounds": [
-        -0.009999999776482582,
-        -0.32500001311302185,
-        -0.47999998927116394,
-        -0.004999999888241291,
-        -0.2750000011920929,
-        -0.4000000059604645
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "triangles": 520
-    },
-    {
-      "name": "2D.2 \u2014 Local doubler / 50 x 5 x 80",
-      "bounds": [
-        -0.009999999776482582,
-        -0.32500001311302185,
-        0.4000000059604645,
-        -0.004999999888241291,
-        -0.2750000011920929,
-        0.47999998927116394
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ],
-      "triangles": 520
-    },
-    {
       "name": "2E \u2014 Top mounting flat / 75 x 6 x 1090",
       "bounds": [
         -0.004999999888241291,
@@ -396,7 +362,6 @@
     "2A": 2,
     "2B": 1,
     "2C": 1,
-    "2D": 2,
     "2E": 1,
     "2F": 4,
     "W": 12
@@ -404,17 +369,26 @@
   "checks": {
     "counts": true,
     "unitScale": true,
+    "noSquareDoublers": true,
+    "partLabelsPresent": true,
     "contextHidden": true,
     "width1090": true,
     "allGalvanised": true
   },
   "render": {
-    "calls": 23,
-    "triangles": 8900
+    "calls": 21,
+    "triangles": 7860
+  },
+  "annotationChecks": {
+    "partLabels": 5,
+    "weldJointLabels": 10,
+    "futureInterfaces": 10,
+    "uniqueScopedJointIds": 20,
+    "labelledPNGExport": true
   },
   "glb": {
-    "bytes": 665536,
-    "meshCount": 23
+    "bytes": 588628,
+    "meshCount": 21
   },
   "topology": [
     {
@@ -441,20 +415,6 @@
     {
       "name": "2C \u2014 Cross flat / 75 x 6 x 1090",
       "signedVolume": 0.00048710842705492174,
-      "degenerate": 0,
-      "openEdges": 0,
-      "nonManifoldEdges": 0
-    },
-    {
-      "name": "2D.1 \u2014 Local doubler / 50 x 5 x 80",
-      "signedVolume": 1.9434747846166247e-05,
-      "degenerate": 0,
-      "openEdges": 0,
-      "nonManifoldEdges": 0
-    },
-    {
-      "name": "2D.2 \u2014 Local doubler / 50 x 5 x 80",
-      "signedVolume": 1.943474784616648e-05,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0

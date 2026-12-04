@@ -1,0 +1,162 @@
+[
+  {
+    "id": "LMS-1000-JT01",
+    "reference": "JT01",
+    "name": "2A.1\u20132E \u00b7 Top Connection",
+    "parts": "2A.1 / 2E",
+    "type": "Welded",
+    "status": "5 mm callout; extents to confirm"
+  },
+  {
+    "id": "LMS-1000-JT02",
+    "reference": "JT02",
+    "name": "2A.2\u20132E \u00b7 Top Connection",
+    "parts": "2A.2 / 2E",
+    "type": "Welded",
+    "status": "5 mm callout; extents to confirm"
+  },
+  {
+    "id": "LMS-1000-JT03",
+    "reference": "JT03",
+    "name": "2A.1\u20132C \u00b7 Centre Flat",
+    "parts": "2A.1 / 2C",
+    "type": "Welded",
+    "status": "Joint detail to confirm; square 2D removed"
+  },
+  {
+    "id": "LMS-1000-JT04",
+    "reference": "JT04",
+    "name": "2A.2\u20132C \u00b7 Centre Flat",
+    "parts": "2A.2 / 2C",
+    "type": "Welded",
+    "status": "Joint detail to confirm; square 2D removed"
+  },
+  {
+    "id": "LMS-1000-JT05",
+    "reference": "JT05",
+    "name": "2A.1\u20132B \u00b7 Rod Connection",
+    "parts": "2A.1 / 2B",
+    "type": "Welded",
+    "status": "5 mm callout; extents to confirm"
+  },
+  {
+    "id": "LMS-1000-JT06",
+    "reference": "JT06",
+    "name": "2A.2\u20132B \u00b7 Rod Connection",
+    "parts": "2A.2 / 2B",
+    "type": "Welded",
+    "status": "5 mm callout; extents to confirm"
+  },
+  {
+    "id": "LMS-1000-JT07",
+    "reference": "JT07",
+    "name": "2F.1 \u00b7 Outer Gusset",
+    "parts": "2F.1 / 2A.1 / 2E",
+    "type": "Gusset corner welds",
+    "status": "Two interfaces: gusset-to-upright and gusset-to-top flat; extents to confirm"
+  },
+  {
+    "id": "LMS-1000-JT08",
+    "reference": "JT08",
+    "name": "2F.2 \u00b7 Inner Gusset",
+    "parts": "2F.2 / 2A.1 / 2E",
+    "type": "Gusset corner welds",
+    "status": "Two interfaces: gusset-to-upright and gusset-to-top flat; extents to confirm"
+  },
+  {
+    "id": "LMS-1000-JT09",
+    "reference": "JT09",
+    "name": "2F.3 \u00b7 Inner Gusset",
+    "parts": "2F.3 / 2A.2 / 2E",
+    "type": "Gusset corner welds",
+    "status": "Two interfaces: gusset-to-upright and gusset-to-top flat; extents to confirm"
+  },
+  {
+    "id": "LMS-1000-JT10",
+    "reference": "JT10",
+    "name": "2F.4 \u00b7 Outer Gusset",
+    "parts": "2F.4 / 2A.2 / 2E",
+    "type": "Gusset corner welds",
+    "status": "Two interfaces: gusset-to-upright and gusset-to-top flat; extents to confirm"
+  },
+  {
+    "id": "LMS-1000-JT11",
+    "reference": "JT11",
+    "name": "Top Mounting Station 1",
+    "parts": "2E / rim-angle mounting stack / 2A flange",
+    "type": "Future bolted interface",
+    "status": "Hardware and fabric stack not installed; mounting detail to confirm"
+  },
+  {
+    "id": "LMS-1000-JT12",
+    "reference": "JT12",
+    "name": "Top Mounting Station 2",
+    "parts": "2E / rim-angle mounting stack",
+    "type": "Future bolted interface",
+    "status": "Hardware and fabric stack not installed; mounting detail to confirm"
+  },
+  {
+    "id": "LMS-1000-JT13",
+    "reference": "JT13",
+    "name": "Top Mounting Station 3",
+    "parts": "2E / rim-angle mounting stack",
+    "type": "Future bolted interface",
+    "status": "Hardware and fabric stack not installed; mounting detail to confirm"
+  },
+  {
+    "id": "LMS-1000-JT14",
+    "reference": "JT14",
+    "name": "Top Mounting Station 4",
+    "parts": "2E / rim-angle mounting stack",
+    "type": "Future bolted interface",
+    "status": "Hardware and fabric stack not installed; mounting detail to confirm"
+  },
+  {
+    "id": "LMS-1000-JT15",
+    "reference": "JT15",
+    "name": "Top Mounting Station 5",
+    "parts": "2E / rim-angle mounting stack / 2A flange",
+    "type": "Future bolted interface",
+    "status": "Hardware and fabric stack not installed; mounting detail to confirm"
+  },
+  {
+    "id": "LMS-1000-JT16",
+    "reference": "JT16",
+    "name": "Centre-Flat Attachment Station 1",
+    "parts": "2C / future seal attachment / 2A",
+    "type": "Future bolted interface",
+    "status": "Hardware and fabric layers not installed; detail to confirm"
+  },
+  {
+    "id": "LMS-1000-JT17",
+    "reference": "JT17",
+    "name": "Centre-Flat Attachment Station 2",
+    "parts": "2C / future seal attachment",
+    "type": "Future bolted interface",
+    "status": "Hardware and fabric layers not installed; detail to confirm"
+  },
+  {
+    "id": "LMS-1000-JT18",
+    "reference": "JT18",
+    "name": "Centre-Flat Attachment Station 3",
+    "parts": "2C / future seal attachment",
+    "type": "Future bolted interface",
+    "status": "Hardware and fabric layers not installed; detail to confirm"
+  },
+  {
+    "id": "LMS-1000-JT19",
+    "reference": "JT19",
+    "name": "Centre-Flat Attachment Station 4",
+    "parts": "2C / future seal attachment",
+    "type": "Future bolted interface",
+    "status": "Hardware and fabric layers not installed; detail to confirm"
+  },
+  {
+    "id": "LMS-1000-JT20",
+    "reference": "JT20",
+    "name": "Centre-Flat Attachment Station 5",
+    "parts": "2C / future seal attachment / 2A",
+    "type": "Future bolted interface",
+    "status": "Hardware and fabric layers not installed; detail to confirm"
+  }
+]

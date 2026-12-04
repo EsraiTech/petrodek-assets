@@ -9,7 +9,7 @@
     "rodDiameter16": true,
     "nativeSingleSolidPerComponent": true
   },
-  "solidCount": 23,
+  "solidCount": 21,
   "parts": [
     {
       "item": "2A",
@@ -61,32 +61,6 @@
         6.0,
         -392.5,
         545.0
-      ]
-    },
-    {
-      "item": "2D",
-      "name": "2D.1 \u2014 Local doubler / 50 x 5 x 80",
-      "volumeMM3": 19434.513322353836,
-      "boundsMM": [
-        -10.0,
-        -455.0,
-        -480.0,
-        -5.0,
-        -405.0,
-        -400.0
-      ]
-    },
-    {
-      "item": "2D",
-      "name": "2D.2 \u2014 Local doubler / 50 x 5 x 80",
-      "volumeMM3": 19434.513322353836,
-      "boundsMM": [
-        -10.0,
-        -455.0,
-        400.0,
-        -5.0,
-        -405.0,
-        480.0
       ]
     },
     {
