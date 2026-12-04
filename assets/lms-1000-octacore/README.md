@@ -60,6 +60,10 @@ The original AEL callouts include 5 mm fillet welds at the top and rod connectio
 
 All weld representations use the same galvanised finish. Drilling, forming and welding precede galvanising. No coating growth, vent/drain provision, process qualification or structural strength is inferred from the visual model.
 
+## Interactive joint review
+
+[Open the private Octacore Three.js viewer](https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/). Choose JT01–JT22 under **Inspect a Joint** to centre and enlarge a connection and display its connected parts and review status. Drag to rotate, scroll to zoom, and use the view controls or part selector to return to the whole assembly. The Mekseal viewer remains available at the Site root.
+
 ## Part labels and joint identities
 
 Part Names, Weld Joints and Future Interfaces are separate annotation modes. Save PNG includes the selected leader arrows and labels. The GLB contains named component/weld meshes, without the 2D annotation overlay.

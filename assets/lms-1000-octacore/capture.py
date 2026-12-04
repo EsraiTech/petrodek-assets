@@ -21,6 +21,13 @@ with sync_playwright() as p:
  assert all(report['checks'].values()),report
  joints=page.evaluate("async()=>{const m=await import('./annotations.js');return m.JOINTS.map(j=>({id:'LMS-1000-'+j.id,reference:j.id,name:j.name,parts:j.parts,type:j.type,status:j.status}));}")
  assert len(joints)==len({j['id'] for j in joints})==22
+ for j in joints:
+  page.select_option('#joint-select',j['reference'],force=True)
+  assert j['id'] in page.locator('#joint-note').inner_text()
+  assert page.evaluate('section.labels.mode')=='joint:'+j['reference']
+ page.evaluate("section.view();section.labels.setMode('parts');section.render()")
+ report['jointInspectionChecks']={'selectableJoints':22,'cameraAndLabelModes':True,'connectedPartNotes':True}
+
  (root/'joint-register.json').write_text(json.dumps(joints,indent=2)+'\n')
  import csv
  with (root/'Joint-Register.csv').open('w',newline='') as f:

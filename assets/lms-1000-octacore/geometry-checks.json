@@ -414,6 +414,11 @@
     "calls": 23,
     "triangles": 6884
   },
+  "jointInspectionChecks": {
+    "selectableJoints": 22,
+    "cameraAndLabelModes": true,
+    "connectedPartNotes": true
+  },
   "annotationChecks": {
     "partLabels": 6,
     "weldJointLabels": 12,

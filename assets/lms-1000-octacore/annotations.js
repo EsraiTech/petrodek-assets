@@ -35,7 +35,7 @@ export function annotationLayer({THREE,host,camera}){
  const defs=el('defs',{});defs.innerHTML='<marker id="leaderArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#e8c77a"/></marker>';
  el('text',{x:w*.035,y:h*.045,fill:'#f2f5f3','font-family':'Arial, sans-serif','font-size':f*1.35,'font-weight':'700'},'PETRODEK LMS-1000 OCTACORE');
  el('text',{x:w*.035,y:h*.045+f*1.8,fill:'#d5e1da','font-family':'Arial, sans-serif','font-size':f},mode==='parts'?'Item 2 · Hold Down Bar — Drawing Part References':'Item 2 · Joint References — Octacore Scope');
- const list=mode==='parts'?PART_LABELS:mode==='joints'?JOINTS.filter(j=>!j.type.startsWith('Future')):JOINTS.filter(j=>j.type.startsWith('Future')).map((j,i)=>({...j,side:i<5?'left':'right',row:.18+(i%5)*.15}));
+ const list=mode.startsWith('joint:')?JOINTS.filter(j=>j.id===mode.slice(6)).map(j=>({...j,side:'left',row:.16})):mode==='parts'?PART_LABELS:mode==='joints'?JOINTS.filter(j=>!j.type.startsWith('Future')):JOINTS.filter(j=>j.type.startsWith('Future')).map((j,i)=>({...j,side:i<5?'left':'right',row:.18+(i%5)*.15}));
  for(const q of list){const p=new THREE.Vector3(...q.point).project(camera),px=(p.x+1)*w/2,py=(1-p.y)*h/2;
  const x=q.side==='left'?w*.025:w-w*.025-bw,y=q.row*h;
  const ex=q.side==='left'?x+bw:x,ey=y+bh/2;
