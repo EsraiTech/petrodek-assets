@@ -3,10 +3,10 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "d15433fe8913c62ab7ff1920e1cb1011245634d8",
-  "deployment_id": "appgdep_6b12a11281b081918ad818dfe075859e",
+  "source_commit": "da701b24f3a059868886a007d029617847964f7e",
+  "deployment_id": "appgdep_6b12bcaccb4881918cfdbdd0ed389dc3",
   "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site.",
   "octacore_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/",
-  "octacore_asset_commit": "82311c4872e05761f0ec33879154fff0caf2e472",
-  "verification": "Native and dedicated assembly browser checks passed, including all 22 joint selectors; private deployment succeeded. Managed Sites preview relay timed out."
+  "octacore_asset_commit": "444889aef227a78779acf567dcc135e7250397fa",
+  "verification": "Private deployment succeeded. Native 5 mm fillet / 150 mm run, slot orientation, plate shift and gusset contact checks passed. All 22 joint selectors and 21 GLB mesh checks passed."
 }
