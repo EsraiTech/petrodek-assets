@@ -3,10 +3,10 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "f4d54521b92aefefc81598a0838c4100ab011654",
-  "deployment_id": "appgdep_6b12c62886488191a7a08b29d3a6e609",
+  "source_commit": "00e5f581f18708a72aab6048c7d19170c1ccc979",
+  "deployment_id": "appgdep_6b12d27c90a8819185a4fdeb082e4462",
   "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site.",
   "octacore_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/",
-  "octacore_asset_commit": "0b939720fe8d0b37b4174afc52d7751c3745cf9d",
-  "verification": "Revision 05 private deployment succeeded. Correct deckward 5 mm shift, 150 mm top fillets, eight 50 mm square butt face-run records, 22 selectors and 21 mesh export/topology checks passed."
+  "octacore_asset_commit": "d6d818a3cd6d76a9d67651606b230024fa48b494",
+  "verification": "Revision 06 private deployment succeeded. All 16 front/back weld-face visibility raycasts pass. GLB retains 16 named faces, including 8 back faces; 33 closed meshes. Top and centre groups each have two 50 mm square-butt runs per face."
 }
