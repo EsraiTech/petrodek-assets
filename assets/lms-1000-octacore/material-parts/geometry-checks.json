@@ -1,0 +1,82 @@
+{
+  "spec": {
+    "product": "Petrodek LMS-1000 Octacore",
+    "units": "mm",
+    "source": "User instruction, 4 December 2026",
+    "item1": {
+      "name": "Seal Casing",
+      "width": 1200,
+      "length": 3000,
+      "thickness": 2,
+      "material": "Black rubber sheet"
+    },
+    "item3": {
+      "name": "Foam Block",
+      "acrossFlats": 305,
+      "length": 3000,
+      "sides": 8,
+      "material": "Orange foam, sponge-like appearance"
+    },
+    "comparisonLayout": {
+      "casingX": -450,
+      "foamX": 650,
+      "foamY": 152.5
+    },
+    "status": "Individual unassembled parts; casing flat, core uncompressed; wrapping and installation not yet defined"
+  },
+  "acrossFlatSpansM": [
+    0.305,
+    0.305,
+    0.305,
+    0.305,
+    0.305,
+    0.305,
+    0.305,
+    0.305
+  ],
+  "checks": {
+    "casingWidth1200": true,
+    "casingLength3000": true,
+    "casingThickness2": true,
+    "foamLength3000": true,
+    "foamEightSideNormals": true,
+    "foamAcrossFlats305": true,
+    "foamUncompressed": true,
+    "nonMetalMaterials": true,
+    "normalAndRoughnessMaps": true,
+    "unitScale": true
+  },
+  "render": {
+    "calls": 2,
+    "triangles": 40
+  },
+  "glb": {
+    "bytes": 4992856,
+    "meshes": 2,
+    "materials": 2,
+    "embeddedImages": 6,
+    "pbrMapsPreserved": true
+  },
+  "topology": [
+    {
+      "name": "Item 1 \u2014 Seal Casing / 1200 x 3000 x 2 mm",
+      "volume": 0.007200000799074786,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    },
+    {
+      "name": "Item 3 \u2014 Octagonal Foam / 305 mm AF x 3000 mm",
+      "volume": 0.23119330513728598,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0
+    }
+  ],
+  "mobile": {
+    "width": 390,
+    "noHorizontalOverflow": true,
+    "fiveModeButtons": true
+  },
+  "browserErrors": []
+}

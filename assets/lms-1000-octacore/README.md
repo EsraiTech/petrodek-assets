@@ -8,7 +8,7 @@
 
 **The design built here is the governing Octacore item. Explicit user dimensions supersede errors in the AEL GAD.** The drawing remains background reference for unchanged features; its inconsistent dimensions do not override the corrections below.
 
-This is the first component of Petrodek LMS-1000 Octacore Liquid Mounted Foam Seal. Only Item 2 is built. Foam, casing, barriers and secondary seal will be added later. The shell, double-deck plates and inward rim angle retain the approved geometry and can be shown as context. The complete 1,090 mm assembly is not cropped to the 825 mm deck excerpt.
+This page covers Item 2 of Petrodek LMS-1000 Octacore Liquid Mounted Foam Seal. [Items 1 and 3 — Seal Casing and Foam Block](material-parts/) are built separately for dimensional and material review. Wrapping, barriers and installed assembly will follow. The shell, double-deck plates and inward rim angle retain the approved geometry and can be shown as context. The complete 1,090 mm assembly is not cropped to the 825 mm deck excerpt.
 
 All fabricated hardware is **hot dip galvanised after fabrication**, per the user. The grey appearance approximates galvanised metal; coating thickness and a galvanising standard have not been supplied.
 

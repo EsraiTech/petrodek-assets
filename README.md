@@ -10,6 +10,8 @@ Reusable, dimensioned Three.js visual assets for Petrodek Systems. This reposito
 
 ## Petrodek LMS-1000 Octacore
 
+[Items 1 and 3 — Seal Casing and Octagonal Foam Block](assets/lms-1000-octacore/material-parts/): 1,200 × 3,000 × 2 mm black rubber sheet and 305 mm across-flats × 3,000 mm orange foam core, with interactive dimensioned inspection views.
+
 [Item 2 — Hold Down Bar assembly](assets/lms-1000-octacore/README.md) · [Render](assets/lms-1000-octacore/LMS-1000-Item-2-Hold-Down.png) · [Interactive model](assets/lms-1000-octacore/index.html)
 
 First component of the liquid-mounted foam seal: fabricated MS flats, Ø16 mm round bar and galvanised weld representations. Includes 2A–2F inspection controls, user-corrected 2C/2D flats and the confirmed 691 mm 2A cut length.

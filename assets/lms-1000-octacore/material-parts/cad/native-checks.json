@@ -1,0 +1,28 @@
+{
+  "units": "mm",
+  "checks": {
+    "validSingleSolids": true,
+    "rubberWidth1200": true,
+    "rubberThickness2": true,
+    "rubberLength3000": true,
+    "eightFlatFaces": true,
+    "allFourAcrossFlatPairs305": true,
+    "foamLength3000": true
+  },
+  "acrossFlatSpans": [
+    305.0,
+    305.0,
+    305.0,
+    305.0,
+    305.0,
+    305.0,
+    305.0,
+    305.0
+  ],
+  "foamAreaMM2": 77064.43327951434,
+  "foamPerimeterMM": 1010.681092190352,
+  "foamAcrossCornersMM": 330.12962108918015,
+  "rubberVolumeMM3": 7200000.0,
+  "foamVolumeMM3": 231193299.83854303,
+  "status": "Individual unassembled parts; casing flat, core uncompressed; wrapping and installation not yet defined"
+}
