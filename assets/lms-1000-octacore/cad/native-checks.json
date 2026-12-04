@@ -4,7 +4,10 @@
   "finish": "All hardware hot dip galvanised after fabrication, per user instruction",
   "checks": {
     "all2FGussetsFlushWith2EUnderside": true,
-    "2EShellwardShift5": true,
+    "2EDeckwardShift5": true,
+    "squareButtInterfaces50mm": true,
+    "squareButtRunFaces": true,
+    "buttFaceLengthEachGroup200mm": true,
     "JT01JT02Each150mmFlushFillet5": true,
     "weldsClearBaseSolids": true,
     "approved2ACutLength691": true,
@@ -18,6 +21,144 @@
     "rodDiameter16": true,
     "nativeSingleSolidPerComponent": true
   },
+  "squareButtRuns": [
+    {
+      "joint": "JT07",
+      "parent": "JT01",
+      "side": "Front",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        -5,
+        -25,
+        -465
+      ],
+      "yBoundsMM": [
+        -50,
+        0
+      ],
+      "zMM": -465
+    },
+    {
+      "joint": "JT07",
+      "parent": "JT01",
+      "side": "Back",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        0,
+        -25,
+        -465
+      ],
+      "yBoundsMM": [
+        -50,
+        0
+      ],
+      "zMM": -465
+    },
+    {
+      "joint": "JT08",
+      "parent": "JT01",
+      "side": "Front",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        -5,
+        -25,
+        -415
+      ],
+      "yBoundsMM": [
+        -50,
+        0
+      ],
+      "zMM": -415
+    },
+    {
+      "joint": "JT08",
+      "parent": "JT01",
+      "side": "Back",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        0,
+        -25,
+        -415
+      ],
+      "yBoundsMM": [
+        -50,
+        0
+      ],
+      "zMM": -415
+    },
+    {
+      "joint": "JT09",
+      "parent": "JT02",
+      "side": "Front",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        -5,
+        -25,
+        415
+      ],
+      "yBoundsMM": [
+        -50,
+        0
+      ],
+      "zMM": 415
+    },
+    {
+      "joint": "JT09",
+      "parent": "JT02",
+      "side": "Back",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        0,
+        -25,
+        415
+      ],
+      "yBoundsMM": [
+        -50,
+        0
+      ],
+      "zMM": 415
+    },
+    {
+      "joint": "JT10",
+      "parent": "JT02",
+      "side": "Front",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        -5,
+        -25,
+        465
+      ],
+      "yBoundsMM": [
+        -50,
+        0
+      ],
+      "zMM": 465
+    },
+    {
+      "joint": "JT10",
+      "parent": "JT02",
+      "side": "Back",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        0,
+        -25,
+        465
+      ],
+      "yBoundsMM": [
+        -50,
+        0
+      ],
+      "zMM": 465
+    }
+  ],
   "solidCount": 21,
   "parts": [
     {
@@ -103,10 +244,10 @@
       "name": "2E \u2014 Top mounting flat / 75 x 6 x 1090",
       "volumeMM3": 477027.0799341231,
       "boundsMM": [
-        -10.0,
+        0.0,
         0.0,
         -545.0,
-        65.0,
+        75.0,
         6.0,
         545.0
       ]
@@ -168,11 +309,11 @@
       "name": "JT01 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
       "volumeMM3": 1875.0,
       "boundsMM": [
-        -10.0,
-        -5.0,
-        -515.0,
         -5.0,
         0.0,
+        -515.0,
+        0.0,
+        5.0,
         -365.0
       ]
     },
@@ -207,11 +348,11 @@
       "name": "JT02 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
       "volumeMM3": 1875.0,
       "boundsMM": [
-        -10.0,
-        -5.0,
-        365.0,
         -5.0,
         0.0,
+        365.0,
+        0.0,
+        5.0,
         515.0
       ]
     },
@@ -296,7 +437,7 @@
   ],
   "openItems": [
     "2A cut length is confirmed as 691 mm; final bend radius/deduction to confirm",
-    "JT01/JT02 5 mm flush fillets and 150 mm runs confirmed; remaining welds/process and 2F corner details to confirm",
+    "JT01/JT02 fillet and front/back square butt lengths confirmed; remaining welding procedure and penetration/root fit details to confirm",
     "HDG coating thickness, vent/drain provisions and fabrication tolerances not specified",
     "No bolts or seal components added at this part-building stage"
   ]

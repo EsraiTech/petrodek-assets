@@ -28,7 +28,7 @@
   "reviewItems": [
     "2A bend radius and final formed bend deduction; 691 cut length confirmed",
     "Centre-line butt-weld details",
-    "2F corner details and vertical gusset-to-upright welds",
+    "2F corner details and welding procedure/root fit/penetration; square butt types and face lengths confirmed",
     "Galvanising allowance and tolerances",
     "Final bolt/fabric stack"
   ],
@@ -82,18 +82,18 @@
       6
     ],
     "length": 1090,
-    "radialShiftShellward": 5,
     "xBounds": [
-      -10,
-      65
+      0,
+      75
     ],
-    "slotCentreX": 40,
+    "slotCentreX": 50,
     "slotLongAxis": "Tangential / left to right; rotated 90 degrees",
     "slotSize": [
       12,
       40
     ],
-    "slotPitch": 220
+    "slotPitch": 220,
+    "radialShiftDeckward": 5
   },
   "JT01_JT02": {
     "weldType": "Flush fillet",
@@ -103,12 +103,12 @@
     "path": "2F + 2A + 2F = 50 + 50 + 50 mm",
     "allGussetTopsLocalY": 0,
     "weldXBounds": [
-      -10,
-      -5
-    ],
-    "weldYBounds": [
       -5,
       0
+    ],
+    "weldYBounds": [
+      0,
+      5
     ],
     "JT01_zBounds": [
       -515,
@@ -117,6 +117,24 @@
     "JT02_zBounds": [
       365,
       515
-    ]
+    ],
+    "plateShiftDirection": "Deckward",
+    "exposedStockLedgeX": [
+      -5,
+      0
+    ],
+    "verticalSquareButtPerGroup": {
+      "frontRunsMM": [
+        50,
+        50
+      ],
+      "backRunsMM": [
+        50,
+        50
+      ],
+      "totalFaceRunLengthMM": 200
+    },
+    "verticalSquareButtGroupTotalMM": 400,
+    "rootGapAndPenetration": "Not specified; no invented preparation or penetration in model"
   }
 }

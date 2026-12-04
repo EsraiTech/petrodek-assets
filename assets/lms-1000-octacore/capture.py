@@ -26,6 +26,8 @@ with sync_playwright() as p:
   assert j['id'] in page.locator('#joint-note').inner_text()
   assert page.evaluate('section.labels.mode')=='joint:'+j['reference']
  page.evaluate("section.view();section.labels.setMode('parts');section.render()")
+ report['squareButtFaceChecks']=page.evaluate('()=>({runs:section.assembly.userData.squareButtRuns.length,totalFaceLengthMM:section.assembly.userData.squareButtRuns.reduce((s,r)=>s+r.lengthMM,0)})')
+ assert report['squareButtFaceChecks']=={'runs':8,'totalFaceLengthMM':400}
  report['jointInspectionChecks']={'selectableJoints':22,'cameraAndLabelModes':True,'connectedPartNotes':True}
 
  (root/'joint-register.json').write_text(json.dumps(joints,indent=2)+'\n')
@@ -38,11 +40,15 @@ with sync_playwright() as p:
 
  for view,name in [('iso','LMS-1000-Item-2-Hold-Down'),('front','Item-2-Elevation'),('side','Item-2-End-View-AA'),('angle','Item-2-Top-Joint'),('bottom','Item-2-Rod-Joint')]:
   page.evaluate('(v)=>section.view(v)',view);page.wait_for_timeout(100);page.locator('#viewer').screenshot(path=str(root/(name+'.png')))
-  if view=='iso':page.locator('#viewer').screenshot(path=str(root/'Item-2-Part-Names-Rev04.png'))
+  if view=='iso':page.locator('#viewer').screenshot(path=str(root/'Item-2-Part-Names-Rev05.png'))
  page.evaluate("section.view('iso');section.labels.setMode('joints');section.render()");page.locator('#viewer').screenshot(path=str(root/'Item-2-Joint-Names.png'))
  for j in ['JT01','JT02']:
   page.evaluate('(id)=>section.inspectJoint(id)',j)
   page.locator('#viewer').screenshot(path=str(root/(j+'-Flush-Fillet-150.png')))
+  for side in ['front','back']:
+   page.evaluate('(side)=>section.jointFace(side)',side)
+   page.locator('#viewer').screenshot(path=str(root/(j+'-Square-Butt-'+side+'.png')))
+
  page.evaluate("section.view();section.labels.setMode('interfaces');section.render()");page.locator('#viewer').screenshot(path=str(root/'Item-2-Future-Interfaces.png'))
  page.evaluate("section.labels.setMode('off');section.render()")
  for k,offset in enumerate([(2,1,4),(-3,.5,-4),(3,1,-4),(-2,-.3,4)]):

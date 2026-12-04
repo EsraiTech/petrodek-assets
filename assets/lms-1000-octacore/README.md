@@ -1,8 +1,8 @@
 # Petrodek LMS-1000 Octacore — Item 2 Hold Down Bar
 
-![Current user-corrected assembly with part names](Item-2-Part-Names-Rev04.png)
+![Current user-corrected assembly with part names](Item-2-Part-Names-Rev05.png)
 
-[Part Names — Rev04](Item-2-Part-Names-Rev04.png) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Interactive Three.js Model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [JT01 Weld](JT01-Flush-Fillet-150.png) · [JT02 Weld](JT02-Flush-Fillet-150.png) · [Rod Joint](Item-2-Rod-Joint.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD Assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
+[Part Names — Rev05](Item-2-Part-Names-Rev05.png) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Interactive Three.js Model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [JT01 Weld](JT01-Flush-Fillet-150.png) · [JT02 Weld](JT02-Flush-Fillet-150.png) · [JT01 Butt Welds — Front](JT01-Square-Butt-front.png) · [Back](JT01-Square-Butt-back.png) · [Rod Joint](Item-2-Rod-Joint.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD Assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
 
 ## Governing design — user correction, 4 December 2026
 
@@ -60,11 +60,26 @@ The context preview seats the underside of the bent 2A flange on the rim-angle t
 
 Each joint has **one continuous 150 mm run**, covering **2F + 2A + 2F = 50 + 50 + 50 mm**. This is 150 mm at JT01 and another 150 mm at JT02, 300 mm total. Each is a **5 mm flush fillet**, modelled with two 5 mm legs and a flat diagonal face, rather than a convex bead. This geometric representation does not prescribe a grinding process or a qualified welding procedure.
 
-All four 2F top edges are at local Y = 0, in line with the 2A top and the underside of 2E. The 75 mm-wide 2E flat is shifted **5 mm shellward**: its radial span is now X = −10 to +65 mm. The shell-facing vertical stock surface is X = −5 mm, providing the 5 mm projection to the plate edge for the weld. The fillet occupies X = −10 to −5 mm and Y = −5 to 0 mm, directly beneath 2E. It does not protrude above the plate or overlap the parent stock volume.
+All four 2F top edges are at local Y = 0, in line with the 2A top and the underside of 2E. **Correction: 2E shifts 5 mm toward the deck, not toward the shell.** Its radial span is now X = 0 to +75 mm, exposing the 5 mm stock-top ledge X = −5 to 0 mm. Each fillet occupies X = −5 to 0 mm and Y = 0 to +5 mm, resting on that ledge and meeting the vertical edge of 2E. Its flat diagonal face does not protrude above the 6 mm-thick top flat. The prior shellward arrangement is superseded.
 
-JT01 spans Z = −515 to −365 mm, across 2F.1–2A.1–2F.2. JT02 spans +365 to +515 mm, across 2F.3–2A.2–2F.4. These replace the earlier short radial seam representations. Gusset top welds in JT07–JT10 are part of JT01/JT02, not additional runs counted a second time. Gusset-to-upright vertical welds still need separate definition.
+JT01 spans Z = −515 to −365 mm, across 2F.1–2A.1–2F.2. JT02 spans +365 to +515 mm, across 2F.3–2A.2–2F.4. Each group retains its 150 mm top fillet. These replace the earlier short radial seam representations.
 
-The 2E slots move with the plate, from X = 45 to X = 40 mm centreline, keeping their size and tangential pitch. The longer radial 2A slots still overlap them at the two end mounting stations; their orientation has not been changed by implication.
+### Confirmed gusset-to-upright square butt welds
+
+At each upright, the two 2F-to-2A vertical seams are **square butt welds on both front and back faces**, each extending **50 mm from top to bottom**:
+
+| Group | Front face | Back face | Total face-run length |
+| --- | --- | --- | --- |
+| JT01 (JT07 + JT08 vertical seams) | 50 + 50 = 100 mm | 50 + 50 = 100 mm | 200 mm |
+| JT02 (JT09 + JT10 vertical seams) | 50 + 50 = 100 mm | 50 + 50 = 100 mm | 200 mm |
+
+These are additional to the 150 mm top fillet at each group. There are eight 50 mm square-butt face runs across the assembly, 400 mm total. This face-run schedule does not assume a root gap, penetration depth, preparation bevel or welding sequence.
+
+Front is the shell-facing stock face X = −5 mm; back is the deck-facing face X = 0. The four vertical seam planes are Z = −465, −415, +415 and +465 mm. Native checks confirm 50 × 5 mm mating edge faces. The stock outline remains unchanged. Flush seams appear through a narrow surface-finish indication in the viewer, not raised fillet beads. Its illustrative stripe width does not define the weld preparation. The native solids retain the original square edges; the run schedule is recorded in native validation data and GLB assembly metadata. The shader finish indication itself is not baked into the GLB's standard material.
+
+Use **Butt Welds · Front** and **Butt Welds · Back** to review both faces of the selected top-joint group. The vertical seams retain JT07–JT10 as their subconnection references, grouped beneath JT01 or JT02.
+
+The 2E slots move with the corrected deckward plate shift, to X = 50 mm centreline, retaining their left-to-right orientation, size and pitch. The radial 2A slots still overlap them at the two end mounting stations.
 
 Rod-connection fillets and the coplanar centre-line butt-seam indicators remain as earlier review representations. Butt-weld preparation, section, extents and process remain to be defined.
 
@@ -85,16 +100,16 @@ Joint references are scoped to Octacore: the render abbreviates the IDs, while t
 | JT01 / JT02 | Each complete 2F–2A–2F top edge to 2E: 5 mm flush fillet, 150 mm run per joint |
 | JT03 / JT04 | Each 2A inside edge to the adjoining end of 2C; corrected butt interfaces |
 | JT05 / JT06 | Each 2A lower end to round bar 2B |
-| JT07–JT10 | Four gusset corner groups, each covering gusset-to-upright and gusset-to-top-flat interfaces |
+| JT07–JT10 | Four vertical 2F-to-2A square butt connections; 50 mm front and 50 mm back at each |
 | JT11–JT15 | Five future top mounting stations, increasing Z |
 | JT16–JT20 | Five future centre-row seal-attachment stations, increasing Z |
 | JT21 / JT22 | Each 2A outside edge to its 2D outward extension |
 
-The future interfaces identify locations for later hardware/fabric; they are not installed bolts. Additional identifiers JT21/JT22 preserve the earlier numbering while recording the newly clarified 2D connections. The JT01/JT02 nominal geometry and run lengths are user-confirmed. Remaining weld details are not approved merely by naming their joints.
+The future interfaces identify locations for later hardware/fabric; they are not installed bolts. Additional identifiers JT21/JT22 preserve the earlier numbering while recording the newly clarified 2D connections. The JT01/JT02 top fillets and JT07–JT10 front/back square butt types and run lengths are user-confirmed. Remaining weld details are not approved merely by naming their joints.
 
 ## Verification and reproduction
 
-The native script builds **21 individually valid closed solids**: 11 stock pieces and 10 connection representations. Checks verify the 691 mm blank basis, 830 mm centre flat, two 80 mm outward flats, their 50 × 5 mm sections and common plane, 1,090 mm overall width, Ø16 mm rod and real through apertures. Additional native checks confirm slot orientation, the 5 mm plate shift, all gusset tops meeting the plate underside, each weld’s 150 mm length and 5 mm legs, and zero volumetric intersection between those fillets and the parent stock.
+The native script builds **21 individually valid closed solids**: 11 stock pieces and 10 connection representations. Checks verify the 691 mm blank basis, 830 mm centre flat, two 80 mm outward flats, their 50 × 5 mm sections and common plane, 1,090 mm overall width, Ø16 mm rod and real through apertures. Additional native checks confirm slot orientation, the corrected 5 mm deckward plate shift, all gusset tops meeting the plate underside, each top fillet’s 150 mm length and 5 mm legs, zero volumetric intersection between those fillets and the parent stock, and eight 50 mm square-butt face-run records at the four mating edge faces.
 
 Browser/export checks verify counts, unit scale, six labelled part references, 22 scoped joint IDs and labelled PNG generation. The exported GLB is reopened and all 21 emitted meshes are checked for positive volume, no degenerates and no open/non-manifold edges. Five fixed views, four orbit views, clay and normal diagnostics, and a context view are captured in Chromium using Three.js r170 WebGL.
 
@@ -107,4 +122,4 @@ python -m http.server 3000 --bind 0.0.0.0
 # Interactive route: /assets/lms-1000-octacore/
 ```
 
-Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev04** and this user-corrected schedule.
+Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev05** and this user-corrected schedule.

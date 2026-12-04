@@ -105,10 +105,10 @@
     {
       "name": "2E \u2014 Top mounting flat / 75 x 6 x 1090",
       "bounds": [
-        -0.009999999776482582,
+        0,
         0.13,
         -0.5450000166893005,
-        0.06499999761581421,
+        0.07500000298023224,
         0.13600000005215407,
         0.5450000166893005
       ],
@@ -190,11 +190,11 @@
     {
       "name": "JT01 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
       "bounds": [
-        -0.009999999776482582,
-        0.1250000001117587,
-        -0.5149999856948853,
         -0.004999999888241291,
         0.13,
+        -0.5149999856948853,
+        0,
+        0.1349999998882413,
         -0.36500000953674316
       ],
       "scale": [
@@ -241,11 +241,11 @@
     {
       "name": "JT02 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
       "bounds": [
-        -0.009999999776482582,
-        0.1250000001117587,
-        0.36500000953674316,
         -0.004999999888241291,
         0.13,
+        0.36500000953674316,
+        0,
+        0.1349999998882413,
         0.5149999856948853
       ],
       "scale": [
@@ -380,6 +380,10 @@
     "calls": 21,
     "triangles": 6888
   },
+  "squareButtFaceChecks": {
+    "runs": 8,
+    "totalFaceLengthMM": 400
+  },
   "jointInspectionChecks": {
     "selectableJoints": 22,
     "cameraAndLabelModes": true,
@@ -393,7 +397,7 @@
     "labelledPNGExport": true
   },
   "glb": {
-    "bytes": 518676,
+    "bytes": 519860,
     "meshCount": 21
   },
   "topology": [
@@ -441,7 +445,7 @@
     },
     {
       "name": "2E \u2014 Top mounting flat / 75 x 6 x 1090",
-      "signedVolume": 0.000477028467690846,
+      "signedVolume": 0.00047702850106164096,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
@@ -497,7 +501,7 @@
     },
     {
       "name": "JT02 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
-      "signedVolume": 1.874999618157759e-06,
+      "signedVolume": 1.8749996181577588e-06,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
