@@ -3,10 +3,11 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "e39980cff45e6f6730519ee97bb053b9c546568b",
-  "deployment_id": "appgdep_6b12ddda61188191bf7c734c5255e843",
+  "source_commit": "7d19da232975d6a3a4f34713e95f5f7da4ef5ae6",
+  "deployment_id": "appgdep_6b12e84bc60881919f14202bbede2571",
   "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site.",
   "octacore_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/",
-  "octacore_asset_commit": "e5b8279a67583274b9db1854a9d2f34f4f33f670",
-  "verification": "Revision 08 private deployment succeeded. Both 2A upper slotted returns removed; retained body and rod poses verified. Native, weld visibility and 33-mesh export/topology checks pass."
+  "octacore_asset_commit": "aed641599b8d4c80923ec21e9ca5e653e5c4433e",
+  "verification": "Private deployment succeeded. Items 1 and 3 added as individual unassembled parts. Native CAD, exact dimension, manifold topology, PBR GLB and mobile control checks pass; actual Three.js captures retained. Hold Down Bar and Mekseal viewers preserved.",
+  "octacore_material_parts_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/material-parts/"
 }
