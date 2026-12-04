@@ -7,6 +7,8 @@
     "2EDeckwardShift5": true,
     "squareButtInterfaces50mm": true,
     "squareButtRunFaces": true,
+    "explicitFrontBackWeldFaceSolids": true,
+    "renderPartitionPreservesVolume": true,
     "buttFaceLengthEachGroup200mm": true,
     "JT01JT02Each150mmFlushFillet5": true,
     "weldsClearBaseSolids": true,
@@ -157,9 +159,148 @@
         0
       ],
       "zMM": 465
+    },
+    {
+      "joint": "JT03",
+      "parent": "JT03",
+      "side": "Front",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        -5,
+        -430,
+        -415
+      ],
+      "yBoundsMM": [
+        -455,
+        -405
+      ],
+      "zMM": -415
+    },
+    {
+      "joint": "JT03",
+      "parent": "JT03",
+      "side": "Back",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        0,
+        -430,
+        -415
+      ],
+      "yBoundsMM": [
+        -455,
+        -405
+      ],
+      "zMM": -415
+    },
+    {
+      "joint": "JT21",
+      "parent": "JT03",
+      "side": "Front",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        -5,
+        -430,
+        -465
+      ],
+      "yBoundsMM": [
+        -455,
+        -405
+      ],
+      "zMM": -465
+    },
+    {
+      "joint": "JT21",
+      "parent": "JT03",
+      "side": "Back",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        0,
+        -430,
+        -465
+      ],
+      "yBoundsMM": [
+        -455,
+        -405
+      ],
+      "zMM": -465
+    },
+    {
+      "joint": "JT04",
+      "parent": "JT04",
+      "side": "Front",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        -5,
+        -430,
+        415
+      ],
+      "yBoundsMM": [
+        -455,
+        -405
+      ],
+      "zMM": 415
+    },
+    {
+      "joint": "JT04",
+      "parent": "JT04",
+      "side": "Back",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        0,
+        -430,
+        415
+      ],
+      "yBoundsMM": [
+        -455,
+        -405
+      ],
+      "zMM": 415
+    },
+    {
+      "joint": "JT22",
+      "parent": "JT04",
+      "side": "Front",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        -5,
+        -430,
+        465
+      ],
+      "yBoundsMM": [
+        -455,
+        -405
+      ],
+      "zMM": 465
+    },
+    {
+      "joint": "JT22",
+      "parent": "JT04",
+      "side": "Back",
+      "type": "Square butt weld",
+      "lengthMM": 50,
+      "positionMM": [
+        0,
+        -430,
+        465
+      ],
+      "yBoundsMM": [
+        -455,
+        -405
+      ],
+      "zMM": 465
     }
   ],
-  "solidCount": 21,
+  "renderSolidCount": 33,
+  "nativeVolumeMM3": 1302823.699511834,
+  "renderVolumeMM3": 1302823.6995118342,
+  "solidCount": 17,
   "parts": [
     {
       "item": "2A",
@@ -193,10 +334,10 @@
       "volumeMM3": 211115.02632123398,
       "boundsMM": [
         -10.5,
-        -636.9975134560066,
+        -637.0,
         -525.0,
         5.5,
-        -621.0024865439934,
+        -621.0,
         525.0
       ]
     },
@@ -380,58 +521,6 @@
         0.0,
         -621.0,
         470.0
-      ]
-    },
-    {
-      "item": "W",
-      "name": "JT03 \u2014 Centre-line butt seam / review",
-      "volumeMM3": 59.999999999999964,
-      "boundsMM": [
-        -5.6,
-        -455.0,
-        -416.0,
-        -5.0,
-        -405.0,
-        -414.0
-      ]
-    },
-    {
-      "item": "W",
-      "name": "JT04 \u2014 Centre-line butt seam / review",
-      "volumeMM3": 59.999999999999964,
-      "boundsMM": [
-        -5.6,
-        -455.0,
-        414.0,
-        -5.0,
-        -405.0,
-        416.0
-      ]
-    },
-    {
-      "item": "W",
-      "name": "JT21 \u2014 Centre-line butt seam / review",
-      "volumeMM3": 59.999999999999964,
-      "boundsMM": [
-        -5.6,
-        -455.0,
-        -466.0,
-        -5.0,
-        -405.0,
-        -464.0
-      ]
-    },
-    {
-      "item": "W",
-      "name": "JT22 \u2014 Centre-line butt seam / review",
-      "volumeMM3": 59.999999999999964,
-      "boundsMM": [
-        -5.6,
-        -455.0,
-        464.0,
-        -5.0,
-        -405.0,
-        466.0
       ]
     }
   ],

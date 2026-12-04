@@ -19,17 +19,17 @@
     "id": "LMS-1000-JT03",
     "reference": "JT03",
     "name": "2A.1\u20132C \u00b7 Centre Flat",
-    "parts": "2A.1 / 2C",
-    "type": "Welded",
-    "status": "Coplanar butt joint; weld detail to confirm"
+    "parts": "2D.1 / 2A.1 / 2C",
+    "type": "Square butt weld",
+    "status": "Confirmed centre-location pair: 2D\u20132A and 2A\u20132C, each 50 mm front and 50 mm back. Total 100 mm front + 100 mm back at this location. Explicit flush weld faces on both sides."
   },
   {
     "id": "LMS-1000-JT04",
     "reference": "JT04",
     "name": "2A.2\u20132C \u00b7 Centre Flat",
-    "parts": "2A.2 / 2C",
-    "type": "Welded",
-    "status": "Coplanar butt joint; weld detail to confirm"
+    "parts": "2C / 2A.2 / 2D.2",
+    "type": "Square butt weld",
+    "status": "Confirmed centre-location pair: 2D\u20132A and 2A\u20132C, each 50 mm front and 50 mm back. Total 100 mm front + 100 mm back at this location. Explicit flush weld faces on both sides."
   },
   {
     "id": "LMS-1000-JT05",
@@ -164,15 +164,15 @@
     "reference": "JT21",
     "name": "2A.1\u20132D.1 \u00b7 Outward Flat",
     "parts": "2A.1 / 2D.1",
-    "type": "Welded butt interface",
-    "status": "User-defined in-line outward flat; weld detail to confirm"
+    "type": "Square butt weld",
+    "status": "Confirmed centre-location pair: 2D\u20132A and 2A\u20132C, each 50 mm front and 50 mm back. Total 100 mm front + 100 mm back at this location. Explicit flush weld faces on both sides."
   },
   {
     "id": "LMS-1000-JT22",
     "reference": "JT22",
     "name": "2A.2\u20132D.2 \u00b7 Outward Flat",
     "parts": "2A.2 / 2D.2",
-    "type": "Welded butt interface",
-    "status": "User-defined in-line outward flat; weld detail to confirm"
+    "type": "Square butt weld",
+    "status": "Confirmed centre-location pair: 2D\u20132A and 2A\u20132C, each 50 mm front and 50 mm back. Total 100 mm front + 100 mm back at this location. Explicit flush weld faces on both sides."
   }
 ]

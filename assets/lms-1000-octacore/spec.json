@@ -28,7 +28,7 @@
   "reviewItems": [
     "2A bend radius and final formed bend deduction; 691 cut length confirmed",
     "Centre-line butt-weld details",
-    "2F corner details and welding procedure/root fit/penetration; square butt types and face lengths confirmed",
+    "2F corner details and welding procedure/root fit/penetration; top and centre square butt types and face lengths confirmed",
     "Galvanising allowance and tolerances",
     "Final bolt/fabric stack"
   ],
@@ -136,5 +136,41 @@
     },
     "verticalSquareButtGroupTotalMM": 400,
     "rootGapAndPenetration": "Not specified; no invented preparation or penetration in model"
+  },
+  "centreSquareButt": {
+    "locations": {
+      "JT03": [
+        "JT21",
+        "JT03"
+      ],
+      "JT04": [
+        "JT04",
+        "JT22"
+      ]
+    },
+    "runEachMM": 50,
+    "frontEachLocationMM": [
+      50,
+      50
+    ],
+    "backEachLocationMM": [
+      50,
+      50
+    ],
+    "localYBoundsMM": [
+      -455,
+      -405
+    ],
+    "totalFaceRunMM": 400
+  },
+  "squareButtPresentation": {
+    "explicitFaceMeshes": 16,
+    "totalFrontRuns": 8,
+    "totalBackRuns": 8,
+    "runEachMM": 50,
+    "totalFaceRunLengthMM": 800,
+    "skinPartitionWidthMM": 2,
+    "skinPartitionDepthMM": 0.1,
+    "physicalMeaning": "Presentation subdivision only, not a weld preparation or penetration specification; native stock unchanged and render volume conserved"
   }
 }

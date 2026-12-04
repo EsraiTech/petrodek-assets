@@ -1,8 +1,8 @@
 # Petrodek LMS-1000 Octacore — Item 2 Hold Down Bar
 
-![Current user-corrected assembly with part names](Item-2-Part-Names-Rev05.png)
+![Current user-corrected assembly with part names](Item-2-Part-Names-Rev06.png)
 
-[Part Names — Rev05](Item-2-Part-Names-Rev05.png) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Interactive Three.js Model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [JT01 Weld](JT01-Flush-Fillet-150.png) · [JT02 Weld](JT02-Flush-Fillet-150.png) · [JT01 Butt Welds — Front](JT01-Square-Butt-front.png) · [Back](JT01-Square-Butt-back.png) · [Rod Joint](Item-2-Rod-Joint.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD Assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
+[Part Names — Rev06](Item-2-Part-Names-Rev06.png) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Interactive Three.js Model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [JT01 Weld](JT01-Flush-Fillet-150.png) · [JT02 Weld](JT02-Flush-Fillet-150.png) · [JT01 Butt Welds — Front](JT01-Square-Butt-front.png) · [Back](JT01-Square-Butt-back.png) · [Centre Welds — Front](JT03-Square-Butt-front.png) · [Back](JT03-Square-Butt-back.png) · [Rod Joint](Item-2-Rod-Joint.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD Assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
 
 ## Governing design — user correction, 4 December 2026
 
@@ -75,13 +75,32 @@ At each upright, the two 2F-to-2A vertical seams are **square butt welds on both
 
 These are additional to the 150 mm top fillet at each group. There are eight 50 mm square-butt face runs across the assembly, 400 mm total. This face-run schedule does not assume a root gap, penetration depth, preparation bevel or welding sequence.
 
-Front is the shell-facing stock face X = −5 mm; back is the deck-facing face X = 0. The four vertical seam planes are Z = −465, −415, +415 and +465 mm. Native checks confirm 50 × 5 mm mating edge faces. The stock outline remains unchanged. Flush seams appear through a narrow surface-finish indication in the viewer, not raised fillet beads. Its illustrative stripe width does not define the weld preparation. The native solids retain the original square edges; the run schedule is recorded in native validation data and GLB assembly metadata. The shader finish indication itself is not baked into the GLB's standard material.
+Front is the shell-facing stock face X = −5 mm; back is the deck-facing face X = 0. The four top vertical seam planes are Z = −465, −415, +415 and +465 mm, with 50 mm runs from local Y = −50 to 0.
 
-Use **Butt Welds · Front** and **Butt Welds · Back** to review both faces of the selected top-joint group. The vertical seams retain JT07–JT10 as their subconnection references, grouped beneath JT01 or JT02.
+### Centre-flat square butt welds — both locations
+
+The same arrangement is now confirmed at the centre line: **2D–2A and 2A–2C, front and back, at each upright**.
+
+| Location | Connections | Front | Back | Face-run total |
+| --- | --- | --- | --- | --- |
+| First centre location, JT03 group | JT21 outer + JT03 inner | 50 + 50 mm | 50 + 50 mm | 200 mm |
+| Second centre location, JT04 group | JT04 inner + JT22 outer | 50 + 50 mm | 50 + 50 mm | 200 mm |
+
+These seams span local Y = −455 to −405 mm. The existing identifiers are preserved: JT03/JT04 remain the inner connections to 2C, and JT21/JT22 the outer connections to 2D. The face-view controls treat each pair as one centre-location group.
+
+There are now **16 explicit 50 mm face runs** across four locations: eight front and eight rear, totalling **800 mm**. Top 150 mm fillets remain separate and unchanged.
+
+### Explicit flush faces, including rear faces and exports
+
+The earlier shader-only seam indication is superseded. Each front and rear run is now a separately named **flush weld-face mesh**, with its side, connection, parent location and 50 mm length recorded in the GLB. All 16 faces have a galvanised weld-finish material and survive export.
+
+For presentation, the mesh compiler partitions a narrow 2 mm-wide, 0.1 mm-deep surface skin across each seam into a weld-face region. Those values are **visual partition dimensions only**: they are not a root gap, weld penetration, machining operation or preparation specification. The adjacent render stock is partitioned by the same face region, so there is no coplanar overlay, added bead, raised square plate or change in the assembly's external envelope or total volume. Native CAD stock is kept unpartitioned, with the run schedule in its accompanying validation record.
+
+Use **Butt Welds · Front** and **Butt Welds · Back** after selecting either top or centre group. Ray tests shoot toward every seam from its specified side and require the explicit weld-face mesh to be the first surface hit. This checks rear visibility directly. Both sides are also captured in fixed views, and the exported GLB is checked for all 16 named face regions.
 
 The 2E slots move with the corrected deckward plate shift, to X = 50 mm centreline, retaining their left-to-right orientation, size and pitch. The radial 2A slots still overlap them at the two end mounting stations.
 
-Rod-connection fillets and the coplanar centre-line butt-seam indicators remain as earlier review representations. Butt-weld preparation, section, extents and process remain to be defined.
+Rod-connection fillets remain earlier review representations. Square butt types and face-run lengths at top and centre locations are confirmed; preparation, penetration/root fit and welding procedure remain unspecified.
 
 All weld representations use the same galvanised finish. Drilling, forming and welding precede galvanising. No coating growth, vent/drain provision, process qualification or structural strength is inferred from the visual model.
 
@@ -98,20 +117,20 @@ Joint references are scoped to Octacore: the render abbreviates the IDs, while t
 | References | Connection |
 | --- | --- |
 | JT01 / JT02 | Each complete 2F–2A–2F top edge to 2E: 5 mm flush fillet, 150 mm run per joint |
-| JT03 / JT04 | Each 2A inside edge to the adjoining end of 2C; corrected butt interfaces |
+| JT03 / JT04 | Inner 2A–2C square butt seams; 50 mm front and 50 mm back each; centre-group parents |
 | JT05 / JT06 | Each 2A lower end to round bar 2B |
 | JT07–JT10 | Four vertical 2F-to-2A square butt connections; 50 mm front and 50 mm back at each |
 | JT11–JT15 | Five future top mounting stations, increasing Z |
 | JT16–JT20 | Five future centre-row seal-attachment stations, increasing Z |
-| JT21 / JT22 | Each 2A outside edge to its 2D outward extension |
+| JT21 / JT22 | Outer 2A–2D square butt seams; 50 mm front and 50 mm back each; grouped with JT03/JT04 |
 
 The future interfaces identify locations for later hardware/fabric; they are not installed bolts. Additional identifiers JT21/JT22 preserve the earlier numbering while recording the newly clarified 2D connections. The JT01/JT02 top fillets and JT07–JT10 front/back square butt types and run lengths are user-confirmed. Remaining weld details are not approved merely by naming their joints.
 
 ## Verification and reproduction
 
-The native script builds **21 individually valid closed solids**: 11 stock pieces and 10 connection representations. Checks verify the 691 mm blank basis, 830 mm centre flat, two 80 mm outward flats, their 50 × 5 mm sections and common plane, 1,090 mm overall width, Ø16 mm rod and real through apertures. Additional native checks confirm slot orientation, the corrected 5 mm deckward plate shift, all gusset tops meeting the plate underside, each top fillet’s 150 mm length and 5 mm legs, zero volumetric intersection between those fillets and the parent stock, and eight 50 mm square-butt face-run records at the four mating edge faces.
+The native script builds **17 native closed solids**: 11 stock pieces and six top/rod fillet representations; the render compiler emits **33 closed meshes**, including 16 explicit flush weld-face regions. Checks verify the 691 mm blank basis, 830 mm centre flat, two 80 mm outward flats, their 50 × 5 mm sections and common plane, 1,090 mm overall width, Ø16 mm rod and real through apertures. Additional native checks confirm slot orientation, the corrected 5 mm deckward plate shift, all gusset tops meeting the plate underside, each top fillet’s 150 mm length and 5 mm legs, zero volumetric intersection between those fillets and the parent stock, and 16 square-butt face-run records at eight mating edge faces, each 50 × 5 mm. The visual partition is checked for unchanged total volume.
 
-Browser/export checks verify counts, unit scale, six labelled part references, 22 scoped joint IDs and labelled PNG generation. The exported GLB is reopened and all 21 emitted meshes are checked for positive volume, no degenerates and no open/non-manifold edges. Five fixed views, four orbit views, clay and normal diagnostics, and a context view are captured in Chromium using Three.js r170 WebGL.
+Browser/export checks verify counts, unit scale, six labelled part references, 22 scoped joint IDs and labelled PNG generation. The exported GLB is reopened and all 33 emitted meshes are checked for positive volume, no degenerates and no open/non-manifold edges. Five fixed views, four orbit views, clay and normal diagnostics, and a context view are captured in Chromium using Three.js r170 WebGL.
 
 See [native checks](cad/native-checks.json), [browser/export/topology checks](geometry-checks.json) and [specification](spec.json). These verify the stated geometry and presentation, not manufacturing tolerances, weld strength or coating compliance.
 
@@ -122,4 +141,4 @@ python -m http.server 3000 --bind 0.0.0.0
 # Interactive route: /assets/lms-1000-octacore/
 ```
 
-Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev05** and this user-corrected schedule.
+Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev06** and this user-corrected schedule.

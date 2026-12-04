@@ -63,9 +63,6 @@ for j,z in enumerate([-440,440],1):
  for k,zz in enumerate([z-25,z+25],1):
   d=-1 if k==1 else 1
   add('W',f'W2A-2B.{j}.{k} — 5 mm fillet / rod connection',prism([(-5,-verticalExtent,zz),(0,-verticalExtent,zz),(-2.5,-verticalExtent-5,zz)],(0,0,5*d)),'5 mm weld representation')
-# Coplanar butt-joint seam indicators; section/extent not a released weld detail.
-for id,z in [('JT03',-415),('JT04',415),('JT21',-465),('JT22',465)]:
- add('W',f'{id} — Centre-line butt seam / review',box(-5.6,-455,z-1,.6,50,2),'Butt-weld seam representation; detail pending')
 # Direct native-solid probes establish through openings, not painted marks.
 for id,label,s,role in parts:
  if id in ['2A','2C']:
@@ -103,19 +100,59 @@ for n,(z,ai,fi,parent) in enumerate([(-465,1,1,'JT01'),(-415,1,2,'JT01'),(415,2,
  assert all(a.distToShape(Part.Vertex(v.Point))[0]<1e-7 for v in contact.Vertexes)
  for side,x in [('Front',-5),('Back',0)]:
   buttRuns.append({'joint':'JT'+str(n).zfill(2),'parent':parent,'side':side,'type':'Square butt weld','lengthMM':50,'positionMM':[x,-25,z],'yBoundsMM':[-50,0],'zMM':z})
-assert len(buttRuns)==8
-meshes=[];doc=A.newDocument('LMS1000_Item2_HoldDown')
-for i,(id,label,s,role) in enumerate(parts):
- v,f=s.tessellate(.08)
- meshes.append({'item':id,'name':label,'role':role,'positions':[round(q/1000,9) for pt in v for q in pt],'indices':[i for face in f for i in face]})
- o=doc.addObject('Part::Feature','Item_'+str(i));o.Label=label;o.Shape=s
+# Centre locations: inner 2C-to-2A plus outer 2D-to-2A, both faces.
+for joint,z,ai,other,oi,parent in [('JT03',-415,1,'2C',None,'JT03'),('JT21',-465,1,'2D',1,'JT03'),('JT04',415,2,'2C',None,'JT04'),('JT22',465,2,'2D',2,'JT04')]:
+ a=next(s for id,label,s,_ in parts if id=='2A' and f'.{ai} ' in label)
+ b=next(s for id,label,s,_ in parts if id==other and (oi is None or f'.{oi} ' in label))
+ contact=next(face for face in b.Faces if abs(face.BoundBox.ZLength)<1e-7 and abs(face.CenterOfMass.z-z)<1e-7)
+ assert abs(contact.Area-50*5)<1e-7
+ assert all(a.distToShape(Part.Vertex(v.Point))[0]<1e-7 for v in contact.Vertexes)
+ for side,x in [('Front',-5),('Back',0)]:
+  buttRuns.append({'joint':joint,'parent':parent,'side':side,'type':'Square butt weld','lengthMM':50,'positionMM':[x,-430,z],'yBoundsMM':[-455,-405],'zMM':z})
+assert len(buttRuns)==16
+# Explicit flush visual face regions: partition an illustrative 0.1 mm surface
+# skin, 2 mm across each seam, without changing the assembly envelope or mass.
+# This is a rendering partition, NOT a manufacturing cut or assumed penetration.
+renderParts=[(id,label,shape.copy(),role,None) for id,label,shape,role in parts]
+faceSolids=[]
+for run in buttRuns:
+ z=run['zMM'];y0,y1=run['yBoundsMM'];side=run['side'];top=y0>-100
+ ai=1 if z<0 else 2
+ aidx=next(i for i,(id,label,_,_) in enumerate(parts) if id=='2A' and f'.{ai} ' in label)
+ if top:
+  fi={-465:1,-415:2,415:3,465:4}[z]
+  bidx=next(i for i,(id,label,_,_) in enumerate(parts) if id=='2F' and f'.{fi} ' in label)
+ else:
+  bidx=next(i for i,(id,label,_,_) in enumerate(parts) if (id=='2C' if abs(z)==415 else id=='2D' and f'.{ai} ' in label))
+ bridge=parts[aidx][2].fuse(parts[bidx][2]).removeSplitter()
+ x0=-5 if side=='Front' else -.1
+ skin=bridge.common(box(x0,y0,z-1,.1,y1-y0,2)).removeSplitter()
+ assert skin.isValid() and len(skin.Solids)==1 and abs(skin.BoundBox.YLength-50)<1e-7
+ for idx in [aidx,bidx]:
+  id,label,shape,role,_=renderParts[idx];shape=shape.cut(skin).removeSplitter()
+  assert shape.isValid() and len(shape.Solids)==1
+  renderParts[idx]=(id,label,shape,role,None)
+ faceSolids.append(('W',run['parent']+' / '+run['joint']+' — '+side+' square butt face / 50 mm',skin,'Explicit flush square butt face; visual surface partition only',run))
+renderParts+=faceSolids
+assert len(faceSolids)==16 and len(renderParts)==33
+nativeVolume=sum(shape.Volume for _,_,shape,_ in parts)
+renderVolume=sum(shape.Volume for _,_,shape,_,_ in renderParts)
+assert abs(renderVolume-nativeVolume)<1e-5
+meshes=[]
+for id,label,shape,role,run in renderParts:
+ v,f=shape.tessellate(.04)
+ meshes.append({'item':id,'name':label,'role':role,'weldRun':run,'positions':[round(q/1000,9) for pt in v for q in pt],'indices':[i for face in f for i in face]})
+# Native manufacturing reference retains original unpartitioned stock shapes.
+doc=A.newDocument('LMS1000_Item2_HoldDown')
+for i,(id,label,shape,role) in enumerate(parts):
+ o=doc.addObject('Part::Feature','Item_'+str(i));o.Label=label;o.Shape=shape
  if id=='2A':o.addProperty('App::PropertyLength','CutLength').CutLength=691
  o.addProperty('App::PropertyString','Finish').Finish='Hot dip galvanised after fabrication'
- o.addProperty('App::PropertyString','ReleaseStatus').ReleaseStatus='User-corrected design; 691 mm blank approved; bend deduction and weld details pending'
+ o.addProperty('App::PropertyString','ReleaseStatus').ReleaseStatus='User-corrected design; welding procedure and bend details remain to be specified'
 doc.recompute();doc.saveAs(str(root/'LMS-1000-Item-2-Hold-Down.FCStd'))
-(root.parent/'hold-down-solids.js').write_text('// Generated by cad/build_hold_down.py. Metres; actual through apertures.\nexport const HOLD_DOWN_SOLIDS='+json.dumps(meshes,separators=(',',':'))+';\nexport const SQUARE_BUTT_RUNS='+json.dumps(buttRuns,separators=(',',':'))+';\n')
-checks={'all2FGussetsFlushWith2EUnderside':all(abs(s.BoundBox.YMax)<1e-7 for id,label,s,_ in parts if id=='2F'),'2EDeckwardShift5':all(abs(s.BoundBox.XMin)<1e-7 and abs(s.BoundBox.XMax-75)<1e-7 for id,_,s,_ in parts if id=='2E'),'squareButtInterfaces50mm':True,'squareButtRunFaces':len(buttRuns)==8,'buttFaceLengthEachGroup200mm':all(sum(r['lengthMM'] for r in buttRuns if r['parent']==j)==200 for j in ['JT01','JT02']),'JT01JT02Each150mmFlushFillet5':True,'weldsClearBaseSolids':True,'approved2ACutLength691':cutLength==691,'idealFoldSectionArea':True,'2C830BetweenUprights':all(abs(s.BoundBox.ZMin+415)<1e-6 and abs(s.BoundBox.ZMax-415)<1e-6 and abs(s.BoundBox.ZLength-830)<1e-6 and abs(s.BoundBox.YLength-50)<1e-6 and abs(s.BoundBox.XLength-5)<1e-6 for id,_,s,_ in parts if id=='2C'),'2D80OutwardInPlane':all(abs(s.BoundBox.ZLength-80)<1e-6 and abs(s.BoundBox.YLength-50)<1e-6 and abs(s.BoundBox.XMin+5)<1e-6 and abs(s.BoundBox.XMax)<1e-6 for id,_,s,_ in parts if id=='2D'),'2ESlotsTangentialLeftRight':True,'nativeCrossHoleAndSlotProbes':True,'allNativeSolidsValid':all(s.isValid() for _,_,s,_ in parts),'overallWidth1090':abs(max(s.BoundBox.ZMax for _,_,s,_ in parts)-min(s.BoundBox.ZMin for _,_,s,_ in parts)-1090)<1e-7,'rodDiameter16':any(hasattr(f.Surface,'Radius') and abs(f.Surface.Radius-8)<1e-7 for f in parts[2][2].Faces),'nativeSingleSolidPerComponent':all(len(s.Solids)==1 for _,_,s,_ in parts)}
+(root.parent/'hold-down-solids.js').write_text('// Generated by cad/build_hold_down.py. Metres. Explicit flush front/back weld faces.\nexport const HOLD_DOWN_SOLIDS='+json.dumps(meshes,separators=(',',':'))+';\nexport const SQUARE_BUTT_RUNS='+json.dumps(buttRuns,separators=(',',':'))+';\n')
+checks={'all2FGussetsFlushWith2EUnderside':all(abs(s.BoundBox.YMax)<1e-7 for id,label,s,_ in parts if id=='2F'),'2EDeckwardShift5':all(abs(s.BoundBox.XMin)<1e-7 and abs(s.BoundBox.XMax-75)<1e-7 for id,_,s,_ in parts if id=='2E'),'squareButtInterfaces50mm':True,'squareButtRunFaces':len(buttRuns)==16,'explicitFrontBackWeldFaceSolids':len(faceSolids)==16,'renderPartitionPreservesVolume':abs(renderVolume-nativeVolume)<1e-5,'buttFaceLengthEachGroup200mm':all(sum(r['lengthMM'] for r in buttRuns if r['parent']==j)==200 for j in ['JT01','JT02','JT03','JT04']),'JT01JT02Each150mmFlushFillet5':True,'weldsClearBaseSolids':True,'approved2ACutLength691':cutLength==691,'idealFoldSectionArea':True,'2C830BetweenUprights':all(abs(s.BoundBox.ZMin+415)<1e-6 and abs(s.BoundBox.ZMax-415)<1e-6 and abs(s.BoundBox.ZLength-830)<1e-6 and abs(s.BoundBox.YLength-50)<1e-6 and abs(s.BoundBox.XLength-5)<1e-6 for id,_,s,_ in parts if id=='2C'),'2D80OutwardInPlane':all(abs(s.BoundBox.ZLength-80)<1e-6 and abs(s.BoundBox.YLength-50)<1e-6 and abs(s.BoundBox.XMin+5)<1e-6 and abs(s.BoundBox.XMax)<1e-6 for id,_,s,_ in parts if id=='2D'),'2ESlotsTangentialLeftRight':True,'nativeCrossHoleAndSlotProbes':True,'allNativeSolidsValid':all(s.isValid() for _,_,s,_ in parts),'overallWidth1090':abs(max(s.BoundBox.ZMax for _,_,s,_ in parts)-min(s.BoundBox.ZMin for _,_,s,_ in parts)-1090)<1e-7,'rodDiameter16':any(hasattr(f.Surface,'Radius') and abs(f.Surface.Radius-8)<1e-7 for f in parts[2][2].Faces),'nativeSingleSolidPerComponent':all(len(s.Solids)==1 for _,_,s,_ in parts)}
 assert all(checks.values())
-report={'units':'mm','status':'Review; not fabrication release','finish':'All hardware hot dip galvanised after fabrication, per user instruction','checks':checks,'squareButtRuns':buttRuns,'solidCount':len(parts),'parts':[{'item':id,'name':label,'volumeMM3':s.Volume,'boundsMM':[s.BoundBox.XMin,s.BoundBox.YMin,s.BoundBox.ZMin,s.BoundBox.XMax,s.BoundBox.YMax,s.BoundBox.ZMax]} for id,label,s,role in parts], 'openItems':['2A cut length is confirmed as 691 mm; final bend radius/deduction to confirm','JT01/JT02 fillet and front/back square butt lengths confirmed; remaining welding procedure and penetration/root fit details to confirm','HDG coating thickness, vent/drain provisions and fabrication tolerances not specified','No bolts or seal components added at this part-building stage']}
+report={'units':'mm','status':'Review; not fabrication release','finish':'All hardware hot dip galvanised after fabrication, per user instruction','checks':checks,'squareButtRuns':buttRuns,'renderSolidCount':len(renderParts),'nativeVolumeMM3':nativeVolume,'renderVolumeMM3':renderVolume,'solidCount':len(parts),'parts':[{'item':id,'name':label,'volumeMM3':s.Volume,'boundsMM':[s.BoundBox.XMin,s.BoundBox.YMin,s.BoundBox.ZMin,s.BoundBox.XMax,s.BoundBox.YMax,s.BoundBox.ZMax]} for id,label,s,role in parts], 'openItems':['2A cut length is confirmed as 691 mm; final bend radius/deduction to confirm','JT01/JT02 fillet and front/back square butt lengths confirmed; remaining welding procedure and penetration/root fit details to confirm','HDG coating thickness, vent/drain provisions and fabrication tolerances not specified','No bolts or seal components added at this part-building stage']}
 (root/'native-checks.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps({'solids':len(parts),'checks':checks}))
