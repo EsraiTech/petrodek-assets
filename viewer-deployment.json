@@ -3,10 +3,10 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "00e5f581f18708a72aab6048c7d19170c1ccc979",
-  "deployment_id": "appgdep_6b12d27c90a8819185a4fdeb082e4462",
+  "source_commit": "b4eae8748cfe40c2c817136de5ed6a5c8413965c",
+  "deployment_id": "appgdep_6b12dab32ebc8191a0515f183c0d1ba0",
   "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site.",
   "octacore_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/",
-  "octacore_asset_commit": "d6d818a3cd6d76a9d67651606b230024fa48b494",
-  "verification": "Revision 06 private deployment succeeded. All 16 front/back weld-face visibility raycasts pass. GLB retains 16 named faces, including 8 back faces; 33 closed meshes. Top and centre groups each have two 50 mm square-butt runs per face."
+  "octacore_asset_commit": "18028865a9c3a723e1830c7c84f932497d2269ef",
+  "verification": "Revision 07 private deployment succeeded. Four continuous 50 mm rod fillets visible from their respective front/back faces and retained in GLB. Centred rod gives 5.5 mm projection each face. Existing 16 square-butt face checks and 33-mesh topology checks pass."
 }
