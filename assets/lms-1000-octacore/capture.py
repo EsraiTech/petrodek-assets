@@ -31,6 +31,7 @@ with sync_playwright() as p:
 
  for view,name in [('iso','LMS-1000-Item-2-Hold-Down'),('front','Item-2-Elevation'),('side','Item-2-End-View-AA'),('angle','Item-2-Top-Joint'),('bottom','Item-2-Rod-Joint')]:
   page.evaluate('(v)=>section.view(v)',view);page.wait_for_timeout(100);page.locator('#viewer').screenshot(path=str(root/(name+'.png')))
+  if view=='iso':page.locator('#viewer').screenshot(path=str(root/'Item-2-Part-Names-Rev02.png'))
  page.evaluate("section.view('iso');section.labels.setMode('joints');section.render()");page.locator('#viewer').screenshot(path=str(root/'Item-2-Joint-Names.png'))
  page.evaluate("section.labels.setMode('interfaces');section.render()");page.locator('#viewer').screenshot(path=str(root/'Item-2-Future-Interfaces.png'))
  page.evaluate("section.labels.setMode('off');section.render()")

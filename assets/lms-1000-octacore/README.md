@@ -1,8 +1,8 @@
 # Petrodek LMS-1000 Octacore — Item 2 Hold Down Bar
 
-![Hold Down Bar review render](LMS-1000-Item-2-Hold-Down.png)
+![Hold Down Bar with part names](Item-2-Part-Names-Rev02.png)
 
-[Interactive Three.js model](index.html) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Future Interfaces](Item-2-Future-Interfaces.png) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [Rod Joint](Item-2-Rod-Joint.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
+[Part Names — Rev02](Item-2-Part-Names-Rev02.png) · [Interactive Three.js model](index.html) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Future Interfaces](Item-2-Future-Interfaces.png) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [Rod Joint](Item-2-Rod-Joint.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
 
 First part-building step for **Petrodek LMS-1000 Octacore Liquid Mounted Foam Seal**. Only Item 2 is built; the foam, casing, barriers and secondary seal will be added in later steps. The existing shell, double-deck and inward angle retain their geometry and can be shown as mounting context. The complete 1,090 mm assembly is not cropped to the 825 mm deck excerpt.
 
