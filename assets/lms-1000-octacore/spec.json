@@ -16,7 +16,7 @@
   ],
   "crossHoles": 12,
   "weldLegCallout": 5,
-  "currentStatus": "Confirmed 2A cut length 691 mm; 2C between uprights and 2D outward extensions govern over AEL errors",
+  "currentStatus": "User-corrected design: 2A upper returns removed, body and rod positions retained",
   "structure": "Existing DDFR shell, decks and inward rim angle retained; context only",
   "excluded": [
     "Foam core",
@@ -26,7 +26,7 @@
     "Unspecified fasteners"
   ],
   "reviewItems": [
-    "2A bend radius and final formed bend deduction; 691 cut length confirmed",
+    "2A blank planning after upper return removal: earlier blank 691 mm, retained straight body 621 mm",
     "Centre-line butt-weld details",
     "2F corner details and welding procedure/root fit/penetration; top and centre square butt types and face lengths confirmed",
     "Galvanising allowance and tolerances",
@@ -39,10 +39,15 @@
       50,
       5
     ],
-    "cutLength": 691,
-    "retainedOutsideTopReturn": 75,
-    "idealFoldVerticalExtent": 621,
-    "formedStatus": "Ideal area-equivalent sharp fold; finite bend radius and deduction not yet specified"
+    "historicalSourceBlankLength": 691,
+    "retainedBodyHeight": 621,
+    "upperReturnRemoved": true,
+    "upperSlotsRemoved": true,
+    "xBounds": [
+      -5,
+      0
+    ],
+    "planningStatus": "Earlier 691 mm blank input retained in history; new straight-part blank planning must match the retained 621 mm body. Upright and rod poses retained."
   },
   "2C": {
     "quantity": 1,

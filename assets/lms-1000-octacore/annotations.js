@@ -2,7 +2,7 @@
 export const PART_LABELS=[
  {id:'2E',name:'MS Flat · 75 × 6 × 1090',point:[.02,.136,0],side:'right',row:.12},
  {id:'2F',name:'MS Flat Gussets · 50 × 5 × 50',point:[-.005,.10,-.49],side:'left',row:.22},
- {id:'2A',name:'MS Flats · 50 × 5 · 691 Cut',point:[-.005,-.08,.44],side:'right',row:.40},
+ {id:'2A',name:'MS Uprights · 50 × 5',point:[-.005,-.08,.44],side:'right',row:.40},
  {id:'2C',name:'MS Flat · 50 × 5 × 830',point:[-.005,-.30,0],side:'left',row:.60},
  {id:'2D',name:'Outward Flats · 50 × 5 × 80 (2)',point:[-.005,-.30,-.51],side:'left',row:.47},
  {id:'2B',name:'Round Bar · Ø16 × 1050',point:[-.0025,-.499,0],side:'right',row:.81},
@@ -19,7 +19,7 @@ export const JOINTS=[
  {id:'JT09',name:'2F.3 · Inner Gusset',point:[-.005,.105,0.415],side:'right',row:.39,parts:'2F.3 / 2A.2 / 2E',parent:'JT02',type:'Square butt weld',status:'Confirmed: 50 mm top-to-bottom on FRONT and 50 mm on BACK. Two gusset seams give 100 mm front plus 100 mm back in JT02. Flush square butt; no fillet bead or assumed penetration.'},
  {id:'JT10',name:'2F.4 · Outer Gusset',point:[-.005,.105,0.465],side:'right',row:.27,parts:'2F.4 / 2A.2 / 2E',parent:'JT02',type:'Square butt weld',status:'Confirmed: 50 mm top-to-bottom on FRONT and 50 mm on BACK. Two gusset seams give 100 mm front plus 100 mm back in JT02. Flush square butt; no fillet bead or assumed penetration.'},
 ];
-for(let i=0;i<5;i++)JOINTS.push({id:'JT'+String(11+i).padStart(2,'0'),name:'Top Mounting Station '+(i+1),point:[.050,.130,-.44+.22*i],parts:'2E / rim-angle mounting stack'+((i===0||i===4)?' / 2A flange':''),type:'Future bolted interface',status:'Hardware and fabric stack not installed; mounting detail to confirm'});
+for(let i=0;i<5;i++)JOINTS.push({id:'JT'+String(11+i).padStart(2,'0'),name:'Top Mounting Station '+(i+1),point:[.050,.130,-.44+.22*i],parts:'2E / rim-angle mounting stack'+((i===0||i===4)?'':''),type:'Future bolted interface',status:'Hardware and fabric stack not installed; mounting detail to confirm'});
 for(let i=0;i<5;i++)JOINTS.push({id:'JT'+String(16+i).padStart(2,'0'),name:'Centre-Flat Attachment Station '+(i+1),point:[0,-.30,-.44+.22*i],parts:'2C / future seal attachment'+((i===0||i===4)?' / 2A':''),type:'Future bolted interface',status:'Hardware and fabric layers not installed; detail to confirm'});
 JOINTS.push(
  {id:'JT21',name:'2A.1–2D.1 · Outward Flat',point:[-.005,-.30,-.465],side:'left',row:.71,parts:'2A.1 / 2D.1',parent:'JT03',type:'Square butt weld',status:'Confirmed centre-location pair: 2D–2A and 2A–2C, each 50 mm front and 50 mm back. Total 100 mm front + 100 mm back at this location. Explicit flush weld faces on both sides.'},

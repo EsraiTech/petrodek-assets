@@ -1,8 +1,8 @@
 # Petrodek LMS-1000 Octacore — Item 2 Hold Down Bar
 
-![Current user-corrected assembly with part names](Item-2-Part-Names-Rev07.png)
+![Current user-corrected assembly with part names](Item-2-Part-Names-Rev08.png)
 
-[Part Names — Rev07](Item-2-Part-Names-Rev07.png) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Interactive Three.js Model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [JT01 Weld](JT01-Flush-Fillet-150.png) · [JT02 Weld](JT02-Flush-Fillet-150.png) · [JT01 Butt Welds — Front](JT01-Square-Butt-front.png) · [Back](JT01-Square-Butt-back.png) · [Centre Welds — Front](JT03-Square-Butt-front.png) · [Back](JT03-Square-Butt-back.png) · [Rod Joint](Item-2-Rod-Joint.png) · [JT05 Fillets](JT05-Rod-Fillets.png) · [Front](JT05-Rod-Fillet-front.png) · [Back](JT05-Rod-Fillet-back.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD Assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
+[Part Names — Rev08](Item-2-Part-Names-Rev08.png) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Interactive Three.js Model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [JT01 Weld](JT01-Flush-Fillet-150.png) · [JT02 Weld](JT02-Flush-Fillet-150.png) · [JT01 Butt Welds — Front](JT01-Square-Butt-front.png) · [Back](JT01-Square-Butt-back.png) · [Centre Welds — Front](JT03-Square-Butt-front.png) · [Back](JT03-Square-Butt-back.png) · [Rod Joint](Item-2-Rod-Joint.png) · [JT05 Fillets](JT05-Rod-Fillets.png) · [Front](JT05-Rod-Fillet-front.png) · [Back](JT05-Rod-Fillet-back.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD Assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
 
 ## Governing design — user correction, 4 December 2026
 
@@ -16,7 +16,7 @@ All fabricated hardware is **hot dip galvanised after fabrication**, per the use
 
 | Drawing ID | Qty | Description | Stock dimensions, mm |
 | --- | --- | --- | --- |
-| 2A | 2 | Bent upright flats | **50 × 5 × 691 cut length** |
+| 2A | 2 | Straight upright bodies; upper slotted returns removed | 50 × 5 section; 621 mm retained body height |
 | 2B | 1 | Lower round bar | Ø16 × 1,050 |
 | 2C | 1 | Centre flat **between** the two 2A flats | **50 × 5 × 830** |
 | 2D | 2 | Outward flange flats, **in the same line** as 2C | **50 × 5 × 80** |
@@ -29,24 +29,17 @@ All fabricated hardware is **hot dip galvanised after fabrication**, per the use
 
 The 2A centre spacing remains 880 mm, giving 830 mm between their inside edges. 2C terminates at those edges. Each 2D starts at an outside upright edge and extends 80 mm outward. The five pieces share the same radial plane, 5 mm thickness and 50 mm vertical width. There are no stacked square plates.
 
-The centre row retains the three Ø12 mm holes in 2C and two holes through the 2A uprights at 220 mm pitch. No hole is invented in either 2D outward extension. 2E has five 12 × 40 mm overall capsule slots at 220 mm pitch. Their long axes are now tangential, running left to right along the flat, rotated 90° from the original model. The 2A return slots retain their earlier radial orientation. The lower rod remains Ø16 × 1,050 mm. These unchanged details follow the earlier reference/model and remain subject to later user corrections.
+The centre row retains the three Ø12 mm holes in 2C and two holes through the 2A uprights at 220 mm pitch. No hole is invented in either 2D outward extension. 2E has five 12 × 40 mm overall capsule slots at 220 mm pitch. Their long axes are now tangential, running left to right along the flat, rotated 90° from the original model. Only 2E has upper mounting slots; the two 2A slotted returns have been removed. The lower rod remains Ø16 × 1,050 mm. These unchanged details follow the earlier reference/model and remain subject to later user corrections.
 
-## 2A cut length and formed review shape
+## 2A upper-return removal — current revision
 
-**691 mm is the confirmed cut length**, not an unresolved drawing error. Each native 2A component carries a `CutLength` property of 691 mm.
+The two slotted horizontal return flanges beneath 2E are removed by user instruction. 2A now consists of two straight 50 × 5 mm upright bodies. **Current upright and rod positions are retained:** body top local Y = 0, body bottom reference −621 mm, rod centre −629 mm. 2E and its five left-to-right slots retain their approved geometry and location.
 
-The earlier 713 mm formed-height assumption is superseded. The model retains a 75 mm outside top return and 5 mm stock thickness. Until a finite bend radius/deduction is supplied, it uses an ideal sharp-fold, material-area-equivalent profile:
+The earlier **691 mm blank length** is retained as a historical source input, not presented as the finished length of the return-free body. The prior ideal formed model used a 75 mm outside return and 5 mm thickness, giving 621 mm body height. Removing its horizontal projection removes the equivalent of 70 mm of strip development. This revision does not silently extend the uprights or lower the rod to create a new 691 mm straight part. Blank planning for a newly fabricated return-free upright must be reconciled with the retained body geometry before fabrication.
 
-```
-vertical extent = 691 − 75 + 5 = 621 mm
-profile area = 691 × 5 = 3,455 mm² before holes
-```
+Native 2A metadata records `SourceBlankLength = 691`, `RetainedBodyHeight = 621` and `UpperReturnRemoved = true`. Its actual radial bounds are X = −5 to 0 mm at all heights, with no horizontal projection or top slot. The existing Ø12 centre-row holes remain.
 
-This reconciles the model with the confirmed blank without stretching the stock. It is an explicit review construction, not a final press-brake bend calculation. Final formed height depends on the bend radius and bend allowance. Those remain to be set; the blank length itself remains 691 mm.
-
-Local Y = 0 is the top of the bent 2A flange / underside of 2E. The flange extends down 5 mm, and 2E extends up 6 mm. The rod touches the upright ends, with centre at local Y = −629 mm and bottom at −637 mm. Including the top flat, the current idealised assembly height is 643 mm. These values derive from the ideal fold and are not independent fabrication dimensions.
-
-The cross-hole row remains at local Y = −430 mm. Its distance to the rod centre is now 199 mm; the old AEL-derived 275 mm value is not imposed. The lower rod and its connection representations move with the shortened upright ends.
+Local Y = 0 remains the underside of 2E. The top flat extends up 6 mm, and the rod bottom remains at −637 mm, giving the same 643 mm assembly height. The cross-hole row remains at −430 mm, 199 mm above the rod centre. These pose references are separate from the earlier blank input.
 
 ## Coordinates, mounting and construction
 
@@ -54,7 +47,7 @@ Native CAD uses mm. Browser/GLB geometry uses metres, converted once. +Y is up, 
 
 The first 2A upright is at Z = −440 mm and the second at +440 mm. Their inside edges are −415/+415 mm; outside edges are −465/+465 mm. 2C spans −415 to +415 mm. The 2D extensions span −545 to −465 mm and +465 to +545 mm. Their radial extent is X = −5 to 0 mm, matching the upright stock plane.
 
-The context preview seats the underside of the bent 2A flange on the rim-angle top, +125 mm above the upper deck. Thus local Y = 0 is at +130 mm in the viewer. The complete bolt/fabric stack is reserved for later assembly. The context is not rescaled to reproduce a different tank flotation level.
+The context preview retains local Y = 0 at +130 mm above the upper deck, following the previously accepted assembly pose. Removal of the returns does not reposition 2E, the upright bodies or the rod. The complete bolt/fabric stack is reserved for later assembly. The context is not rescaled to reproduce a different tank flotation level.
 
 ### Confirmed JT01/JT02 top connections
 
@@ -98,7 +91,7 @@ For presentation, the mesh compiler partitions a narrow 2 mm-wide, 0.1 mm-deep s
 
 Use **Welds · Front** and **Welds · Back** after selecting either top or centre group. Ray tests shoot toward every seam from its specified side and require the explicit weld-face mesh to be the first surface hit. This checks rear visibility directly. Both sides are also captured in fixed views, and the exported GLB is checked for all 16 named face regions. The four rod fillet meshes are checked separately.
 
-The 2E slots move with the corrected deckward plate shift, to X = 50 mm centreline, retaining their left-to-right orientation, size and pitch. The radial 2A slots still overlap them at the two end mounting stations.
+The 2E slots move with the corrected deckward plate shift, to X = 50 mm centreline, retaining their left-to-right orientation, size and pitch. The former radial slots on the 2A returns are removed.
 
 ### JT05/JT06 — centred rod and continuous front/back fillets
 
@@ -138,7 +131,7 @@ The future interfaces identify locations for later hardware/fabric; they are not
 
 ## Verification and reproduction
 
-The native script builds **17 native closed solids**: 11 stock pieces and six top/rod fillet representations; the render compiler emits **33 closed meshes**, including 16 explicit flush weld-face regions. Checks verify the 691 mm blank basis, 830 mm centre flat, two 80 mm outward flats, their 50 × 5 mm sections and common plane, 1,090 mm overall width, Ø16 mm rod and real through apertures. Additional native checks confirm slot orientation, the corrected 5 mm deckward plate shift, all gusset tops meeting the plate underside, each top fillet’s 150 mm length and 5 mm legs, zero volumetric intersection between those fillets and the parent stock, and 16 square-butt face-run records at eight mating edge faces, each 50 × 5 mm. The visual partition is checked for unchanged total volume.
+The native script builds **17 native closed solids**: 11 stock pieces and six top/rod fillet representations; the render compiler emits **33 closed meshes**, including 16 explicit flush weld-face regions. Checks verify the earlier blank reference, removal of the upper returns, retained 621 mm body height, 830 mm centre flat, two 80 mm outward flats, their 50 × 5 mm sections and common plane, 1,090 mm overall width, Ø16 mm rod and real through apertures. Additional native checks confirm slot orientation, the corrected 5 mm deckward plate shift, all gusset tops meeting the plate underside, each top fillet’s 150 mm length and 5 mm legs, zero volumetric intersection between those fillets and the parent stock, and 16 square-butt face-run records at eight mating edge faces, each 50 × 5 mm. The visual partition is checked for unchanged total volume.
 
 Browser/export checks verify counts, unit scale, six labelled part references, 22 scoped joint IDs and labelled PNG generation. The exported GLB is reopened and all 33 emitted meshes are checked for positive volume, no degenerates and no open/non-manifold edges. Five fixed views, four orbit views, clay and normal diagnostics, and a context view are captured in Chromium using Three.js r170 WebGL.
 
@@ -151,4 +144,4 @@ python -m http.server 3000 --bind 0.0.0.0
 # Interactive route: /assets/lms-1000-octacore/
 ```
 
-Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev07** and this user-corrected schedule.
+Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev08** and this user-corrected schedule.

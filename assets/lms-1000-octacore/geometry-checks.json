@@ -1,12 +1,12 @@
 {
   "parts": [
     {
-      "name": "2A.1 \u2014 Bent upright / 50 x 5 x 691 cut MS flat",
+      "name": "2A.1 \u2014 Upright / 50 x 5 MS flat / upper return removed",
       "bounds": [
         -0.004999999888241291,
         -0.4909999918937683,
         -0.4650000035762787,
-        0.07000000029802322,
+        0,
         0.13,
         -0.41499999165534973
       ],
@@ -15,15 +15,15 @@
         1,
         1
       ],
-      "triangles": 1168
+      "triangles": 632
     },
     {
-      "name": "2A.2 \u2014 Bent upright / 50 x 5 x 691 cut MS flat",
+      "name": "2A.2 \u2014 Upright / 50 x 5 MS flat / upper return removed",
       "bounds": [
         -0.004999999888241291,
         -0.4909999918937683,
         0.41499999165534973,
-        0.07000000029802322,
+        0,
         0.13,
         0.4650000035762787
       ],
@@ -32,7 +32,7 @@
         1,
         1
       ],
-      "triangles": 1168
+      "triangles": 632
     },
     {
       "name": "2B \u2014 Lower round bar / diameter 16 x 1050",
@@ -582,7 +582,7 @@
   },
   "render": {
     "calls": 33,
-    "triangles": 7744
+    "triangles": 6672
   },
   "squareButtFaceChecks": {
     "runs": 16,
@@ -742,22 +742,22 @@
   },
   "glb": {
     "rodFilletCount": 4,
-    "bytes": 601004,
+    "bytes": 523800,
     "meshCount": 33,
     "weldFaceCount": 16,
     "backWeldFaceCount": 8
   },
   "topology": [
     {
-      "name": "2A.1 \u2014 Bent upright / 50 x 5 x 691 cut MS flat",
-      "signedVolume": 0.00016989952683659276,
+      "name": "2A.1 \u2014 Upright / 50 x 5 MS flat / upper return removed",
+      "signedVolume": 0.00015464477856727833,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
-      "name": "2A.2 \u2014 Bent upright / 50 x 5 x 691 cut MS flat",
-      "signedVolume": 0.00016989952683659295,
+      "name": "2A.2 \u2014 Upright / 50 x 5 MS flat / upper return removed",
+      "signedVolume": 0.00015464477856727847,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0

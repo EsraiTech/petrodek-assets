@@ -9,11 +9,11 @@ LMS-1000-JT07,JT07,2F.1 · Outer Gusset,2F.1 / 2A.1 / 2E,Square butt weld,Confir
 LMS-1000-JT08,JT08,2F.2 · Inner Gusset,2F.2 / 2A.1 / 2E,Square butt weld,Confirmed: 50 mm top-to-bottom on FRONT and 50 mm on BACK. Two gusset seams give 100 mm front plus 100 mm back in JT01. Flush square butt; no fillet bead or assumed penetration.
 LMS-1000-JT09,JT09,2F.3 · Inner Gusset,2F.3 / 2A.2 / 2E,Square butt weld,Confirmed: 50 mm top-to-bottom on FRONT and 50 mm on BACK. Two gusset seams give 100 mm front plus 100 mm back in JT02. Flush square butt; no fillet bead or assumed penetration.
 LMS-1000-JT10,JT10,2F.4 · Outer Gusset,2F.4 / 2A.2 / 2E,Square butt weld,Confirmed: 50 mm top-to-bottom on FRONT and 50 mm on BACK. Two gusset seams give 100 mm front plus 100 mm back in JT02. Flush square butt; no fillet bead or assumed penetration.
-LMS-1000-JT11,JT11,Top Mounting Station 1,2E / rim-angle mounting stack / 2A flange,Future bolted interface,Hardware and fabric stack not installed; mounting detail to confirm
+LMS-1000-JT11,JT11,Top Mounting Station 1,2E / rim-angle mounting stack,Future bolted interface,Hardware and fabric stack not installed; mounting detail to confirm
 LMS-1000-JT12,JT12,Top Mounting Station 2,2E / rim-angle mounting stack,Future bolted interface,Hardware and fabric stack not installed; mounting detail to confirm
 LMS-1000-JT13,JT13,Top Mounting Station 3,2E / rim-angle mounting stack,Future bolted interface,Hardware and fabric stack not installed; mounting detail to confirm
 LMS-1000-JT14,JT14,Top Mounting Station 4,2E / rim-angle mounting stack,Future bolted interface,Hardware and fabric stack not installed; mounting detail to confirm
-LMS-1000-JT15,JT15,Top Mounting Station 5,2E / rim-angle mounting stack / 2A flange,Future bolted interface,Hardware and fabric stack not installed; mounting detail to confirm
+LMS-1000-JT15,JT15,Top Mounting Station 5,2E / rim-angle mounting stack,Future bolted interface,Hardware and fabric stack not installed; mounting detail to confirm
 LMS-1000-JT16,JT16,Centre-Flat Attachment Station 1,2C / future seal attachment / 2A,Future bolted interface,Hardware and fabric layers not installed; detail to confirm
 LMS-1000-JT17,JT17,Centre-Flat Attachment Station 2,2C / future seal attachment,Future bolted interface,Hardware and fabric layers not installed; detail to confirm
 LMS-1000-JT18,JT18,Centre-Flat Attachment Station 3,2C / future seal attachment,Future bolted interface,Hardware and fabric layers not installed; detail to confirm

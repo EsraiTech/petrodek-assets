@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {annotationLayer,JOINTS} from './annotations.js?v=07';
-import {HOLD_DOWN_SOLIDS,SQUARE_BUTT_RUNS,ROD_WELD_RUNS} from './hold-down-solids.js?v=07';
+import {annotationLayer,JOINTS} from './annotations.js?v=08';
+import {HOLD_DOWN_SOLIDS,SQUARE_BUTT_RUNS,ROD_WELD_RUNS} from './hold-down-solids.js?v=08';
 import {OrbitControls} from '../ddfr-rim-section/vendor/OrbitControls.js';
 import {GLTFExporter} from '../ddfr-rim-section/vendor/GLTFExporter.js';
 
@@ -35,7 +35,7 @@ const zinc=new THREE.MeshStandardMaterial({color:'#a5afb5',metalness:.82,roughne
 const weldFaceFinish=new THREE.MeshStandardMaterial({name:'Galvanised flush square butt weld face',color:'#82949e',metalness:.82,roughness:.56});
 assembly.userData.squareButtRuns=SQUARE_BUTT_RUNS;assembly.userData.rodFilletRuns=ROD_WELD_RUNS;assembly.userData.topWelds={legMM:5,runEachMM:150,plateShiftDeckwardMM:5};
 for(const p of HOLD_DOWN_SOLIDS){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p.positions,3));g.setIndex(p.indices);const flat=g.toNonIndexed();flat.computeVertexNormals();g.dispose();const m=new THREE.Mesh(flat,(p.weldRun||p.rodRun)?weldFaceFinish:zinc);m.name=p.name;m.userData={item:p.item,role:p.role,weldRun:p.weldRun,rodRun:p.rodRun,finish:'MS / hot dip galvanised after fabrication'};m.castShadow=true;m.receiveShadow=true;assembly.add(m);}
-// Preview seat: 2A flange underside rests on the approved angle top.
+// Retained assembly datum after removal of 2A upper returns.
 assembly.position.y=spec.angleTop+.005;
 for(const p of contextParts)p.visible=false;
 function context(show){for(const p of contextParts)p.visible=show;view(show?'context':'iso');}

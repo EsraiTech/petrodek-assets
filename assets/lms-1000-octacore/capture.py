@@ -51,7 +51,7 @@ with sync_playwright() as p:
 
  for view,name in [('iso','LMS-1000-Item-2-Hold-Down'),('front','Item-2-Elevation'),('side','Item-2-End-View-AA'),('angle','Item-2-Top-Joint'),('bottom','Item-2-Rod-Joint')]:
   page.evaluate('(v)=>section.view(v)',view);page.wait_for_timeout(100);page.locator('#viewer').screenshot(path=str(root/(name+'.png')))
-  if view=='iso':page.locator('#viewer').screenshot(path=str(root/'Item-2-Part-Names-Rev07.png'))
+  if view=='iso':page.locator('#viewer').screenshot(path=str(root/'Item-2-Part-Names-Rev08.png'))
  page.evaluate("section.view('iso');section.labels.setMode('joints');section.render()");page.locator('#viewer').screenshot(path=str(root/'Item-2-Joint-Names.png'))
  for j in ['JT01','JT02','JT03','JT04']:
   page.evaluate('(id)=>section.inspectJoint(id)',j)

@@ -83,7 +83,7 @@
     "id": "LMS-1000-JT11",
     "reference": "JT11",
     "name": "Top Mounting Station 1",
-    "parts": "2E / rim-angle mounting stack / 2A flange",
+    "parts": "2E / rim-angle mounting stack",
     "type": "Future bolted interface",
     "status": "Hardware and fabric stack not installed; mounting detail to confirm"
   },
@@ -115,7 +115,7 @@
     "id": "LMS-1000-JT15",
     "reference": "JT15",
     "name": "Top Mounting Station 5",
-    "parts": "2E / rim-angle mounting stack / 2A flange",
+    "parts": "2E / rim-angle mounting stack",
     "type": "Future bolted interface",
     "status": "Hardware and fabric stack not installed; mounting detail to confirm"
   },

@@ -3,6 +3,8 @@
   "status": "Review; not fabrication release",
   "finish": "All hardware hot dip galvanised after fabrication, per user instruction",
   "checks": {
+    "2AUpperReturnsRemoved": true,
+    "retainedBodyHeight621": true,
     "rodCentredFrontBack": true,
     "fourRodFilletRuns50mm": true,
     "rodWeldsClearParentSolids": true,
@@ -15,8 +17,8 @@
     "buttFaceLengthEachGroup200mm": true,
     "JT01JT02Each150mmFlushFillet5": true,
     "weldsClearBaseSolids": true,
-    "approved2ACutLength691": true,
-    "idealFoldSectionArea": true,
+    "historicalBlankInput691": true,
+    "straightBodySectionArea": true,
     "2C830BetweenUprights": true,
     "2D80OutwardInPlane": true,
     "2ESlotsTangentialLeftRight": true,
@@ -371,32 +373,32 @@
     }
   ],
   "renderSolidCount": 33,
-  "nativeVolumeMM3": 1304530.5078243304,
-  "renderVolumeMM3": 1304530.5078243306,
+  "nativeVolumeMM3": 1274021.4811796227,
+  "renderVolumeMM3": 1274021.4811796227,
   "solidCount": 17,
   "parts": [
     {
       "item": "2A",
-      "name": "2A.1 \u2014 Bent upright / 50 x 5 x 691 cut MS flat",
-      "volumeMM3": 169939.02664470766,
+      "name": "2A.1 \u2014 Upright / 50 x 5 MS flat / upper return removed",
+      "volumeMM3": 154684.51332235383,
       "boundsMM": [
         -5.0,
         -621.0,
         -465.0,
-        70.0,
+        0.0,
         0.0,
         -415.0
       ]
     },
     {
       "item": "2A",
-      "name": "2A.2 \u2014 Bent upright / 50 x 5 x 691 cut MS flat",
-      "volumeMM3": 169939.02664470766,
+      "name": "2A.2 \u2014 Upright / 50 x 5 MS flat / upper return removed",
+      "volumeMM3": 154684.51332235383,
       "boundsMM": [
         -5.0,
         -621.0,
         415.0,
-        70.0,
+        0.0,
         0.0,
         465.0
       ]
@@ -598,7 +600,7 @@
     }
   ],
   "openItems": [
-    "2A cut length is confirmed as 691 mm; final bend radius/deduction to confirm",
+    "691 mm is the earlier blank input; upper return removed, retained straight body 621 mm. Reconcile blank planning before fabrication.",
     "JT01/JT02 fillet and front/back square butt lengths confirmed; remaining welding procedure and penetration/root fit details to confirm",
     "HDG coating thickness, vent/drain provisions and fabrication tolerances not specified",
     "No bolts or seal components added at this part-building stage"
