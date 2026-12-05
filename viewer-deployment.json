@@ -3,11 +3,12 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "7d19da232975d6a3a4f34713e95f5f7da4ef5ae6",
-  "deployment_id": "appgdep_6b12e84bc60881919f14202bbede2571",
+  "source_commit": "b37646a7e583a1521365570d86eaf2711d9b12f8",
+  "deployment_id": "appgdep_6b13d3932c388191bdef7de1f695b325",
   "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site.",
   "octacore_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/",
-  "octacore_asset_commit": "aed641599b8d4c80923ec21e9ca5e653e5c4433e",
-  "verification": "Private deployment succeeded. Items 1 and 3 added as individual unassembled parts. Native CAD, exact dimension, manifold topology, PBR GLB and mobile control checks pass; actual Three.js captures retained. Hold Down Bar and Mekseal viewers preserved.",
-  "octacore_material_parts_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/material-parts/"
+  "octacore_asset_commit": "65019f5397d66cd2ee25d97ebe36fe58505495ed",
+  "verification": "Private deployment succeeded. Added two 650 x 40 mm bolting flats in 5 and 3 mm thickness, three 12 mm holes each at 220 mm pitch and 105 mm equal end margins. Native, mesh topology, six through-opening, GLB metadata and mobile checks pass. Previous asset routes preserved.",
+  "octacore_material_parts_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/material-parts/",
+  "octacore_bolting_flats_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/bolting-flats/"
 }
