@@ -3,7 +3,7 @@
     "id": "LMS-1000-JT23",
     "name": "Item 1 Both Edges / 2C / 3 and 5 mm Bolting Flats \u2014 station -220 mm",
     "zMM": -220,
-    "yMM": -430,
+    "yMM": -354,
     "parts": "2C + Item 1 both casing edges + 3 mm rear and 5 mm front bolting flats",
     "hardware": {
       "bolt": "M10 x 45 fully threaded hex head",
@@ -11,7 +11,7 @@
       "nut": "M10 hex nut"
     },
     "orientation": "Head +X deck/back, nut -X shell/front",
-    "stackPositiveX": "nut [-22,-14]; washer [-7,-5]; 2C [-5,0]; casing [0,2]; flat [2,5]; washer [5,7]; head [7,13.4]",
+    "stackPositiveX": "nut [-22,-14]; washer [-14,-12]; 5 mm flat [-12,-7]; return casing [-7,-5]; 2C [-5,0]; first casing [0,2]; 3 mm flat [2,5]; washer [5,7]; head [7,13.4]",
     "boltTipMM": -38,
     "projectionBeyondNutMM": 16
   },
@@ -19,7 +19,7 @@
     "id": "LMS-1000-JT24",
     "name": "Item 1 Both Edges / 2C / 3 and 5 mm Bolting Flats \u2014 station +0 mm",
     "zMM": 0,
-    "yMM": -430,
+    "yMM": -354,
     "parts": "2C + Item 1 both casing edges + 3 mm rear and 5 mm front bolting flats",
     "hardware": {
       "bolt": "M10 x 45 fully threaded hex head",
@@ -27,7 +27,7 @@
       "nut": "M10 hex nut"
     },
     "orientation": "Head +X deck/back, nut -X shell/front",
-    "stackPositiveX": "nut [-22,-14]; washer [-7,-5]; 2C [-5,0]; casing [0,2]; flat [2,5]; washer [5,7]; head [7,13.4]",
+    "stackPositiveX": "nut [-22,-14]; washer [-14,-12]; 5 mm flat [-12,-7]; return casing [-7,-5]; 2C [-5,0]; first casing [0,2]; 3 mm flat [2,5]; washer [5,7]; head [7,13.4]",
     "boltTipMM": -38,
     "projectionBeyondNutMM": 16
   },
@@ -35,7 +35,7 @@
     "id": "LMS-1000-JT25",
     "name": "Item 1 Both Edges / 2C / 3 and 5 mm Bolting Flats \u2014 station +220 mm",
     "zMM": 220,
-    "yMM": -430,
+    "yMM": -354,
     "parts": "2C + Item 1 both casing edges + 3 mm rear and 5 mm front bolting flats",
     "hardware": {
       "bolt": "M10 x 45 fully threaded hex head",
@@ -43,7 +43,7 @@
       "nut": "M10 hex nut"
     },
     "orientation": "Head +X deck/back, nut -X shell/front",
-    "stackPositiveX": "nut [-22,-14]; washer [-7,-5]; 2C [-5,0]; casing [0,2]; flat [2,5]; washer [5,7]; head [7,13.4]",
+    "stackPositiveX": "nut [-22,-14]; washer [-14,-12]; 5 mm flat [-12,-7]; return casing [-7,-5]; 2C [-5,0]; first casing [0,2]; 3 mm flat [2,5]; washer [5,7]; head [7,13.4]",
     "boltTipMM": -38,
     "projectionBeyondNutMM": 16
   }

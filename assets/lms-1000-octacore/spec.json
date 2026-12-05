@@ -8,7 +8,7 @@
   "uprightCentrePitch": 880,
   "roundBarDiameter": 16,
   "roundBarLength": 1050,
-  "crossHoleRowBelowBentFlange": 430,
+  "crossHoleRowBelowBentFlange": 354,
   "mountingPitch": 220,
   "mountingSlot": [
     12,
@@ -163,8 +163,8 @@
       50
     ],
     "localYBoundsMM": [
-      -455,
-      -405
+      -379,
+      -329
     ],
     "totalFaceRunMM": 400
   },
@@ -199,5 +199,12 @@
       465
     ],
     "geometry": "Continuous curved-root fillets following the rod surface; centred rod, existing elevation retained"
+  },
+  "confirmedVerticalDatum": {
+    "holeRowLocalYMM": -354,
+    "rodCentreLocalYMM": -629,
+    "rodLowestPointLocalYMM": -637,
+    "holeCentreToBottomMM": 283,
+    "change": "2C, 2D and aligned 2A holes moved up 76 mm; upright and lower rod lengths retained"
   }
 }

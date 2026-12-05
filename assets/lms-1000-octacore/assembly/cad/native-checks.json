@@ -1,6 +1,9 @@
 {
   "units": "mm",
   "checks": {
+    "holeCentreToBarBottom283": true,
+    "foamHeight305": true,
+    "foamBottomAtRodBottomReviewDatum": true,
     "bothCasingEdgesAt2CTop": true,
     "casingTopMatches2CTop": true,
     "casingTangentialLength3000": true,
@@ -22,20 +25,26 @@
   },
   "clashes": [],
   "centrelineDevelopedMM": 1200,
-  "casingBottomYMM": -782.0949613707744,
+  "casingBottomYMM": -639.5,
   "foamCentreMM": [
-    -165,
-    -627.0949613707744,
+    -160.52345803738757,
+    -484.5,
     0
   ],
+  "holeRowYMM": -354,
+  "barBottomYMM": -637,
+  "holeCentreToBarBottomMM": 283,
+  "foamHeightMM": 305,
+  "foamBottomYMM": -637.0,
+  "foamTopYMM": -332.0,
   "assumptions": {
     "standardM10": "17 mm AF head/nut; head 6.4 mm, nut 8 mm; coarse pitch 1.5 mm",
     "washers": "10.5 ID x 20 OD x 2 mm; one at each end",
     "routing": "Rod radius plus 1.5 mm to casing centreline; foam 1.5 mm expanded apothem for casing centreline; no local drape step",
-    "foamLocation": "X=-165 mm gives 2 mm foam-to-rod side clearance; Y solved for 1200 mm developed casing",
-    "boltingFlatTopYMM": -410,
-    "casingTopYMM": -405,
-    "rowYMM": -430
+    "foamLocation": "Foam bottom aligned with rod bottom for review comparison; X solved for 1200 mm developed casing, not a new fabrication location",
+    "boltingFlatTopYMM": -334,
+    "casingTopYMM": -329,
+    "rowYMM": -354
   },
   "jointIDs": [
     "LMS-1000-JT23",

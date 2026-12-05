@@ -55,10 +55,10 @@
       "name": "2C \u2014 Between-upright flat / 50 x 5 x 830",
       "bounds": [
         -0.004999999888241291,
-        -0.32500001311302185,
+        -0.24900000810623169,
         -0.41499999165534973,
         0,
-        -0.2750000011920929,
+        -0.19899999618530273,
         0.41499999165534973
       ],
       "scale": [
@@ -72,10 +72,10 @@
       "name": "2D.1 \u2014 Outward flange flat / 50 x 5 x 80",
       "bounds": [
         -0.004999999888241291,
-        -0.32500001311302185,
+        -0.24900000810623169,
         -0.5450000166893005,
         0,
-        -0.2750000011920929,
+        -0.19899999618530273,
         -0.4650000035762787
       ],
       "scale": [
@@ -89,10 +89,10 @@
       "name": "2D.2 \u2014 Outward flange flat / 50 x 5 x 80",
       "bounds": [
         -0.004999999888241291,
-        -0.32500001311302185,
+        -0.24900000810623169,
         0.4650000035762787,
         0,
-        -0.2750000011920929,
+        -0.19899999618530273,
         0.5450000166893005
       ],
       "scale": [
@@ -429,10 +429,10 @@
       "name": "JT03 / JT03 \u2014 Front square butt face / 50 mm",
       "bounds": [
         -0.004999999888241291,
-        -0.32500001311302185,
+        -0.24900000810623169,
         -0.41600000858306885,
         -0.004900000058114529,
-        -0.2750000011920929,
+        -0.19899999618530273,
         -0.414000004529953
       ],
       "scale": [
@@ -446,10 +446,10 @@
       "name": "JT03 / JT03 \u2014 Back square butt face / 50 mm",
       "bounds": [
         -9.999999747378752e-05,
-        -0.32500001311302185,
+        -0.24900000810623169,
         -0.41600000858306885,
         0,
-        -0.2750000011920929,
+        -0.19899999618530273,
         -0.414000004529953
       ],
       "scale": [
@@ -463,10 +463,10 @@
       "name": "JT03 / JT21 \u2014 Front square butt face / 50 mm",
       "bounds": [
         -0.004999999888241291,
-        -0.32500001311302185,
+        -0.24900000810623169,
         -0.4659999907016754,
         -0.004900000058114529,
-        -0.2750000011920929,
+        -0.19899999618530273,
         -0.46399998664855957
       ],
       "scale": [
@@ -480,10 +480,10 @@
       "name": "JT03 / JT21 \u2014 Back square butt face / 50 mm",
       "bounds": [
         -9.999999747378752e-05,
-        -0.32500001311302185,
+        -0.24900000810623169,
         -0.4659999907016754,
         0,
-        -0.2750000011920929,
+        -0.19899999618530273,
         -0.46399998664855957
       ],
       "scale": [
@@ -497,10 +497,10 @@
       "name": "JT04 / JT04 \u2014 Front square butt face / 50 mm",
       "bounds": [
         -0.004999999888241291,
-        -0.32500001311302185,
+        -0.24900000810623169,
         0.414000004529953,
         -0.004900000058114529,
-        -0.2750000011920929,
+        -0.19899999618530273,
         0.41600000858306885
       ],
       "scale": [
@@ -514,10 +514,10 @@
       "name": "JT04 / JT04 \u2014 Back square butt face / 50 mm",
       "bounds": [
         -9.999999747378752e-05,
-        -0.32500001311302185,
+        -0.24900000810623169,
         0.414000004529953,
         0,
-        -0.2750000011920929,
+        -0.19899999618530273,
         0.41600000858306885
       ],
       "scale": [
@@ -531,10 +531,10 @@
       "name": "JT04 / JT22 \u2014 Front square butt face / 50 mm",
       "bounds": [
         -0.004999999888241291,
-        -0.32500001311302185,
+        -0.24900000810623169,
         0.46399998664855957,
         -0.004900000058114529,
-        -0.2750000011920929,
+        -0.19899999618530273,
         0.4659999907016754
       ],
       "scale": [
@@ -548,10 +548,10 @@
       "name": "JT04 / JT22 \u2014 Back square butt face / 50 mm",
       "bounds": [
         -9.999999747378752e-05,
-        -0.32500001311302185,
+        -0.24900000810623169,
         0.46399998664855957,
         0,
-        -0.2750000011920929,
+        -0.19899999618530273,
         0.4659999907016754
       ],
       "scale": [
@@ -750,14 +750,14 @@
   "topology": [
     {
       "name": "2A.1 \u2014 Upright / 50 x 5 MS flat / upper return removed",
-      "signedVolume": 0.00015464477856727833,
+      "signedVolume": 0.00015464477852337574,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "2A.2 \u2014 Upright / 50 x 5 MS flat / upper return removed",
-      "signedVolume": 0.00015464477856727847,
+      "signedVolume": 0.0001546447785233758,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
@@ -771,21 +771,21 @@
     },
     {
       "name": "2C \u2014 Between-upright flat / 50 x 5 x 830",
-      "signedVolume": 0.00020578428373646315,
+      "signedVolume": 0.00020578428360474308,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "2D.1 \u2014 Outward flange flat / 50 x 5 x 80",
-      "signedVolume": 1.999000773457452e-05,
+      "signedVolume": 1.9990007734574503e-05,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "2D.2 \u2014 Outward flange flat / 50 x 5 x 80",
-      "signedVolume": 1.9990007734574506e-05,
+      "signedVolume": 1.9990007734574547e-05,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
@@ -925,56 +925,56 @@
     },
     {
       "name": "JT03 / JT03 \u2014 Front square butt face / 50 mm",
-      "signedVolume": 1.000000566240723e-08,
+      "signedVolume": 1.0000005662406152e-08,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "JT03 / JT03 \u2014 Back square butt face / 50 mm",
-      "signedVolume": 1.000002239714888e-08,
+      "signedVolume": 1.0000022397148251e-08,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "JT03 / JT21 \u2014 Front square butt face / 50 mm",
-      "signedVolume": 1.0000005662408415e-08,
+      "signedVolume": 1.0000005662409103e-08,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "JT03 / JT21 \u2014 Back square butt face / 50 mm",
-      "signedVolume": 1.0000022397147741e-08,
+      "signedVolume": 1.0000022397147424e-08,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "JT04 / JT04 \u2014 Front square butt face / 50 mm",
-      "signedVolume": 1.0000005662406119e-08,
+      "signedVolume": 1.000000566240504e-08,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "JT04 / JT04 \u2014 Back square butt face / 50 mm",
-      "signedVolume": 1.0000022397149091e-08,
+      "signedVolume": 1.0000022397148251e-08,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "JT04 / JT22 \u2014 Front square butt face / 50 mm",
-      "signedVolume": 1.0000005662412227e-08,
+      "signedVolume": 1.0000005662412544e-08,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "JT04 / JT22 \u2014 Back square butt face / 50 mm",
-      "signedVolume": 1.0000022397147106e-08,
+      "signedVolume": 1.0000022397147424e-08,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0

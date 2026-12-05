@@ -1,8 +1,8 @@
 # Petrodek LMS-1000 Octacore — Item 2 Hold Down Bar
 
-![Current user-corrected assembly with part names](Item-2-Part-Names-Rev08.png)
+![Current user-corrected assembly with part names](Item-2-Part-Names-Rev09.png)
 
-[Part Names — Rev08](Item-2-Part-Names-Rev08.png) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Interactive Three.js Model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [JT01 Weld](JT01-Flush-Fillet-150.png) · [JT02 Weld](JT02-Flush-Fillet-150.png) · [JT01 Butt Welds — Front](JT01-Square-Butt-front.png) · [Back](JT01-Square-Butt-back.png) · [Centre Welds — Front](JT03-Square-Butt-front.png) · [Back](JT03-Square-Butt-back.png) · [Rod Joint](Item-2-Rod-Joint.png) · [JT05 Fillets](JT05-Rod-Fillets.png) · [Front](JT05-Rod-Fillet-front.png) · [Back](JT05-Rod-Fillet-back.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD Assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
+[Part Names — Rev09](Item-2-Part-Names-Rev09.png) · [Joint Names](Item-2-Joint-Names.png) · [Joint Register CSV](Joint-Register.csv) · [Interactive Three.js Model](index.html) · [Elevation](Item-2-Elevation.png) · [End View A–A](Item-2-End-View-AA.png) · [Top Joint](Item-2-Top-Joint.png) · [JT01 Weld](JT01-Flush-Fillet-150.png) · [JT02 Weld](JT02-Flush-Fillet-150.png) · [JT01 Butt Welds — Front](JT01-Square-Butt-front.png) · [Back](JT01-Square-Butt-back.png) · [Centre Welds — Front](JT03-Square-Butt-front.png) · [Back](JT03-Square-Butt-back.png) · [Rod Joint](Item-2-Rod-Joint.png) · [JT05 Fillets](JT05-Rod-Fillets.png) · [Front](JT05-Rod-Fillet-front.png) · [Back](JT05-Rod-Fillet-back.png) · [Existing Shell and Deck](Item-2-Shell-Deck-Context.png) · [GLB](LMS-1000-Item-2-Hold-Down.glb) · [Native FreeCAD Assembly](cad/LMS-1000-Item-2-Hold-Down.FCStd)
 
 ## Governing design — user correction, 4 December 2026
 
@@ -144,7 +144,7 @@ python -m http.server 3000 --bind 0.0.0.0
 # Interactive route: /assets/lms-1000-octacore/
 ```
 
-Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev08** and this user-corrected schedule.
+Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev09** and this user-corrected schedule.
 
 ## Bolting flats
 
@@ -153,3 +153,7 @@ Original uploaded drawings are not committed. Shared Three.js vendor code and it
 ## First assembly
 
 [Wrapped foam assembly](assembly/) with the 305 mm across-flats foam inside the 1,200 mm developed casing. Both casing edges meet the top of 2C, clamped by the rear 3 mm and front 5 mm flats on the existing three M10 × 45 bolts, two washers and a nut per bolt. Heads remain on the rear casing/flat side. Mounting joints JT23–JT25 retain their identities; the end-section view shows the wrap and lower rod.
+
+## Confirmed 283 mm vertical datum
+
+The 2C hole centreline is now 283 mm above the lowest edge of the lower Ø16 rod. The earlier geometry measured 207 mm. Keeping the upright and rod lengths, 2C/2D, their welds and aligned 2A holes move up 76 mm. Local row Y = −354 mm, centre-flat top/bottom = −329/−379 mm, and rod bottom = −637 mm. The standalone and assembled Hold Down Bar share this correction. The wrapped assembly retains the uncompressed 305 mm foam and has a dimensioned end view.

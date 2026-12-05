@@ -3,6 +3,7 @@
   "status": "Review; not fabrication release",
   "finish": "All hardware hot dip galvanised after fabrication, per user instruction",
   "checks": {
+    "holeRowToLowestRodEdge283": true,
     "2AUpperReturnsRemoved": true,
     "retainedBodyHeight621": true,
     "rodCentredFrontBack": true,
@@ -243,12 +244,12 @@
       "lengthMM": 50,
       "positionMM": [
         -5,
-        -430,
+        -354,
         -415
       ],
       "yBoundsMM": [
-        -455,
-        -405
+        -379,
+        -329
       ],
       "zMM": -415
     },
@@ -260,12 +261,12 @@
       "lengthMM": 50,
       "positionMM": [
         0,
-        -430,
+        -354,
         -415
       ],
       "yBoundsMM": [
-        -455,
-        -405
+        -379,
+        -329
       ],
       "zMM": -415
     },
@@ -277,12 +278,12 @@
       "lengthMM": 50,
       "positionMM": [
         -5,
-        -430,
+        -354,
         -465
       ],
       "yBoundsMM": [
-        -455,
-        -405
+        -379,
+        -329
       ],
       "zMM": -465
     },
@@ -294,12 +295,12 @@
       "lengthMM": 50,
       "positionMM": [
         0,
-        -430,
+        -354,
         -465
       ],
       "yBoundsMM": [
-        -455,
-        -405
+        -379,
+        -329
       ],
       "zMM": -465
     },
@@ -311,12 +312,12 @@
       "lengthMM": 50,
       "positionMM": [
         -5,
-        -430,
+        -354,
         415
       ],
       "yBoundsMM": [
-        -455,
-        -405
+        -379,
+        -329
       ],
       "zMM": 415
     },
@@ -328,12 +329,12 @@
       "lengthMM": 50,
       "positionMM": [
         0,
-        -430,
+        -354,
         415
       ],
       "yBoundsMM": [
-        -455,
-        -405
+        -379,
+        -329
       ],
       "zMM": 415
     },
@@ -345,12 +346,12 @@
       "lengthMM": 50,
       "positionMM": [
         -5,
-        -430,
+        -354,
         465
       ],
       "yBoundsMM": [
-        -455,
-        -405
+        -379,
+        -329
       ],
       "zMM": 465
     },
@@ -362,12 +363,12 @@
       "lengthMM": 50,
       "positionMM": [
         0,
-        -430,
+        -354,
         465
       ],
       "yBoundsMM": [
-        -455,
-        -405
+        -379,
+        -329
       ],
       "zMM": 465
     }
@@ -422,10 +423,10 @@
       "volumeMM3": 205803.5399670615,
       "boundsMM": [
         -5.0,
-        -455.0,
+        -379.0,
         -415.0,
         0.0,
-        -405.0,
+        -329.0,
         415.0
       ]
     },
@@ -435,10 +436,10 @@
       "volumeMM3": 19999.999999999996,
       "boundsMM": [
         -5.0,
-        -455.0,
+        -379.0,
         -545.0,
         0.0,
-        -405.0,
+        -329.0,
         -465.0
       ]
     },
@@ -448,10 +449,10 @@
       "volumeMM3": 19999.999999999996,
       "boundsMM": [
         -5.0,
-        -455.0,
+        -379.0,
         465.0,
         0.0,
-        -405.0,
+        -329.0,
         545.0
       ]
     },
