@@ -157,3 +157,7 @@ Original uploaded drawings are not committed. Shared Three.js vendor code and it
 ## Confirmed 283 mm vertical datum
 
 The 2C hole centreline is now 283 mm above the lowest edge of the lower Ø16 rod. The earlier geometry measured 207 mm. Keeping the upright and rod lengths, 2C/2D, their welds and aligned 2A holes move up 76 mm. Local row Y = −354 mm, centre-flat top/bottom = −329/−379 mm, and rod bottom = −637 mm. The standalone and assembled Hold Down Bar share this correction. The wrapped assembly retains the uncompressed 305 mm foam and has a dimensioned end view.
+
+## Hold Down Bar dimensioned sketch
+
+[Download the A3 dimensioned sketch](drawings/Item-2-Hold-Down-Bar-Dimensions.pdf) · [PNG preview](drawings/Item-2-Hold-Down-Bar-Dimensions.png). Front elevation, 2E plan and end view at 1:5, with current native CAD dimensions and 2A–2F sizes. Shows the corrected 283 mm centreline-to-lowest-edge dimension. Only Item 2 is drawn.

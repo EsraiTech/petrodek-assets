@@ -1,0 +1,21 @@
+{
+  "format": "A3 landscape",
+  "views": "Elevation, 2E plan, end",
+  "scale": "1:5 at 100% print",
+  "pages": 1,
+  "source": "hold-down-dimensions.json",
+  "holeCentreToBottomMM": 283.0,
+  "overallMM": [
+    1090,
+    643.0
+  ],
+  "partsOnly": [
+    "2A",
+    "2B",
+    "2C",
+    "2D",
+    "2E",
+    "2F"
+  ],
+  "pdfTextChecks": true
+}
