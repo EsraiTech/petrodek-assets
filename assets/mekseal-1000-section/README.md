@@ -140,3 +140,7 @@ Select **JT05 · Shoe Pivot Double Cotter Pin** for isolated inspection. Geometr
 `pending-reviews.js` is the visible review register: 14 active items in four groups, plus JT16/JT17 separately labelled as deferred by user request. The sidebar jump link opens this section and each active item can open an existing part or assembly view. The register distinguishes confirmed geometry from unresolved fits, bearing function, manufacturing values and physical validation; the historical 108 mm open JT07 pose is not treated as a current issue.
 
 Keep this list aligned with the current specifications and remove or revise an item when it is resolved. It is a design-review list, not a fabrication approval or a user-editable task tracker. Local UI checks cover item counts, group expansion, inspection controls, independent sidebar scroll and mobile overflow; no model geometry is changed by this UI update.
+
+## Rim-section fit drawing
+
+[Outer rim / inward angle / liquid-level sketch](drawings/Mekseal-1000-Outer-Rim-Section-Dimensions.pdf) records the existing rendered dimensions and the agreed 1000 mm example on separate sheets. The 159.44 mm plate-height discrepancy remains explicit. Both sheets use a 200 mm liquid reference above their own plate bottom; this is a design reference, not a currently rendered fluid surface.

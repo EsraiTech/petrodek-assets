@@ -98,7 +98,9 @@
       40
     ],
     "slotPitch": 220,
-    "radialShiftDeckward": 5
+    "radialShiftDeckward": 5,
+    "slotCentreFromOuterUnweldedEdge": 25,
+    "outerUnweldedEdgeX": 75
   },
   "JT01_JT02": {
     "weldType": "Flush fillet",

@@ -74,8 +74,10 @@ rect(35,34,218,15)
 for z in [-440,-220,0,220,440]:
  x,y=P(z,50);c.setFillColor(colors.white);c.setStrokeColor(black);c.setLineWidth(.18*mm);c.roundRect((x-4)*mm,(y-1.2)*mm,8*mm,2.4*mm,1.2*mm,stroke=1,fill=1);line(x-5,y,x+5,y,gray,.1,[1.5,1])
 vdim(34,49,267,253,'75')
+vdim(44,49,259,253,'25',blue)
+leader('Outer Unwelded Edge',220,60,245,49)
 text(144,54,'2E PLAN  (1:5) - 5 x 12 x 40 Slots, Long Axis Along Flat',2.6,bold=True)
-text(144,28,'Slot Pitch 220; End Centres 105 From Each End; Row 50 From X=0 Edge',2.5)
+text(144,28,'Slot Pitch 220; End Centres 105; Slot CL 25 From Outer Unwelded Edge',2.5)
 # End view, +Z looking toward native XY.
 E=lambda x,y:(334+x/5,112+(y+637)/5)
 for x0,x1,y0,y1 in [(-5,0,-621,0),(0,75,0,6)]:
@@ -100,7 +102,7 @@ line(x0,y0-len(rows)*rh,x0+sum(widths),y0-len(rows)*rh,gray,.12)
 text(285,29,'Material: Mild Steel. Hot Dip Galvanised After Fabrication.',2.35,'left')
 # Title block and minimal drawing notes.
 line(8,23,412,23);text(13,17,'Current Assembled Geometry - For Dimensional Review',2.6,'left',bold=True);text(13,12,'Geometry Source: Native Item 2 CAD, 283 mm Correction. Do Not Scale Drawing.',2.25,'left')
-text(406,17,'Item 2 | Hold Down Bar | Sheet 1 of 1 | Rev D01',2.5,'right',bold=True);text(406,12,'5 December 2026 | PETRODEK SYSTEMS PRIVATE LIMITED',2.25,'right')
+text(406,17,'Item 2 | Hold Down Bar | Sheet 1 of 1 | Rev D02',2.5,'right',bold=True);text(406,12,'5 December 2026 | PETRODEK SYSTEMS PRIVATE LIMITED',2.25,'right')
 c.showPage();c.save()
 # Generate a sharp, shareable preview from the actual vector PDF.
 doc=fitz.open(pdf);page=doc[0];page.get_pixmap(matrix=fitz.Matrix(1.8,1.8),alpha=False).save(r/'Item-2-Hold-Down-Bar-Dimensions.png')

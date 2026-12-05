@@ -1,0 +1,17 @@
+{
+  "pages": 2,
+  "units": "mm",
+  "currentRimHeight": 1159.4399999999998,
+  "exampleRimHeight": 1000,
+  "liquidReferenceAbovePlateBottom": 200,
+  "angleGrossLegs": [
+    50,
+    50
+  ],
+  "angleThickness": 6,
+  "angleTopProjection": 25,
+  "angleBoltCentreToFreeEdge": 25,
+  "rimPlateThickness": 10,
+  "roofProjection": "Continuation only; not a fabrication length",
+  "pdfTextChecks": true
+}
