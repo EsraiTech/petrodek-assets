@@ -1,0 +1,50 @@
+[
+  {
+    "id": "LMS-1000-JT23",
+    "name": "Item 1 / 2C / 3 mm Bolting Flat \u2014 station -220 mm",
+    "zMM": -220,
+    "yMM": -430,
+    "parts": "2C + Item 1 Seal Casing + 3 mm bolting flat",
+    "hardware": {
+      "bolt": "M10 x 45 fully threaded hex head",
+      "washers": 2,
+      "nut": "M10 hex nut"
+    },
+    "orientation": "Head +X deck/back, nut -X shell/front",
+    "stackPositiveX": "nut [-15,-7]; washer [-7,-5]; 2C [-5,0]; casing [0,2]; flat [2,5]; washer [5,7]; head [7,13.4]",
+    "boltTipMM": -38,
+    "projectionBeyondNutMM": 23
+  },
+  {
+    "id": "LMS-1000-JT24",
+    "name": "Item 1 / 2C / 3 mm Bolting Flat \u2014 station +0 mm",
+    "zMM": 0,
+    "yMM": -430,
+    "parts": "2C + Item 1 Seal Casing + 3 mm bolting flat",
+    "hardware": {
+      "bolt": "M10 x 45 fully threaded hex head",
+      "washers": 2,
+      "nut": "M10 hex nut"
+    },
+    "orientation": "Head +X deck/back, nut -X shell/front",
+    "stackPositiveX": "nut [-15,-7]; washer [-7,-5]; 2C [-5,0]; casing [0,2]; flat [2,5]; washer [5,7]; head [7,13.4]",
+    "boltTipMM": -38,
+    "projectionBeyondNutMM": 23
+  },
+  {
+    "id": "LMS-1000-JT25",
+    "name": "Item 1 / 2C / 3 mm Bolting Flat \u2014 station +220 mm",
+    "zMM": 220,
+    "yMM": -430,
+    "parts": "2C + Item 1 Seal Casing + 3 mm bolting flat",
+    "hardware": {
+      "bolt": "M10 x 45 fully threaded hex head",
+      "washers": 2,
+      "nut": "M10 hex nut"
+    },
+    "orientation": "Head +X deck/back, nut -X shell/front",
+    "stackPositiveX": "nut [-15,-7]; washer [-7,-5]; 2C [-5,0]; casing [0,2]; flat [2,5]; washer [5,7]; head [7,13.4]",
+    "boltTipMM": -38,
+    "projectionBeyondNutMM": 23
+  }
+]

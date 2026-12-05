@@ -149,3 +149,7 @@ Original uploaded drawings are not committed. Shared Three.js vendor code and it
 ## Bolting flats
 
 [Separate bolting-flat inspection asset](bolting-flats/): two 650 × 40 mm flats, 5 mm and 3 mm thick, with three Ø12 mm holes each at 220 mm pitch and equal 105 mm end margins.
+
+## First assembly
+
+[Assembled casing, 3 mm flat and Hold Down Bar](assembly/) with three M10 × 45 fully threaded bolts, two washers and a nut per bolt. Heads are on the casing/flat side, confirmed by the user. New mounting joints JT23–JT25 follow the existing register.

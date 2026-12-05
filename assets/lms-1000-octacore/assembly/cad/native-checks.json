@@ -1,0 +1,36 @@
+{
+  "units": "mm",
+  "checks": {
+    "casingTopMatches2CTop": true,
+    "casingTangentialLength3000": true,
+    "developedWidth1200": true,
+    "flatBounds3x40x650": true,
+    "casingClearHoldDown": true,
+    "casingTouches2CAtX0": true,
+    "flatTouchesCasingAtX2": true,
+    "holeRowAlignedWith2C": true,
+    "casingPunchedHoles11mm": true,
+    "casingHoleEdgeOffset25": true,
+    "threeBoltsSixWashersThreeNuts": true,
+    "boltHeadsBack": true,
+    "underHeadLength45": true,
+    "nativeSolidsValid": true,
+    "noNewSolidClashes": true
+  },
+  "clashes": [],
+  "centrelineDevelopedMM": 1200,
+  "casingBottomYMM": -1604.2731063430576,
+  "assumptions": {
+    "standardM10": "17 mm AF head/nut; head 6.4 mm, nut 8 mm; coarse pitch 1.5 mm",
+    "washers": "10.5 ID x 20 OD x 2 mm; one at each end",
+    "drape": "6 mm deckward offset; clears existing 5.5 mm rod projection; no wrapping or foam installed",
+    "boltingFlatTopYMM": -410,
+    "casingTopYMM": -405,
+    "rowYMM": -430
+  },
+  "jointIDs": [
+    "LMS-1000-JT23",
+    "LMS-1000-JT24",
+    "LMS-1000-JT25"
+  ]
+}
