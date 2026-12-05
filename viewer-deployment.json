@@ -3,13 +3,14 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "30485fed84eaaa05ac349c26dd4136565f46c7e1",
-  "deployment_id": "appgdep_6b13eb683b448191965afc045976a581",
+  "source_commit": "e3bff6de1cc836b90a7bb6029d604dc03b0f2f9e",
+  "deployment_id": "appgdep_6b13ed8117b88191bc9851704603ad92",
   "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site.",
   "octacore_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/",
-  "octacore_asset_commit": "b1531f7784a1896455e873172d0137d3a3f3d638",
-  "verification": "Private revision 03 assembly and revision 09 Hold Down Bar deployed. 2C hole row moved up 76 mm to satisfy exact 283 mm to lowest rod edge, retaining upright and rod lengths. Uncompressed foam height 305 mm. Foam bottom aligned to bar bottom for review comparison. Actual rendered mesh datum checks pass within 0.01 mm; native values exact. Parent weld/topology/export checks and assembly 52-mesh/export/mobile checks pass. Dimensioned end view added.",
+  "octacore_asset_commit": "8c3c6ea8b15d04d466aed49facb8321cb8c33945",
+  "verification": "Private deployment succeeded. Added native-CAD-driven Hold Down Bar-only A3 dimensioned sketch, PDF and PNG, with elevation, 2E plan, end view and 2A-2F schedule. 283 mm row-to-rod-bottom, 643 mm overall height and native transverse holes checked. Model geometry unchanged this update.",
   "octacore_material_parts_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/material-parts/",
   "octacore_bolting_flats_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/bolting-flats/",
-  "octacore_assembly_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/"
+  "octacore_assembly_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/",
+  "hold_down_drawing_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/drawings/Item-2-Hold-Down-Bar-Dimensions.pdf"
 }
