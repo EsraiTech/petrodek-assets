@@ -3,14 +3,15 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "e3bff6de1cc836b90a7bb6029d604dc03b0f2f9e",
-  "deployment_id": "appgdep_6b13ed8117b88191bc9851704603ad92",
+  "source_commit": "582939cb0980c5d6a6e3a2c05e2d4d731ec39b3c",
+  "deployment_id": "appgdep_6b13f0d05ef48191ba5c4e8235364734",
   "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site.",
   "octacore_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/",
-  "octacore_asset_commit": "8c3c6ea8b15d04d466aed49facb8321cb8c33945",
-  "verification": "Private deployment succeeded. Added native-CAD-driven Hold Down Bar-only A3 dimensioned sketch, PDF and PNG, with elevation, 2E plan, end view and 2A-2F schedule. 283 mm row-to-rod-bottom, 643 mm overall height and native transverse holes checked. Model geometry unchanged this update.",
+  "octacore_asset_commit": "529684ee87774ccb1c72dd540cc6bfe72058244a",
+  "verification": "Private publication succeeded. Hold Down Bar sketch D02 explicitly dimensions 2E slot centres 25 mm from outer unwelded edge, equivalent to existing 50 mm coordinate on 75 mm flat. Two-sheet rim-section PDF separates actual 1159.44 mm plate/280 mm gap from agreed 1000 mm example/200 mm nominal gap; both show 200 mm liquid reference above their plate bottom, with enlarged inward-angle fit detail. No 3D geometry changed.",
   "octacore_material_parts_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/material-parts/",
   "octacore_bolting_flats_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/bolting-flats/",
   "octacore_assembly_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/",
-  "hold_down_drawing_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/drawings/Item-2-Hold-Down-Bar-Dimensions.pdf"
+  "hold_down_drawing_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/drawings/Item-2-Hold-Down-Bar-Dimensions.pdf",
+  "rim_section_drawing_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/mekseal-1000-section/drawings/Mekseal-1000-Outer-Rim-Section-Dimensions.pdf"
 }
