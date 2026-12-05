@@ -1,8 +1,8 @@
 {
   "rows": [
     {
-      "name": "Item 1 \u2014 Seal Casing / 2 mm rubber / 1200 developed x 3000",
-      "volumeM3": 0.0071994278803168485,
+      "name": "Item 1 \u2014 Wrapped Seal Casing / 2 mm rubber / 1200 developed x 3000",
+      "volumeM3": 0.007198847932962349,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0,
@@ -16,10 +16,47 @@
         "holesDiameterMM": 11,
         "holePitchMM": 220,
         "edgeToHoleCentreMM": 25,
-        "holeMethod": "Punched",
-        "drape": "6 mm deckward offset below mounting area to clear lower rod; presentation routing, not a closure design",
+        "holeMethod": "Punched on both attachment edges",
+        "routing": "Continuous loop around foam and lower rod; straight tangent panels replace stepped drape",
+        "endFaceXBoundsMM": [
+          [
+            0,
+            2
+          ],
+          [
+            -7,
+            -5
+          ]
+        ],
         "role": "rubber",
         "kind": "rubber",
+        "basePosition": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Item 3 \u2014 Foam Block / 305 mm across flats x 3000",
+      "volumeM3": 0.23119330129736998,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "kind": "foam",
+      "metadata": {
+        "item": "3",
+        "acrossFlatsMM": 305,
+        "lengthMM": 3000,
+        "centreMM": [
+          -165,
+          -627.0949613707744,
+          0
+        ],
+        "compressed": false,
+        "material": "Orange sponge-textured foam",
+        "role": "foam",
+        "kind": "foam",
         "basePosition": [
           0,
           0,
@@ -44,6 +81,31 @@
         "holeDiameterMM": 12,
         "item": null,
         "role": "zinc",
+        "kind": "zinc",
+        "basePosition": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "Bolting Flat \u2014 650 x 40 x 5 mm / front return edge",
+      "volumeM3": 0.000128304208121682,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "kind": "zinc",
+      "metadata": {
+        "dimensionsMM": [
+          650,
+          40,
+          5
+        ],
+        "holePitchMM": 220,
+        "holeDiameterMM": 12,
+        "role": "zinc",
+        "item": null,
         "kind": "zinc",
         "basePosition": [
           0,
@@ -80,7 +142,7 @@
     },
     {
       "name": "LMS-1000-JT23 \u2014 Nut-side Washer / 10.5 ID x 20 OD x 2",
-      "volumeM3": 4.549497004023677e-07,
+      "volumeM3": 4.5494970040232504e-07,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0,
@@ -91,8 +153,8 @@
         "part": "washer",
         "side": "Nut",
         "xBoundsMM": [
-          -7,
-          -5
+          -14,
+          -12
         ],
         "item": null,
         "role": "zinc",
@@ -106,7 +168,7 @@
     },
     {
       "name": "LMS-1000-JT23 \u2014 M10 Hex Nut / shell side",
-      "volumeM3": 1.3741901007639523e-06,
+      "volumeM3": 1.3741901007639926e-06,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0,
@@ -116,8 +178,8 @@
         "finish": "Hot dip galvanised after fabrication",
         "part": "nut",
         "xBoundsMM": [
-          -15,
-          -7
+          -22,
+          -14
         ],
         "threadRepresentation": "Nominal bore, internal thread not cut",
         "item": null,
@@ -212,7 +274,7 @@
     },
     {
       "name": "LMS-1000-JT24 \u2014 Nut-side Washer / 10.5 ID x 20 OD x 2",
-      "volumeM3": 4.5494964179127134e-07,
+      "volumeM3": 4.5494964179127155e-07,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0,
@@ -223,8 +285,8 @@
         "part": "washer",
         "side": "Nut",
         "xBoundsMM": [
-          -7,
-          -5
+          -14,
+          -12
         ],
         "item": null,
         "role": "zinc",
@@ -238,7 +300,7 @@
     },
     {
       "name": "LMS-1000-JT24 \u2014 M10 Hex Nut / shell side",
-      "volumeM3": 1.3741911950030485e-06,
+      "volumeM3": 1.3741911950030676e-06,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0,
@@ -248,8 +310,8 @@
         "finish": "Hot dip galvanised after fabrication",
         "part": "nut",
         "xBoundsMM": [
-          -15,
-          -7
+          -22,
+          -14
         ],
         "threadRepresentation": "Nominal bore, internal thread not cut",
         "item": null,
@@ -344,7 +406,7 @@
     },
     {
       "name": "LMS-1000-JT25 \u2014 Nut-side Washer / 10.5 ID x 20 OD x 2",
-      "volumeM3": 4.5494970040233277e-07,
+      "volumeM3": 4.549497004023001e-07,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0,
@@ -355,8 +417,8 @@
         "part": "washer",
         "side": "Nut",
         "xBoundsMM": [
-          -7,
-          -5
+          -14,
+          -12
         ],
         "item": null,
         "role": "zinc",
@@ -370,7 +432,7 @@
     },
     {
       "name": "LMS-1000-JT25 \u2014 M10 Hex Nut / shell side",
-      "volumeM3": 1.3741901007638903e-06,
+      "volumeM3": 1.3741901007639672e-06,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0,
@@ -380,8 +442,8 @@
         "finish": "Hot dip galvanised after fabrication",
         "part": "nut",
         "xBoundsMM": [
-          -15,
-          -7
+          -22,
+          -14
         ],
         "threadRepresentation": "Nominal bore, internal thread not cut",
         "item": null,
@@ -455,12 +517,12 @@
   "washers": 6,
   "nuts": 3,
   "glb": {
-    "meshes": 50,
-    "bytes": 4666580,
+    "meshes": 52,
+    "bytes": 6233312,
     "washerMetadataCount": 6
   },
   "mobile": {
-    "fiveButtons": true,
+    "sixButtons": true,
     "noOverflow": true
   },
   "errors": []

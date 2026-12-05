@@ -152,4 +152,4 @@ Original uploaded drawings are not committed. Shared Three.js vendor code and it
 
 ## First assembly
 
-[Assembled casing, 3 mm flat and Hold Down Bar](assembly/) with three M10 × 45 fully threaded bolts, two washers and a nut per bolt. Heads are on the casing/flat side, confirmed by the user. New mounting joints JT23–JT25 follow the existing register.
+[Wrapped foam assembly](assembly/) with the 305 mm across-flats foam inside the 1,200 mm developed casing. Both casing edges meet the top of 2C, clamped by the rear 3 mm and front 5 mm flats on the existing three M10 × 45 bolts, two washers and a nut per bolt. Heads remain on the rear casing/flat side. Mounting joints JT23–JT25 retain their identities; the end-section view shows the wrap and lower rod.

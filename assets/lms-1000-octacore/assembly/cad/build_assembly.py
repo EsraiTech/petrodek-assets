@@ -18,40 +18,71 @@ for o in source.Objects:
  if hasattr(o,'Shape') and not o.Shape.isNull():
   s=o.Shape.copy();hold.append(s);add(o.Label,s,'hold',export=False)
 A.closeDocument(source.Name)
-# Neutral axis: vertical at mounting face, then a small smooth deckward drape.
-# Keep 1200 mm developed width, 2 mm normal thickness and 3000 mm tangential length.
-centre=[(1,-405),(1,-595)]
-for k in range(1,61):
- t=k/60;centre.append((1+3*(1-math.cos(math.pi*t)),-595-30*t))
-arc=sum(math.hypot(b[0]-a[0],b[1]-a[1]) for a,b in zip(centre,centre[1:]));centre.append((7,centre[-1][1]-(1200-arc)))
+# Wrapped blank: both edges meet 2C top. Fit the neutral-axis path to 1200 mm.
+# Foam sits shell-side of the rod with 2 mm radial clearance at its right flat.
+def hull(ps):
+ ps=sorted(set(ps))
+ def cross(o,a,b):return(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])
+ lo=[];hi=[]
+ for p in ps:
+  while len(lo)>1 and cross(lo[-2],lo[-1],p)<=0:lo.pop()
+  lo.append(p)
+ for p in ps[::-1]:
+  while len(hi)>1 and cross(hi[-2],hi[-1],p)<=0:hi.pop()
+  hi.append(p)
+ return lo[:-1]+hi[:-1]
+def path(cy):
+ a=154;d=a*(math.sqrt(2)-1);ps=[(-165+x,cy+y) for x,y in[(a,d),(d,a),(-d,a),(-a,d),(-a,-d),(-d,-a),(d,-a),(a,-d)]]
+ ps += [(-2.5+9.5*math.cos(2*math.pi*i/128),-629+9.5*math.sin(2*math.pi*i/128)) for i in range(128)]
+ anchor=(1.,-455.);h=hull(ps+[anchor]);j=h.index(anchor);h=h[j:]+h[:j];
+ if h[1][0]<h[-1][0]:h=[h[0]]+h[:0:-1]
+ return[(1.,-405.)]+h+[(-6.,-455.),(-6.,-405.)]
+def length(p):return sum(math.dist(a,b) for a,b in zip(p,p[1:]))
+lo,hi=-800,-600
+for _ in range(60):
+ foamY=(lo+hi)/2
+ if length(path(foamY))>1200:lo=foamY
+ else:hi=foamY
+centre=path(foamY)
 left=[];right=[]
 for i,(x,y) in enumerate(centre):
- a=centre[max(i-1,0)];b=centre[min(i+1,len(centre)-1)];dx=b[0]-a[0];dy=b[1]-a[1];l=math.hypot(dx,dy);nx=-dy/l;ny=dx/l
+ def normal(a,b):
+  dx,dy=b[0]-a[0],b[1]-a[1];L=math.hypot(dx,dy);return(-dy/L,dx/L)
+ n0=normal(centre[max(i-1,0)],centre[i]) if i else normal(centre[0],centre[1])
+ n1=normal(centre[i],centre[min(i+1,len(centre)-1)]) if i<len(centre)-1 else n0
+ div=1+n0[0]*n1[0]+n0[1]*n1[1];nx=(n0[0]+n1[0])/div;ny=(n0[1]+n1[1])/div
  left.append((x-nx,y-ny));right.append((x+nx,y+ny))
 poly=left+right[::-1];wire=Part.makePolygon([V(x,y,-1500) for x,y in poly+[poly[0]]]);casing=Part.Face(wire).extrude(V(0,0,3000))
 for z in [-220,0,220]:casing=casing.cut(Part.makeCylinder(5.5,20,V(-10,-430,z),V(1,0,0)))
-add('Item 1 — Seal Casing / 2 mm rubber / 1200 developed x 3000',casing,'rubber',{'item':'1','topYMM':-405,'developedWidthMM':1200,'lengthMM':3000,'thicknessMM':2,'holesDiameterMM':11,'holePitchMM':220,'edgeToHoleCentreMM':25,'holeMethod':'Punched','drape':'6 mm deckward offset below mounting area to clear lower rod; presentation routing, not a closure design'})
+add('Item 1 — Wrapped Seal Casing / 2 mm rubber / 1200 developed x 3000',casing,'rubber',{'item':'1','topYMM':-405,'developedWidthMM':1200,'lengthMM':3000,'thicknessMM':2,'holesDiameterMM':11,'holePitchMM':220,'edgeToHoleCentreMM':25,'holeMethod':'Punched on both attachment edges','routing':'Continuous loop around foam and lower rod; straight tangent panels replace stepped drape','endFaceXBoundsMM':[[0,2],[-7,-5]]})
+a=152.5;d=a*(math.sqrt(2)-1);vertices=[(-165+x,foamY+y) for x,y in [(a,d),(d,a),(-d,a),(-a,d),(-a,-d),(-d,-a),(d,-a),(a,-d)]]
+foam=Part.Face(Part.makePolygon([V(x,y,-1500) for x,y in vertices+[vertices[0]]])).extrude(V(0,0,3000))
+add('Item 3 — Foam Block / 305 mm across flats x 3000',foam,'foam',{'item':'3','acrossFlatsMM':305,'lengthMM':3000,'centreMM':[-165,foamY,0],'compressed':False,'material':'Orange sponge-textured foam'})
 flat=Part.makeBox(3,40,650,V(2,-450,-325))
 for z in [-220,0,220]:flat=flat.cut(Part.makeCylinder(6,10,V(0,-430,z),V(1,0,0)))
 add('Bolting Flat — 650 x 40 x 3 mm / installed',flat,'zinc',{'dimensionsMM':[650,40,3],'holePitchMM':220,'holeDiameterMM':12})
+frontFlat=Part.makeBox(5,40,650,V(-12,-450,-325))
+for z in [-220,0,220]:frontFlat=frontFlat.cut(Part.makeCylinder(6,20,V(-20,-430,z),V(1,0,0)))
+add('Bolting Flat — 650 x 40 x 5 mm / front return edge',frontFlat,'zinc',{'dimensionsMM':[650,40,5],'holePitchMM':220,'holeDiameterMM':12,'role':'Front return-edge clamp'})
 def hexsolid(x0,length,z,af=17):
  rad=af/math.sqrt(3);ps=[V(x0,-430+rad*math.cos(k*math.pi/3),z+rad*math.sin(k*math.pi/3)) for k in range(6)];return Part.Face(Part.makePolygon(ps+[ps[0]])).extrude(V(length,0,0))
 register=[]
 for i,z in enumerate([-220,0,220],23):
  jt=f'LMS-1000-JT{i:02}';meta={'joint':jt,'finish':'Hot dip galvanised after fabrication'}
  # Two washers total: one under head and one under nut. Back = +X.
- for side,x0 in [('Head',5),('Nut',-7)]:
+ for side,x0 in [('Head',5),('Nut',-14)]:
   washer=Part.makeCylinder(10,2,V(x0,-430,z),V(1,0,0)).cut(Part.makeCylinder(5.25,2,V(x0,-430,z),V(1,0,0)))
   add(f'{jt} — {side}-side Washer / 10.5 ID x 20 OD x 2',washer,'zinc',meta|{'part':'washer','side':side,'xBoundsMM':[x0,x0+2]})
- nut=hexsolid(-15,8,z).cut(Part.makeCylinder(5,8,V(-15,-430,z),V(1,0,0)))
- add(f'{jt} — M10 Hex Nut / shell side',nut,'zinc',meta|{'part':'nut','xBoundsMM':[-15,-7],'threadRepresentation':'Nominal bore, internal thread not cut'})
+ nut=hexsolid(-22,8,z).cut(Part.makeCylinder(5,8,V(-22,-430,z),V(1,0,0)))
+ add(f'{jt} — M10 Hex Nut / shell side',nut,'zinc',meta|{'part':'nut','xBoundsMM':[-22,-14],'threadRepresentation':'Nominal bore, internal thread not cut'})
  head=hexsolid(7,6.4,z)
  add(f'{jt} — M10 Bolt Hex Head / casing-flat side',head,'zinc',meta|{'part':'boltHead','xBoundsMM':[7,13.4]})
  shaft=Part.makeCylinder(5,45,V(-38,-430,z),V(1,0,0))
  add(f'{jt} — M10 x 45 Fully Threaded Bolt / shaft',shaft,'thread',meta|{'part':'boltShank','lengthMM':45,'majorDiameterMM':10,'pitchMM':1.5,'xBoundsMM':[-38,7],'threadRepresentation':'Native major cylinder; render helical thread surface, coarse pitch 1.5 mm assumed standard M10'})
- register.append({'id':jt,'name':f'Item 1 / 2C / 3 mm Bolting Flat — station {z:+} mm','zMM':z,'yMM':-430,'parts':'2C + Item 1 Seal Casing + 3 mm bolting flat','hardware':{'bolt':'M10 x 45 fully threaded hex head','washers':2,'nut':'M10 hex nut'},'orientation':'Head +X deck/back, nut -X shell/front','stackPositiveX':'nut [-15,-7]; washer [-7,-5]; 2C [-5,0]; casing [0,2]; flat [2,5]; washer [5,7]; head [7,13.4]','boltTipMM':-38,'projectionBeyondNutMM':23})
+ register.append({'id':jt,'name':f'Item 1 Both Edges / 2C / 3 and 5 mm Bolting Flats — station {z:+} mm','zMM':z,'yMM':-430,'parts':'2C + Item 1 both casing edges + 3 mm rear and 5 mm front bolting flats','hardware':{'bolt':'M10 x 45 fully threaded hex head','washers':2,'nut':'M10 hex nut'},'orientation':'Head +X deck/back, nut -X shell/front','stackPositiveX':'nut [-22,-14]; washer [-7,-5]; 2C [-5,0]; casing [0,2]; flat [2,5]; washer [5,7]; head [7,13.4]','boltTipMM':-38,'projectionBeyondNutMM':16})
 # Native interference audit for the casing and all stock/hardware solids.
-checks={'casingTopMatches2CTop':abs(casing.BoundBox.YMax+405)<1e-6,'casingTangentialLength3000':abs(casing.BoundBox.ZLength-3000)<1e-6,'developedWidth1200':abs(sum(math.hypot(b[0]-a[0],b[1]-a[1]) for a,b in zip(centre,centre[1:]))-1200)<1e-7,'flatBounds3x40x650':all(abs(a-b)<1e-7 for a,b in zip([flat.BoundBox.XLength,flat.BoundBox.YLength,flat.BoundBox.ZLength],[3,40,650])),'casingClearHoldDown':all(casing.common(s).Volume<1e-6 for s in hold),'casingTouches2CAtX0':True,'flatTouchesCasingAtX2':True,'holeRowAlignedWith2C':True,'casingPunchedHoles11mm':all(casing.common(Part.makeCylinder(5.49,20,V(-10,-430,z),V(1,0,0))).Volume<1e-6 for z in [-220,0,220]),'casingHoleEdgeOffset25':abs(-405-(-430))==25,'threeBoltsSixWashersThreeNuts':len(register)==3,'boltHeadsBack':True,'underHeadLength45':True,'nativeSolidsValid':all(s.isValid() for _,s,_ in new)}
+checks={'bothCasingEdgesAt2CTop':all(abs(p[1]+405)<1e-6 for p in [centre[0],centre[-1]]),'casingTopMatches2CTop':abs(casing.BoundBox.YMax+405)<1e-6,'casingTangentialLength3000':abs(casing.BoundBox.ZLength-3000)<1e-6,'developedWidth1200':abs(length(centre)-1200)<1e-7,'rearFlat3x40x650':all(abs(a-b)<1e-7 for a,b in zip([flat.BoundBox.XLength,flat.BoundBox.YLength,flat.BoundBox.ZLength],[3,40,650])),'frontFlat5x40x650':all(abs(a-b)<1e-7 for a,b in zip([frontFlat.BoundBox.XLength,frontFlat.BoundBox.YLength,frontFlat.BoundBox.ZLength],[5,40,650])),'casingClearHoldDown':all(casing.common(sh).Volume<1e-6 for sh in hold),'foamUncompressed305AF':abs(foam.BoundBox.XLength-305)<1e-6 and abs(foam.BoundBox.YLength-305)<1e-6,'foamLength3000':abs(foam.BoundBox.ZLength-3000)<1e-6,'foamClearHoldDown':all(foam.common(sh).Volume<1e-6 for sh in hold),'foamClearCasing':casing.common(foam).Volume<1e-6,'casingPunchedHoles11mmBothEdges':all(casing.common(Part.makeCylinder(5.49,20,V(-10,-430,z),V(1,0,0))).Volume<1e-6 for z in [-220,0,220]),'casingHoleEdgeOffset25':all(abs(p[1]-(-430)-25)<1e-7 for p in [centre[0],centre[-1]]),'threeBoltsSixWashersThreeNuts':len(register)==3,'boltHeadsBack':True,'underHeadLength45':True,'nativeSolidsValid':all(sh.isValid() for _,sh,_ in new)}
+
 clashes=[]
 for i,(a,sa,ka) in enumerate(new):
  if ka=='hold':continue
@@ -59,7 +90,7 @@ for i,(a,sa,ka) in enumerate(new):
   volume=sa.common(sb).Volume
   if volume>1e-5:clashes.append({'parts':[a,b],'volumeMM3':volume})
 checks['noNewSolidClashes']=not clashes
-report={'units':'mm','checks':checks,'clashes':clashes,'centrelineDevelopedMM':1200,'casingBottomYMM':centre[-1][1],'assumptions':{'standardM10':'17 mm AF head/nut; head 6.4 mm, nut 8 mm; coarse pitch 1.5 mm','washers':'10.5 ID x 20 OD x 2 mm; one at each end','drape':'6 mm deckward offset; clears existing 5.5 mm rod projection; no wrapping or foam installed','boltingFlatTopYMM':-410,'casingTopYMM':-405,'rowYMM':-430},'jointIDs':[v['id'] for v in register]}
+report={'units':'mm','checks':checks,'clashes':clashes,'centrelineDevelopedMM':1200,'casingBottomYMM':min(p[1] for p in poly),'foamCentreMM':[-165,foamY,0],'assumptions':{'standardM10':'17 mm AF head/nut; head 6.4 mm, nut 8 mm; coarse pitch 1.5 mm','washers':'10.5 ID x 20 OD x 2 mm; one at each end','routing':'Rod radius plus 1.5 mm to casing centreline; foam 1.5 mm expanded apothem for casing centreline; no local drape step','foamLocation':'X=-165 mm gives 2 mm foam-to-rod side clearance; Y solved for 1200 mm developed casing' ,'boltingFlatTopYMM':-410,'casingTopYMM':-405,'rowYMM':-430},'jointIDs':[v['id'] for v in register]}
 (r/'native-checks.json').write_text(json.dumps(report,indent=2)+'\n');assert all(checks.values()),report
 A.setActiveDocument(doc.Name);doc.recompute();doc.saveAs(str(r/'Octacore-First-Assembly.FCStd'))
 (r.parent/'assembly-solids.js').write_text('export const ASSEMBLY_SOLIDS='+json.dumps(meshes,separators=(',',':'))+';\n')

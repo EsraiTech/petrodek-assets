@@ -1,15 +1,18 @@
 {
   "units": "mm",
   "checks": {
+    "bothCasingEdgesAt2CTop": true,
     "casingTopMatches2CTop": true,
     "casingTangentialLength3000": true,
     "developedWidth1200": true,
-    "flatBounds3x40x650": true,
+    "rearFlat3x40x650": true,
+    "frontFlat5x40x650": true,
     "casingClearHoldDown": true,
-    "casingTouches2CAtX0": true,
-    "flatTouchesCasingAtX2": true,
-    "holeRowAlignedWith2C": true,
-    "casingPunchedHoles11mm": true,
+    "foamUncompressed305AF": true,
+    "foamLength3000": true,
+    "foamClearHoldDown": true,
+    "foamClearCasing": true,
+    "casingPunchedHoles11mmBothEdges": true,
     "casingHoleEdgeOffset25": true,
     "threeBoltsSixWashersThreeNuts": true,
     "boltHeadsBack": true,
@@ -19,11 +22,17 @@
   },
   "clashes": [],
   "centrelineDevelopedMM": 1200,
-  "casingBottomYMM": -1604.2731063430576,
+  "casingBottomYMM": -782.0949613707744,
+  "foamCentreMM": [
+    -165,
+    -627.0949613707744,
+    0
+  ],
   "assumptions": {
     "standardM10": "17 mm AF head/nut; head 6.4 mm, nut 8 mm; coarse pitch 1.5 mm",
     "washers": "10.5 ID x 20 OD x 2 mm; one at each end",
-    "drape": "6 mm deckward offset; clears existing 5.5 mm rod projection; no wrapping or foam installed",
+    "routing": "Rod radius plus 1.5 mm to casing centreline; foam 1.5 mm expanded apothem for casing centreline; no local drape step",
+    "foamLocation": "X=-165 mm gives 2 mm foam-to-rod side clearance; Y solved for 1200 mm developed casing",
     "boltingFlatTopYMM": -410,
     "casingTopYMM": -405,
     "rowYMM": -430
