@@ -145,3 +145,7 @@ python -m http.server 3000 --bind 0.0.0.0
 ```
 
 Original uploaded drawings are not committed. Shared Three.js vendor code and its license are reused from the existing DDFR asset. Rev02 and prior repository history record earlier interpretations and are superseded by **Rev08** and this user-corrected schedule.
+
+## Bolting flats
+
+[Separate bolting-flat inspection asset](bolting-flats/): two 650 × 40 mm flats, 5 mm and 3 mm thick, with three Ø12 mm holes each at 220 mm pitch and equal 105 mm end margins.

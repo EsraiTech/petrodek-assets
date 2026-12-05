@@ -1,0 +1,43 @@
+{
+  "units": "mm",
+  "parts": [
+    {
+      "thicknessMM": 5,
+      "validSingleSolid": true,
+      "boundsMM": [
+        650,
+        40,
+        5
+      ],
+      "holeCentresFromEndMM": [
+        105,
+        325,
+        545
+      ],
+      "holeDiameterMM": 12,
+      "volumeMM3": 128303.53996706152
+    },
+    {
+      "thicknessMM": 3,
+      "validSingleSolid": true,
+      "boundsMM": [
+        650,
+        40,
+        3
+      ],
+      "holeCentresFromEndMM": [
+        105,
+        325,
+        545
+      ],
+      "holeDiameterMM": 12,
+      "volumeMM3": 76982.12398023692
+    }
+  ],
+  "pitchMM": 220,
+  "endMarginsMM": [
+    105,
+    105
+  ],
+  "holeCentreFromSideMM": 20
+}

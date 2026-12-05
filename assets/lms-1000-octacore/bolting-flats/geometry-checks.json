@@ -1,0 +1,113 @@
+{
+  "spec": {
+    "product": "Petrodek LMS-1000 Octacore",
+    "units": "mm",
+    "length": 650,
+    "width": 40,
+    "thicknesses": [
+      5,
+      3
+    ],
+    "holeCount": 3,
+    "holePitch": 220,
+    "holeCentresFromEnd": [
+      105,
+      325,
+      545
+    ],
+    "holeCentreFromSide": 20,
+    "holeDiameter": 12,
+    "material": "Mild steel, hot dip galvanised after fabrication",
+    "status": "Individual bolting flats, not yet assigned drawing item numbers or installed",
+    "layoutNote": "Three \u00d812 mm through holes centred across the 40 mm width; 105 mm equal end margins"
+  },
+  "parts": [
+    {
+      "name": "Bolting Flat \u2014 650 x 40 x 5 mm",
+      "boundsM": [
+        0.6499999761581421,
+        0.03999999910593033,
+        0.004999999888241291
+      ],
+      "volumeM3": 0.0001283042110513849,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "metadata": {
+        "role": "Bolting flat",
+        "dimensionsMM": [
+          650,
+          40,
+          5
+        ],
+        "holeDiameterMM": 12,
+        "holeCentresFromEndMM": [
+          105,
+          325,
+          545
+        ],
+        "material": "Mild steel, hot dip galvanised after fabrication",
+        "units": "mm",
+        "installed": false
+      }
+    },
+    {
+      "name": "Bolting Flat \u2014 650 x 40 x 3 mm",
+      "boundsM": [
+        0.6499999761581421,
+        0.03999999910593033,
+        0.003000000026077032
+      ],
+      "volumeM3": 7.698252902068367e-05,
+      "degenerate": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "metadata": {
+        "role": "Bolting flat",
+        "dimensionsMM": [
+          650,
+          40,
+          3
+        ],
+        "holeDiameterMM": 12,
+        "holeCentresFromEndMM": [
+          105,
+          325,
+          545
+        ],
+        "material": "Mild steel, hot dip galvanised after fabrication",
+        "units": "mm",
+        "installed": false
+      }
+    }
+  ],
+  "openingProbes": [
+    {
+      "holesAreOpen": [
+        true,
+        true,
+        true
+      ],
+      "stockHit": true
+    },
+    {
+      "holesAreOpen": [
+        true,
+        true,
+        true
+      ],
+      "stockHit": true
+    }
+  ],
+  "glb": {
+    "bytes": 302736,
+    "meshes": 2,
+    "metadataPreserved": true
+  },
+  "mobile": {
+    "width": 390,
+    "allFiveModeButtons": true,
+    "noHorizontalOverflow": true
+  },
+  "browserErrors": []
+}
