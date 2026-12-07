@@ -2,9 +2,9 @@
 
 [Interactive viewer](https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/) · [Assembly render](Octacore-First-Assembly.png) · [Foam end section](Foam-End-Section.png) · [Front clamps](Front-Nuts.png) · [Side stack](JT24-Side-Stack.png) · [Native CAD](cad/Octacore-First-Assembly.FCStd) · [GLB](Octacore-First-Assembly.glb)
 
-## Current approved assembly
+## Current assembly geometry
 
-Item 1, a 1,200 mm developed-width × 3,000 mm long × 2 mm black rubber casing, wraps Item 3, the orange sponge-textured foam core. The foam remains a regular octagon, 305 mm across flats and 3,000 mm long, without compression or rescaling.
+Item 1, a 1,200 mm blank-width × 3,000 mm long × 2 mm black rubber casing, wraps Item 3, the orange sponge-textured foam core. The foam remains a regular octagon, 305 mm across flats and 3,000 mm long, without compression or rescaling.
 
 The first casing edge remains behind 2C, aligned with its top and held by the 650 × 40 × 3 mm rear bolting flat. The free bottom edge now returns to the **front top edge of 2C**, held by the 650 × 40 × 5 mm front bolting flat. Both casing edges have Ø11 mm punched holes at 220 mm pitch and 25 mm edge-to-centre distance. Both bolting flats retain Ø12 mm holes and equal 105 mm end margins.
 
@@ -14,7 +14,7 @@ The existing three fully threaded M10 × 45 hex bolts, six washers and three hex
 
 ## Datum and stack table
 
-The approved Hold Down Bar local frame is retained: +X toward the tank centre/deck, +Y upward and +Z tangential. Native units are millimetres; Three.js uses metres. Item 2 retains 33 render meshes and JT01–JT22 identities. Its 2C/2D elevation and aligned upright holes are corrected to the newly confirmed 283 mm vertical datum; the upright and lower rod lengths are retained.
+The approved Hold Down Bar local frame is retained: +X toward the tank centre/deck, +Y upward and +Z tangential. Native units are millimetres; Three.js uses metres. Item 2 retains 33 render meshes and JT01–JT22 identities. Its top mounting, 2C/2D elevation and hole row remain fixed. The lower upright bodies are extended 22 mm and the rod moves down 22 mm, giving the user-selected 305 mm row-to-bottom distance and 665 mm overall height.
 
 | Feature | Local datum |
 | --- | --- |
@@ -41,11 +41,13 @@ The existing hole row puts the top of each 40 mm bolting flat 5 mm below the cas
 
 ## Wrapping geometry and review assumptions
 
-The casing is one continuous 2 mm solid strip. Its neutral-axis developed path is solved to 1,200 mm; its common tangential extrusion remains 3,000 mm. The 50 mm straight mounting lengths retain the punched-hole positions at both ends. The remaining strip forms tangent panels around the foam and a rounded envelope around the existing Ø16 lower bar. No sheet stretching, local wrinkle or foam deformation is used to force the fit.
+The casing is one continuous 2 mm review strip. Its installed neutral-axis path is measured independently of the 1,200 mm blank width; its common tangential extrusion remains 3,000 mm. The 50 mm straight mounting lengths retain the punched-hole positions at both ends. The remaining strip forms tangent panels around the foam and a rounded envelope around the existing Ø16 lower bar. No sheet stretching, local wrinkle or foam deformation is used to force the fit.
 
-The user-confirmed vertical dimension is **283 mm from the centreline of the 2C holes to the lowest edge of the Hold Down Bar**, interpreted as the bottom of its Ø16 lower rod, not its centre. The previous model measured 207 mm. Its upright and rod lengths are retained; 2C, 2D, their welds and the aligned upright holes move upward 76 mm. The new hole row is Y = −354 mm, the rod centre remains −629 mm and the lowest rod edge remains −637 mm. Both casing ends and all mounting hardware follow the corrected row.
+The current user-selected vertical dimension is **305 mm from the centreline of the 2C holes to the lowest edge of the Ø16 lower rod**. The user explicitly selected option 1: lower the rod/foam 22 mm, increasing overall height to 665 mm. The row stays at Y = −354 mm; 2C top/bottom remain −329/−379 mm; each lower upright body is now 643 mm; rod centre/bottom are −651/−659 mm. The top mounting flat, 2C/2D, their holes, all stock widths/thicknesses and rod diameter/length remain unchanged.
 
-For a direct review comparison, the **uncompressed foam bottom is aligned with the bar bottom** at Y = −637 mm. This baseline alignment is a display-layout assumption, not an additional user-specified installation constraint. The 305 mm foam height puts its top at −332 mm: 22 mm above the hole row and 3 mm below the 2C/casing top. The foam centre is −484.5 mm. Its horizontal position is solved to preserve the 1,200 mm casing development, approximately X = −160.5235 mm, rather than changing foam dimensions or forcing the former vertical-fit calculation.
+The uncompressed foam remains 305 mm high and 3,000 mm long, at its prior horizontal position X ≈ −160.5235 mm. It moves down exactly 22 mm: centre Y = −506.5 mm, bottom −659 mm and top −354 mm. Its top is now level with the fastening row and 25 mm below the casing/2C top. Foam and bar bottoms retain their existing review alignment.
+
+**Casing fit:** the original blank is still 1,200 × 3,000 × 2 mm. The new installed neutral-axis path is 1,213.6359 mm, equivalent to 13.6359 mm or approximately 1.1363% geometric stretch across the blank width. The model retains the existing 2 mm thickness for visual fit; it does not simulate stress, thickness contraction or other constitutive response. Rubber grade, allowable strain and installed load are not supplied, so the geometry does not validate material suitability. The viewer and native report explicitly distinguish raw blank width from installed path length.
 
 Casing routing uses a 154 mm foam-envelope apothem and 9.5 mm rod-envelope radius for the neutral axis, allowing approximately 0.5 mm clearance after the 1 mm half-thickness. These are review clearances, not a specified interference fit or product compression. Final tank-level location and installed compression remain for subsequent design steps. Both native and rendered geometry are checked for the 283 mm and 305 mm measurements; the end view includes explicit dimension arrows.
 
@@ -59,10 +61,12 @@ Native CAD represents the threaded shaft by its nominal major cylinder; the rend
 
 ## Source and verification
 
-`cad/build_assembly.py` loads the approved native Hold Down Bar and builds the wrap, foam, two flats and hardware from common datums. It emits `assembly-solids.js`, `joint-register.json`, native CAD and [native checks](cad/native-checks.json). Checks cover both top-edge positions, full developed width, uncompressed foam dimensions, both flat sizes, punched-hole datums, hardware count/orientation and no new solid clashes.
+`cad/build_assembly.py` loads the approved native Hold Down Bar and builds the wrap, foam, two flats and hardware from common datums. It emits `assembly-solids.js`, `joint-register.json`, native CAD and [native checks](cad/native-checks.json). Checks cover both top-edge positions, blank width and installed path, uncompressed foam dimensions, both flat sizes, punched-hole datums, hardware count/orientation and no new solid clashes.
 
-`verify_datums.py` independently measures the actual emitted Three.js mesh bounds, rather than trusting annotation values. [Dimensional checks](dimensional-checks.json) record 283 mm row-to-bar-bottom, 305 mm foam height, 22 mm above the row and 3 mm below 2C top.
+`verify_datums.py` independently measures the actual emitted Three.js mesh bounds, rather than trusting annotation values. [Dimensional checks](dimensional-checks.json) record 305 mm row-to-bar-bottom, 305 mm foam height, foam top at the row and 25 mm below 2C top.
 
 `capture.py` captures actual Three.js WebGL views: back, front, foam end section, central bolt, side stack and exploded assembly. It checks positive-volume closed manifold new meshes, the preserved 33 Hold Down Bar meshes, three bolts, six washers and three nuts, GLB metadata and mobile controls. [Render checks](geometry-checks.json) accompany the 52-mesh GLB. The same coherent PBR foam maps used by the standalone foam asset are used here.
 
 Assembled modes use the physical contact datums above. Exploded mode moves components only for inspection; exporting in that mode intentionally exports the currently displayed exploded arrangement.
+
+The [native preservation comparison](../cad/lower-extension-comparison.json), generated by `../cad/check_lower_extension.py`, checks the fixed geometry against Git baseline `00fb415`. All 2C/top mounting/hole/fastener geometry is unchanged; the lower uprights extend 22 mm, and the rod, its welds and the unchanged foam translate downward 22 mm. The casing installation path is the explicitly recorded exception to unchanged geometry.

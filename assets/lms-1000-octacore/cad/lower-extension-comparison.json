@@ -1,0 +1,84 @@
+{
+  "baselineCommit": "00fb415",
+  "units": "mm",
+  "checks": [
+    {
+      "part": "2A.1 \u2014 Upright / 50 x 5 MS flat / upper return removed",
+      "change": "Lower body extended 22 mm; upper datum and transverse bore unchanged"
+    },
+    {
+      "part": "2A.2 \u2014 Upright / 50 x 5 MS flat / upper return removed",
+      "change": "Lower body extended 22 mm; upper datum and transverse bore unchanged"
+    },
+    {
+      "part": "2B \u2014 Lower round bar / diameter 16 x 1050",
+      "change": "Rigid translation Y=-22 mm; all dimensions unchanged"
+    },
+    {
+      "part": "2C \u2014 Between-upright flat / 50 x 5 x 830",
+      "change": "Geometry unchanged"
+    },
+    {
+      "part": "2D.1 \u2014 Outward flange flat / 50 x 5 x 80",
+      "change": "Geometry unchanged"
+    },
+    {
+      "part": "2D.2 \u2014 Outward flange flat / 50 x 5 x 80",
+      "change": "Geometry unchanged"
+    },
+    {
+      "part": "2E \u2014 Top mounting flat / 75 x 6 x 1090",
+      "change": "Geometry unchanged"
+    },
+    {
+      "part": "2F.1 \u2014 Triangular gusset / 50 x 5 stock",
+      "change": "Geometry unchanged"
+    },
+    {
+      "part": "2F.2 \u2014 Triangular gusset / 50 x 5 stock",
+      "change": "Geometry unchanged"
+    },
+    {
+      "part": "2F.3 \u2014 Triangular gusset / 50 x 5 stock",
+      "change": "Geometry unchanged"
+    },
+    {
+      "part": "2F.4 \u2014 Triangular gusset / 50 x 5 stock",
+      "change": "Geometry unchanged"
+    },
+    {
+      "part": "JT01 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
+      "change": "Geometry unchanged"
+    },
+    {
+      "part": "JT05 \u2014 Front fillet weld / 50 mm run",
+      "change": "Rigid translation Y=-22 mm; all dimensions unchanged"
+    },
+    {
+      "part": "JT05 \u2014 Back fillet weld / 50 mm run",
+      "change": "Rigid translation Y=-22 mm; all dimensions unchanged"
+    },
+    {
+      "part": "JT02 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
+      "change": "Geometry unchanged"
+    },
+    {
+      "part": "JT06 \u2014 Front fillet weld / 50 mm run",
+      "change": "Rigid translation Y=-22 mm; all dimensions unchanged"
+    },
+    {
+      "part": "JT06 \u2014 Back fillet weld / 50 mm run",
+      "change": "Rigid translation Y=-22 mm; all dimensions unchanged"
+    },
+    {
+      "part": "Item 3 Foam Block",
+      "change": "Rigid translation Y=-22 mm; 305 mm octagon and 3000 mm length unchanged"
+    },
+    {
+      "part": "Bolting flats and JT23\u2013JT25 hardware",
+      "change": "All native geometry and poses unchanged"
+    }
+  ],
+  "result": "All preservation comparisons passed",
+  "casingException": "Blank still 1200 mm; installed path increases to 1213.6359 mm, with approximately 1.1363% geometric stretch recorded separately"
+}

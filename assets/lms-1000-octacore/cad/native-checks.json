@@ -3,9 +3,9 @@
   "status": "Review; not fabrication release",
   "finish": "All hardware hot dip galvanised after fabrication, per user instruction",
   "checks": {
-    "holeRowToLowestRodEdge283": true,
+    "holeRowToLowestRodEdge305": true,
     "2AUpperReturnsRemoved": true,
-    "retainedBodyHeight621": true,
+    "retainedBodyHeight643": true,
     "rodCentredFrontBack": true,
     "fourRodFilletRuns50mm": true,
     "rodWeldsClearParentSolids": true,
@@ -39,7 +39,7 @@
       "projectionEachFaceMM": 5.5,
       "positionMM": [
         -5,
-        -618.5,
+        -640.5,
         -440
       ],
       "zBoundsMM": [
@@ -56,7 +56,7 @@
       "projectionEachFaceMM": 5.5,
       "positionMM": [
         0,
-        -618.5,
+        -640.5,
         -440
       ],
       "zBoundsMM": [
@@ -73,7 +73,7 @@
       "projectionEachFaceMM": 5.5,
       "positionMM": [
         -5,
-        -618.5,
+        -640.5,
         440
       ],
       "zBoundsMM": [
@@ -90,7 +90,7 @@
       "projectionEachFaceMM": 5.5,
       "positionMM": [
         0,
-        -618.5,
+        -640.5,
         440
       ],
       "zBoundsMM": [
@@ -374,17 +374,17 @@
     }
   ],
   "renderSolidCount": 33,
-  "nativeVolumeMM3": 1274021.4811796227,
-  "renderVolumeMM3": 1274021.4811796227,
+  "nativeVolumeMM3": 1285021.4811796227,
+  "renderVolumeMM3": 1285021.4811796227,
   "solidCount": 17,
   "parts": [
     {
       "item": "2A",
       "name": "2A.1 \u2014 Upright / 50 x 5 MS flat / upper return removed",
-      "volumeMM3": 154684.51332235383,
+      "volumeMM3": 160184.51332235383,
       "boundsMM": [
         -5.0,
-        -621.0,
+        -643.0,
         -465.0,
         0.0,
         0.0,
@@ -394,10 +394,10 @@
     {
       "item": "2A",
       "name": "2A.2 \u2014 Upright / 50 x 5 MS flat / upper return removed",
-      "volumeMM3": 154684.51332235383,
+      "volumeMM3": 160184.51332235383,
       "boundsMM": [
         -5.0,
-        -621.0,
+        -643.0,
         415.0,
         0.0,
         0.0,
@@ -410,10 +410,10 @@
       "volumeMM3": 211115.02632123398,
       "boundsMM": [
         -10.5,
-        -637.0,
+        -659.0,
         -525.0,
         5.5,
-        -621.0,
+        -643.0,
         525.0
       ]
     },
@@ -540,10 +540,10 @@
       "volumeMM3": 489.2020781241152,
       "boundsMM": [
         -8.97376212403185,
-        -624.299957025574,
+        -646.299957025574,
         -465.0,
         -2.4999999999999996,
-        -616.0,
+        -638.0,
         -415.0
       ]
     },
@@ -553,10 +553,10 @@
       "volumeMM3": 489.20207812411513,
       "boundsMM": [
         -2.5,
-        -624.299957025574,
+        -646.299957025574,
         -465.0,
         3.9737621240318504,
-        -616.0,
+        -638.0,
         -415.0
       ]
     },
@@ -579,10 +579,10 @@
       "volumeMM3": 489.2020781241152,
       "boundsMM": [
         -8.97376212403185,
-        -624.299957025574,
+        -646.299957025574,
         415.0,
         -2.4999999999999996,
-        -616.0,
+        -638.0,
         465.0
       ]
     },
@@ -592,16 +592,16 @@
       "volumeMM3": 489.20207812411513,
       "boundsMM": [
         -2.5,
-        -624.299957025574,
+        -646.299957025574,
         415.0,
         3.9737621240318504,
-        -616.0,
+        -638.0,
         465.0
       ]
     }
   ],
   "openItems": [
-    "691 mm is the earlier blank input; upper return removed, retained straight body 621 mm. Reconcile blank planning before fabrication.",
+    "691 mm is the earlier blank input; upper return removed, retained straight body 643 mm after 22 mm extension. Reconcile blank planning before fabrication.",
     "JT01/JT02 fillet and front/back square butt lengths confirmed; remaining welding procedure and penetration/root fit details to confirm",
     "HDG coating thickness, vent/drain provisions and fabrication tolerances not specified",
     "No bolts or seal components added at this part-building stage"

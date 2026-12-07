@@ -1,4 +1,4 @@
-"""Octacore first assembly. Native mm; render metres. Item 2 corrected to 283 mm hole-row-to-bottom datum."""
+"""Octacore first assembly. Native mm; render metres. Item 2 corrected to 305 mm hole-row-to-bottom datum."""
 from pathlib import Path
 import sys,json,math
 sys.path.insert(0,'/usr/lib/freecad/lib')
@@ -33,20 +33,18 @@ def hull(ps):
  return lo[:-1]+hi[:-1]
 def path(cy):
  a=154;d=a*(math.sqrt(2)-1);ps=[(foamX+x,cy+y) for x,y in[(a,d),(d,a),(-d,a),(-a,d),(-a,-d),(-d,-a),(d,-a),(a,-d)]]
- ps += [(-2.5+9.5*math.cos(2*math.pi*i/128),-629+9.5*math.sin(2*math.pi*i/128)) for i in range(128)]
+ ps += [(-2.5+9.5*math.cos(2*math.pi*i/128),-651+9.5*math.sin(2*math.pi*i/128)) for i in range(128)]
  anchor=(1.,-379.);h=hull(ps+[anchor]);j=h.index(anchor);h=h[j:]+h[:j];
  if h[1][0]<h[-1][0]:h=[h[0]]+h[:0:-1]
  return[(1.,-329.)]+h+[(-6.,-379.),(-6.,-329.)]
 def length(p):return sum(math.dist(a,b) for a,b in zip(p,p[1:]))
 # Comparison placement: keep foam bottom level with the bar's lowest edge.
 # Its horizontal placement, not its dimensions, solves the 1200 mm blank fit.
-rodBottom=-637
+rodBottom=-659
 foamY=rodBottom+305/2
-lo,hi=-200,-140
-for _ in range(60):
- foamX=(lo+hi)/2
- if length(path(foamY))>1200:lo=foamX
- else:hi=foamX
+# Retain the existing horizontal position; lower foam exactly 22 mm.
+# Rubber blank stays 1200 mm; the installed developed path records geometric stretch.
+foamX=-160.52345803738757
 centre=path(foamY)
 left=[];right=[]
 for i,(x,y) in enumerate(centre):
@@ -58,7 +56,7 @@ for i,(x,y) in enumerate(centre):
  left.append((x-nx,y-ny));right.append((x+nx,y+ny))
 poly=left+right[::-1];wire=Part.makePolygon([V(x,y,-1500) for x,y in poly+[poly[0]]]);casing=Part.Face(wire).extrude(V(0,0,3000))
 for z in [-220,0,220]:casing=casing.cut(Part.makeCylinder(5.5,20,V(-10,-354,z),V(1,0,0)))
-add('Item 1 — Wrapped Seal Casing / 2 mm rubber / 1200 developed x 3000',casing,'rubber',{'item':'1','topYMM':-329,'developedWidthMM':1200,'lengthMM':3000,'thicknessMM':2,'holesDiameterMM':11,'holePitchMM':220,'edgeToHoleCentreMM':25,'holeMethod':'Punched on both attachment edges','routing':'Continuous loop around foam and lower rod; straight tangent panels replace stepped drape','endFaceXBoundsMM':[[0,2],[-7,-5]]})
+add('Item 1 — Wrapped Seal Casing / 2 mm rubber / 1200 blank x 3000',casing,'rubber',{'item':'1','topYMM':-329,'blankWidthMM':1200,'developedWidthMM':length(centre),'installedStretchPercent':(length(centre)/1200-1)*100,'lengthMM':3000,'thicknessMM':2,'holesDiameterMM':11,'holePitchMM':220,'edgeToHoleCentreMM':25,'holeMethod':'Punched on both attachment edges','routing':'Continuous loop around foam and lower rod; straight tangent panels replace stepped drape','endFaceXBoundsMM':[[0,2],[-7,-5]]})
 a=152.5;d=a*(math.sqrt(2)-1);vertices=[(foamX+x,foamY+y) for x,y in [(a,d),(d,a),(-d,a),(-a,d),(-a,-d),(-d,-a),(d,-a),(a,-d)]]
 foam=Part.Face(Part.makePolygon([V(x,y,-1500) for x,y in vertices+[vertices[0]]])).extrude(V(0,0,3000))
 add('Item 3 — Foam Block / 305 mm across flats x 3000',foam,'foam',{'item':'3','acrossFlatsMM':305,'lengthMM':3000,'centreMM':[foamX,foamY,0],'compressed':False,'material':'Orange sponge-textured foam'})
@@ -85,7 +83,7 @@ for i,z in enumerate([-220,0,220],23):
  add(f'{jt} — M10 x 45 Fully Threaded Bolt / shaft',shaft,'thread',meta|{'part':'boltShank','lengthMM':45,'majorDiameterMM':10,'pitchMM':1.5,'xBoundsMM':[-38,7],'threadRepresentation':'Native major cylinder; render helical thread surface, coarse pitch 1.5 mm assumed standard M10'})
  register.append({'id':jt,'name':f'Item 1 Both Edges / 2C / 3 and 5 mm Bolting Flats — station {z:+} mm','zMM':z,'yMM':-354,'parts':'2C + Item 1 both casing edges + 3 mm rear and 5 mm front bolting flats','hardware':{'bolt':'M10 x 45 fully threaded hex head','washers':2,'nut':'M10 hex nut'},'orientation':'Head +X deck/back, nut -X shell/front','stackPositiveX':'nut [-22,-14]; washer [-14,-12]; 5 mm flat [-12,-7]; return casing [-7,-5]; 2C [-5,0]; first casing [0,2]; 3 mm flat [2,5]; washer [5,7]; head [7,13.4]','boltTipMM':-38,'projectionBeyondNutMM':16})
 # Native interference audit for the casing and all stock/hardware solids.
-checks={'holeCentreToBarBottom283':abs(-354-min(sh.BoundBox.YMin for sh in hold)-283)<1e-7,'foamHeight305':abs(foam.BoundBox.YLength-305)<1e-7,'foamBottomAtRodBottomReviewDatum':abs(foam.BoundBox.YMin-rodBottom)<1e-7,'bothCasingEdgesAt2CTop':all(abs(p[1]+329)<1e-6 for p in [centre[0],centre[-1]]),'casingTopMatches2CTop':abs(casing.BoundBox.YMax+329)<1e-6,'casingTangentialLength3000':abs(casing.BoundBox.ZLength-3000)<1e-6,'developedWidth1200':abs(length(centre)-1200)<1e-7,'rearFlat3x40x650':all(abs(a-b)<1e-7 for a,b in zip([flat.BoundBox.XLength,flat.BoundBox.YLength,flat.BoundBox.ZLength],[3,40,650])),'frontFlat5x40x650':all(abs(a-b)<1e-7 for a,b in zip([frontFlat.BoundBox.XLength,frontFlat.BoundBox.YLength,frontFlat.BoundBox.ZLength],[5,40,650])),'casingClearHoldDown':all(casing.common(sh).Volume<1e-6 for sh in hold),'foamUncompressed305AF':abs(foam.BoundBox.XLength-305)<1e-6 and abs(foam.BoundBox.YLength-305)<1e-6,'foamLength3000':abs(foam.BoundBox.ZLength-3000)<1e-6,'foamClearHoldDown':all(foam.common(sh).Volume<1e-6 for sh in hold),'foamClearCasing':casing.common(foam).Volume<1e-6,'casingPunchedHoles11mmBothEdges':all(casing.common(Part.makeCylinder(5.49,20,V(-10,-354,z),V(1,0,0))).Volume<1e-6 for z in [-220,0,220]),'casingHoleEdgeOffset25':all(abs(p[1]-(-354)-25)<1e-7 for p in [centre[0],centre[-1]]),'threeBoltsSixWashersThreeNuts':len(register)==3,'boltHeadsBack':True,'underHeadLength45':True,'nativeSolidsValid':all(sh.isValid() for _,sh,_ in new)}
+checks={'holeCentreToBarBottom305':abs(-354-min(sh.BoundBox.YMin for sh in hold)-305)<1e-7,'foamHeight305':abs(foam.BoundBox.YLength-305)<1e-7,'foamBottomAtRodBottomReviewDatum':abs(foam.BoundBox.YMin-rodBottom)<1e-7,'bothCasingEdgesAt2CTop':all(abs(p[1]+329)<1e-6 for p in [centre[0],centre[-1]]),'casingTopMatches2CTop':abs(casing.BoundBox.YMax+329)<1e-6,'casingTangentialLength3000':abs(casing.BoundBox.ZLength-3000)<1e-6,'blankWidthRetained1200':json.loads((base/'material-parts/part-spec.json').read_text())['item1']['width']==1200,'rearFlat3x40x650':all(abs(a-b)<1e-7 for a,b in zip([flat.BoundBox.XLength,flat.BoundBox.YLength,flat.BoundBox.ZLength],[3,40,650])),'frontFlat5x40x650':all(abs(a-b)<1e-7 for a,b in zip([frontFlat.BoundBox.XLength,frontFlat.BoundBox.YLength,frontFlat.BoundBox.ZLength],[5,40,650])),'casingClearHoldDown':all(casing.common(sh).Volume<1e-6 for sh in hold),'foamUncompressed305AF':abs(foam.BoundBox.XLength-305)<1e-6 and abs(foam.BoundBox.YLength-305)<1e-6,'foamLength3000':abs(foam.BoundBox.ZLength-3000)<1e-6,'foamClearHoldDown':all(foam.common(sh).Volume<1e-6 for sh in hold),'foamClearCasing':casing.common(foam).Volume<1e-6,'casingPunchedHoles11mmBothEdges':all(casing.common(Part.makeCylinder(5.49,20,V(-10,-354,z),V(1,0,0))).Volume<1e-6 for z in [-220,0,220]),'casingHoleEdgeOffset25':all(abs(p[1]-(-354)-25)<1e-7 for p in [centre[0],centre[-1]]),'threeBoltsSixWashersThreeNuts':len(register)==3,'boltHeadsBack':True,'underHeadLength45':True,'nativeSolidsValid':all(sh.isValid() for _,sh,_ in new)}
 
 clashes=[]
 for i,(a,sa,ka) in enumerate(new):
@@ -94,7 +92,7 @@ for i,(a,sa,ka) in enumerate(new):
   volume=sa.common(sb).Volume
   if volume>1e-5:clashes.append({'parts':[a,b],'volumeMM3':volume})
 checks['noNewSolidClashes']=not clashes
-report={'units':'mm','checks':checks,'clashes':clashes,'centrelineDevelopedMM':1200,'casingBottomYMM':min(p[1] for p in poly),'foamCentreMM':[foamX,foamY,0],'holeRowYMM':-354,'barBottomYMM':rodBottom,'holeCentreToBarBottomMM':283,'foamHeightMM':305,'foamBottomYMM':foam.BoundBox.YMin,'foamTopYMM':foam.BoundBox.YMax,'assumptions':{'standardM10':'17 mm AF head/nut; head 6.4 mm, nut 8 mm; coarse pitch 1.5 mm','washers':'10.5 ID x 20 OD x 2 mm; one at each end','routing':'Rod radius plus 1.5 mm to casing centreline; foam 1.5 mm expanded apothem for casing centreline; no local drape step','foamLocation':'Foam bottom aligned with rod bottom for review comparison; X solved for 1200 mm developed casing, not a new fabrication location' ,'boltingFlatTopYMM':-334,'casingTopYMM':-329,'rowYMM':-354},'jointIDs':[v['id'] for v in register]}
+report={'units':'mm','checks':checks,'clashes':clashes,'blankWidthMM':1200,'centrelineDevelopedMM':length(centre),'geometricStretchPercent':(length(centre)/1200-1)*100,'casingBottomYMM':min(p[1] for p in poly),'foamCentreMM':[foamX,foamY,0],'holeRowYMM':-354,'barBottomYMM':rodBottom,'holeCentreToBarBottomMM':305,'foamHeightMM':305,'foamBottomYMM':foam.BoundBox.YMin,'foamTopYMM':foam.BoundBox.YMax,'assumptions':{'standardM10':'17 mm AF head/nut; head 6.4 mm, nut 8 mm; coarse pitch 1.5 mm','washers':'10.5 ID x 20 OD x 2 mm; one at each end','routing':'Rod radius plus 1.5 mm to casing centreline; foam 1.5 mm expanded apothem for casing centreline; no local drape step','foamLocation':'Previous foam X retained; foam and rod lowered exactly 22 mm. Both bottom levels coincide for review comparison','casingStretch':'1200 mm blank retained; installed path is longer. Uniform geometric strain only, no material stress or elastic suitability validation' ,'boltingFlatTopYMM':-334,'casingTopYMM':-329,'rowYMM':-354},'jointIDs':[v['id'] for v in register]}
 (r/'native-checks.json').write_text(json.dumps(report,indent=2)+'\n');assert all(checks.values()),report
 A.setActiveDocument(doc.Name);doc.recompute();doc.saveAs(str(r/'Octacore-First-Assembly.FCStd'))
 (r.parent/'assembly-solids.js').write_text('export const ASSEMBLY_SOLIDS='+json.dumps(meshes,separators=(',',':'))+';\n')

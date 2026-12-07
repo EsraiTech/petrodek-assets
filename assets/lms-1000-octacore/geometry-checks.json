@@ -4,7 +4,7 @@
       "name": "2A.1 \u2014 Upright / 50 x 5 MS flat / upper return removed",
       "bounds": [
         -0.004999999888241291,
-        -0.4909999918937683,
+        -0.5130000066757202,
         -0.4650000035762787,
         0,
         0.13,
@@ -21,7 +21,7 @@
       "name": "2A.2 \u2014 Upright / 50 x 5 MS flat / upper return removed",
       "bounds": [
         -0.004999999888241291,
-        -0.4909999918937683,
+        -0.5130000066757202,
         0.41499999165534973,
         0,
         0.13,
@@ -38,10 +38,10 @@
       "name": "2B \u2014 Lower round bar / diameter 16 x 1050",
       "bounds": [
         -0.010499999858438969,
-        -0.5069975209236145,
+        -0.5289975357055664,
         -0.5249999761581421,
         0.005499999970197678,
-        -0.4910024952888489,
+        -0.5130025100708008,
         0.5249999761581421
       ],
       "scale": [
@@ -208,10 +208,10 @@
       "name": "JT05 \u2014 Front fillet weld / 50 mm run",
       "bounds": [
         -0.008973762392997742,
-        -0.49429994344711303,
+        -0.5162999582290649,
         -0.4650000035762787,
         -0.0024999999441206455,
-        -0.4859999966621399,
+        -0.5080000114440918,
         -0.41499999165534973
       ],
       "scale": [
@@ -225,10 +225,10 @@
       "name": "JT05 \u2014 Back fillet weld / 50 mm run",
       "bounds": [
         -0.0024999999441206455,
-        -0.49429994344711303,
+        -0.5162999582290649,
         -0.4650000035762787,
         0.003973762039095163,
-        -0.4859999966621399,
+        -0.5080000114440918,
         -0.41499999165534973
       ],
       "scale": [
@@ -259,10 +259,10 @@
       "name": "JT06 \u2014 Front fillet weld / 50 mm run",
       "bounds": [
         -0.008973762392997742,
-        -0.49429994344711303,
+        -0.5162999582290649,
         0.41499999165534973,
         -0.0024999999441206455,
-        -0.4859999966621399,
+        -0.5080000114440918,
         0.4650000035762787
       ],
       "scale": [
@@ -276,10 +276,10 @@
       "name": "JT06 \u2014 Back fillet weld / 50 mm run",
       "bounds": [
         -0.0024999999441206455,
-        -0.49429994344711303,
+        -0.5162999582290649,
         0.41499999165534973,
         0.003973762039095163,
-        -0.4859999966621399,
+        -0.5080000114440918,
         0.4650000035762787
       ],
       "scale": [
@@ -742,7 +742,7 @@
   },
   "glb": {
     "rodFilletCount": 4,
-    "bytes": 523800,
+    "bytes": 523804,
     "meshCount": 33,
     "weldFaceCount": 16,
     "backWeldFaceCount": 8
@@ -750,21 +750,21 @@
   "topology": [
     {
       "name": "2A.1 \u2014 Upright / 50 x 5 MS flat / upper return removed",
-      "signedVolume": 0.00015464477852337574,
+      "signedVolume": 0.0001601447834072322,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "2A.2 \u2014 Upright / 50 x 5 MS flat / upper return removed",
-      "signedVolume": 0.0001546447785233758,
+      "signedVolume": 0.00016014478340723218,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "2B \u2014 Lower round bar / diameter 16 x 1050",
-      "signedVolume": 0.0002110275631039767,
+      "signedVolume": 0.00021102754896411093,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
@@ -834,14 +834,14 @@
     },
     {
       "name": "JT05 \u2014 Front fillet weld / 50 mm run",
-      "signedVolume": 4.898243458877624e-07,
+      "signedVolume": 4.898191812461776e-07,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "JT05 \u2014 Back fillet weld / 50 mm run",
-      "signedVolume": 4.898242651909637e-07,
+      "signedVolume": 4.898191005504553e-07,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
@@ -855,14 +855,14 @@
     },
     {
       "name": "JT06 \u2014 Front fillet weld / 50 mm run",
-      "signedVolume": 4.898243458876798e-07,
+      "signedVolume": 4.898191812461861e-07,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0
     },
     {
       "name": "JT06 \u2014 Back fillet weld / 50 mm run",
-      "signedVolume": 4.898242651910006e-07,
+      "signedVolume": 4.898191005504852e-07,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0

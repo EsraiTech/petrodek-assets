@@ -4,10 +4,10 @@
   "scale": "1:5 at 100% print",
   "pages": 1,
   "source": "hold-down-dimensions.json",
-  "holeCentreToBottomMM": 283.0,
+  "holeCentreToBottomMM": 305.0,
   "overallMM": [
     1090,
-    643.0
+    665.0
   ],
   "partsOnly": [
     "2A",

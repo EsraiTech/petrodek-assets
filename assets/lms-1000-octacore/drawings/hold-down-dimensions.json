@@ -1,11 +1,11 @@
 {
   "units": "mm",
-  "source": "Native CAD Item 2, current 283 mm correction",
+  "source": "Native CAD Item 2, current 305 mm correction",
   "holeRowY": -354.0,
-  "lowestPointY": -637.0,
+  "lowestPointY": -659.0,
   "highestPointY": 6.0,
-  "holeCentreToBottom": 283.0,
-  "overallHeight": 643.0,
+  "holeCentreToBottom": 305.0,
+  "overallHeight": 665.0,
   "overallWidth": 1090,
   "rodDiameter": 16,
   "rodLength": 1050.0,
@@ -31,7 +31,7 @@
       "name": "2A.1 \u2014 Upright / 50 x 5 MS flat / upper return removed",
       "bounds": [
         -5.0,
-        -621.0,
+        -643.0,
         -465.0,
         0.0,
         0.0,
@@ -40,22 +40,22 @@
       "vertices": [
         [
           -5.0,
-          -621.0,
+          -643.0,
           -465.0
         ],
         [
           -5.0,
-          -621.0,
+          -643.0,
           -415.0
         ],
         [
           0.0,
-          -621.0,
+          -643.0,
           -465.0
         ],
         [
           0.0,
-          -621.0,
+          -643.0,
           -415.0
         ],
         [
@@ -94,7 +94,7 @@
       "name": "2A.2 \u2014 Upright / 50 x 5 MS flat / upper return removed",
       "bounds": [
         -5.0,
-        -621.0,
+        -643.0,
         415.0,
         0.0,
         0.0,
@@ -103,22 +103,22 @@
       "vertices": [
         [
           -5.0,
-          -621.0,
+          -643.0,
           415.0
         ],
         [
           -5.0,
-          -621.0,
+          -643.0,
           465.0
         ],
         [
           0.0,
-          -621.0,
+          -643.0,
           415.0
         ],
         [
           0.0,
-          -621.0,
+          -643.0,
           465.0
         ],
         [
@@ -157,21 +157,21 @@
       "name": "2B \u2014 Lower round bar / diameter 16 x 1050",
       "bounds": [
         -10.5,
-        -637.0,
+        -659.0,
         -525.0,
         5.5,
-        -621.0,
+        -643.0,
         525.0
       ],
       "vertices": [
         [
           5.5,
-          -629.0,
+          -651.0,
           525.0
         ],
         [
           5.5,
-          -629.0,
+          -651.0,
           -525.0
         ]
       ]

@@ -16,7 +16,7 @@
   ],
   "crossHoles": 12,
   "weldLegCallout": 5,
-  "currentStatus": "User-corrected design: 2A upper returns removed, body and rod positions retained",
+  "currentStatus": "User-selected option 1: 2C and top mount fixed; lower uprights extended 22 mm, rod and foam lowered 22 mm; hole row to bar bottom 305 mm",
   "structure": "Existing DDFR shell, decks and inward rim angle retained; context only",
   "excluded": [
     "Foam core",
@@ -26,7 +26,7 @@
     "Unspecified fasteners"
   ],
   "reviewItems": [
-    "2A blank planning after upper return removal: earlier blank 691 mm, retained straight body 621 mm",
+    "2A blank planning after upper return removal: earlier blank 691 mm, current straight body 643 mm after 22 mm extension",
     "Centre-line butt-weld details",
     "2F corner details and welding procedure/root fit/penetration; top and centre square butt types and face lengths confirmed",
     "Galvanising allowance and tolerances",
@@ -40,14 +40,15 @@
       5
     ],
     "historicalSourceBlankLength": 691,
-    "retainedBodyHeight": 621,
+    "retainedBodyHeight": 643,
     "upperReturnRemoved": true,
     "upperSlotsRemoved": true,
     "xBounds": [
       -5,
       0
     ],
-    "planningStatus": "Earlier 691 mm blank input retained in history; new straight-part blank planning must match the retained 621 mm body. Upright and rod poses retained."
+    "planningStatus": "User-selected 22 mm lower extension: current straight body 643 mm. Historical source blank 691 mm is not a new manufacturing blank specification.",
+    "lowerExtension": 22
   },
   "2C": {
     "quantity": 1,
@@ -204,9 +205,10 @@
   },
   "confirmedVerticalDatum": {
     "holeRowLocalYMM": -354,
-    "rodCentreLocalYMM": -629,
-    "rodLowestPointLocalYMM": -637,
-    "holeCentreToBottomMM": 283,
-    "change": "2C, 2D and aligned 2A holes moved up 76 mm; upright and lower rod lengths retained"
+    "rodCentreLocalYMM": -651,
+    "rodLowestPointLocalYMM": -659,
+    "holeCentreToBottomMM": 305,
+    "change": "2C and mounting row held fixed at Y=-354 mm; lower uprights extended 22 mm and rod lowered 22 mm",
+    "overallHeightMM": 665
   }
 }

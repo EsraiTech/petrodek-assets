@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import {annotationLayer,JOINTS} from './annotations.js?v=09';
-import {HOLD_DOWN_SOLIDS,SQUARE_BUTT_RUNS,ROD_WELD_RUNS} from './hold-down-solids.js?v=09';
+import {annotationLayer,JOINTS} from './annotations.js?v=10';
+import {HOLD_DOWN_SOLIDS,SQUARE_BUTT_RUNS,ROD_WELD_RUNS} from './hold-down-solids.js?v=10';
 import {OrbitControls} from '../ddfr-rim-section/vendor/OrbitControls.js';
 import {GLTFExporter} from '../ddfr-rim-section/vendor/GLTFExporter.js';
 
@@ -62,7 +62,7 @@ function probeWeldFaces(){scene.updateMatrixWorld(true);return SQUARE_BUTT_RUNS.
 for(const side of ['front','back'])document.getElementById('joint-'+side).onclick=()=>jointFace(side);
 let verticalSpan=2.02;
 function resize(){const {width,height}=host.getBoundingClientRect(),aspect=width/height;camera.left=-verticalSpan*aspect/2;camera.right=verticalSpan*aspect/2;camera.top=verticalSpan/2;camera.bottom=-verticalSpan/2;camera.updateProjectionMatrix();renderer.setSize(width,height);}
-function view(mode='iso'){renderer.shadowMap.enabled=true;camera.zoom=1;verticalSpan=1.62;let target=new THREE.Vector3(.015,-.22,0);if(mode==='context'){verticalSpan=1.95;target.set(.015,-.30,0);}if(mode==='front'){verticalSpan=1.85;camera.position.copy(target).add(new THREE.Vector3(-5,0,0));}else if(mode==='angle'){verticalSpan=.29;target.set(.028,.094,-.435);camera.position.copy(target).add(new THREE.Vector3(-1,.8,2));}else if(mode==='bottom'){verticalSpan=.25;target.set(-.002,-.498,.435);camera.position.copy(target).add(new THREE.Vector3(-1,.35,2));}else if(mode==='side')camera.position.copy(target).add(new THREE.Vector3(0,0,5));else camera.position.copy(target).add(new THREE.Vector3(-2.7,1.25,4));controls.target.copy(target);camera.lookAt(target);controls.update();resize();render();}
+function view(mode='iso'){renderer.shadowMap.enabled=true;camera.zoom=1;verticalSpan=1.62;let target=new THREE.Vector3(.015,-.22,0);if(mode==='context'){verticalSpan=1.95;target.set(.015,-.30,0);}if(mode==='front'){verticalSpan=1.85;camera.position.copy(target).add(new THREE.Vector3(-5,0,0));}else if(mode==='angle'){verticalSpan=.29;target.set(.028,.094,-.435);camera.position.copy(target).add(new THREE.Vector3(-1,.8,2));}else if(mode==='bottom'){verticalSpan=.25;target.set(-.002,-.520,.435);camera.position.copy(target).add(new THREE.Vector3(-1,.35,2));}else if(mode==='side')camera.position.copy(target).add(new THREE.Vector3(0,0,5));else camera.position.copy(target).add(new THREE.Vector3(-2.7,1.25,4));controls.target.copy(target);camera.lookAt(target);controls.update();resize();render();}
 function render(){renderer.render(scene,camera);labels.update();}new ResizeObserver(()=>{resize();render();}).observe(host);controls.addEventListener('change',render);for(const id of ['iso','front','side','angle','bottom'])document.getElementById(id).onclick=()=>view(id);
 function download(data,name){const a=document.createElement('a');a.href=typeof data==='string'?data:URL.createObjectURL(data);a.download=name;a.click();if(typeof data!=='string')setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 async function png(){render();const c=document.createElement('canvas'),src=renderer.domElement;c.width=src.width;c.height=src.height;const ctx=c.getContext('2d');ctx.drawImage(src,0,0);const xml=new XMLSerializer().serializeToString(labels.svg),url=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml'}));const im=new Image();im.src=url;await im.decode();ctx.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);return c.toDataURL('image/png');}

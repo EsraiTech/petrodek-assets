@@ -1,14 +1,14 @@
 {
   "units": "mm",
   "holeRowY": -354.0000021457672,
-  "rodBottomY": -636.9975209236145,
-  "holeCentreToBarBottom": 282.9975187778473,
-  "foamHeight": 305.00003695487976,
-  "foamTopY": -331.9999873638153,
-  "foamBottomY": -637.0000243186951,
+  "rodBottomY": -658.9975357055664,
+  "holeCentreToBarBottom": 304.9975335597992,
+  "foamHeight": 304.999977350235,
+  "foamTopY": -354.0000021457672,
+  "foamBottomY": -658.9999794960022,
   "topOf2CY": -328.99999618530273,
-  "foamTopAboveHoleRow": 22.000014781951904,
-  "foamTopBelow2CTop": 2.9999911785125732,
-  "foamBottomToBarBottom": -0.0025033950805664062,
+  "foamTopAboveHoleRow": 0,
+  "foamTopBelow2CTop": 25.000005960464478,
+  "foamBottomToBarBottom": -0.0024437904357910156,
   "checks": "Passed on actual rendered mesh bounds; tolerance 0.01 mm; native CAD datums are exact"
 }

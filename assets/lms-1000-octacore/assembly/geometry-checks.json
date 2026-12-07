@@ -1,8 +1,8 @@
 {
   "rows": [
     {
-      "name": "Item 1 \u2014 Wrapped Seal Casing / 2 mm rubber / 1200 developed x 3000",
-      "volumeM3": 0.00719886736343428,
+      "name": "Item 1 \u2014 Wrapped Seal Casing / 2 mm rubber / 1200 blank x 3000",
+      "volumeM3": 0.007280637149383656,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0,
@@ -10,7 +10,9 @@
       "metadata": {
         "item": "1",
         "topYMM": -329,
-        "developedWidthMM": 1200,
+        "blankWidthMM": 1200,
+        "developedWidthMM": 1213.635883736016,
+        "installedStretchPercent": 1.1363236446680025,
         "lengthMM": 3000,
         "thicknessMM": 2,
         "holesDiameterMM": 11,
@@ -39,7 +41,7 @@
     },
     {
       "name": "Item 3 \u2014 Foam Block / 305 mm across flats x 3000",
-      "volumeM3": 0.23119332156018274,
+      "volumeM3": 0.2311932829958166,
       "degenerate": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0,
@@ -50,7 +52,7 @@
         "lengthMM": 3000,
         "centreMM": [
           -160.52345803738757,
-          -484.5,
+          -506.5,
           0
         ],
         "compressed": false,
@@ -518,15 +520,15 @@
   "nuts": 3,
   "dimensionalDatumsM": {
     "holeRowY": -0.354,
-    "barBottomY": -0.637,
+    "barBottomY": -0.659,
     "foamHeight": 0.305,
-    "foamTopY": -0.33199999999999996,
-    "foamBottomY": -0.637,
+    "foamTopY": -0.354,
+    "foamBottomY": -0.6589999999999999,
     "foamX": -0.16052345803738757
   },
   "glb": {
     "meshes": 52,
-    "bytes": 6251752,
+    "bytes": 6251832,
     "washerMetadataCount": 6
   },
   "mobile": {
