@@ -1,0 +1,56 @@
+{
+  "units": "mm",
+  "basis": "actualRenderedSection",
+  "checks": {
+    "foamRadiallyCompressed": true,
+    "foamHeight305": true,
+    "casingWidth1200": true,
+    "casingTouchesShell": true,
+    "2ESlotCentreMatchesAngle35": true,
+    "TPUUnder2EOnAngle": true,
+    "M10UnderHeadLength60": true,
+    "fiveRimBoltSets": true,
+    "headsUnderAngle": true,
+    "allNativeSolidsValid": true,
+    "noSolidClashes": true
+  },
+  "clashes": [],
+  "rimSpaceMM": 280.0,
+  "rimPlateHeightMM": 1159.4399999999998,
+  "localToTankMM": [
+    -15,
+    125.4,
+    0
+  ],
+  "foamRadialWidthMM": 254.47654196261243,
+  "foamRadialCompressionPercent": 16.56506820897953,
+  "foamHeightMM": 305,
+  "casingBlankMM": 1200,
+  "casingTautEnvelopeMM": 1122.917261658466,
+  "casingUpperGatherMM": 77.08273834153397,
+  "casingInstalledPathMM": 1199.9999999999998,
+  "foamBottomYMM": -533.6,
+  "liquidYMM": -859.4399999999998,
+  "foamAboveLiquidMM": 325.8399999999998,
+  "liquidContact": false,
+  "rimBoltCount": 5,
+  "washersPerRimBolt": 2,
+  "rimBoltUnderHeadMM": 60,
+  "rimBoltTipAboveNutMM": 35.599999999999994,
+  "physicalRenderMeshCount": 83,
+  "nativeSolidCount": 67,
+  "assumptions": {
+    "basis": "actualRenderedSection",
+    "units": "mm",
+    "rimBolt": {
+      "diameter": 10,
+      "lengthUnderHead": 60,
+      "washersPerBolt": 2,
+      "nutsPerBolt": 1,
+      "headPosition": "Under rim angle"
+    },
+    "contextLength": 3000,
+    "foamModel": "Radial geometric compression only; uncompressed 305 mm octagon, vertical height and tangential length retained. Forces and bulging not calculated.",
+    "contextModel": "Local tangent section, using existing MEKSEAL section datums. Tank curvature omitted in this fit view."
+  }
+}

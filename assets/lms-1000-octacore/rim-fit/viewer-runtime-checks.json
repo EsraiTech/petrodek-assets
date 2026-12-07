@@ -1,0 +1,13 @@
+{
+  "runtime": "passed",
+  "realThreeGeometryMath": true,
+  "physicalParts": 83,
+  "rimBolts": 5,
+  "washersPerBolt": 2,
+  "boltLengthMM": 60,
+  "headsUnderAngle": true,
+  "foamOnlyView": true,
+  "shellToggle": true,
+  "exportExcludesLiquidAnnotation": true,
+  "webGLVisualQA": false
+}
