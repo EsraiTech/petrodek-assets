@@ -4,6 +4,8 @@
   "checks": {
     "foamRadiallyCompressed": true,
     "foamHeight305": true,
+    "topCasingSnug": true,
+    "foamPushedDown": true,
     "casingWidth1200": true,
     "casingTouchesShell": true,
     "2ESlotCentreMatchesAngle35": true,
@@ -22,16 +24,20 @@
     125.4,
     0
   ],
-  "foamRadialWidthMM": 254.47654196261243,
-  "foamRadialCompressionPercent": 16.56506820897953,
+  "foamRadialWidthMM": 251.5,
+  "foamRadialCompressionPercent": 17.540983606557383,
   "foamHeightMM": 305,
   "casingBlankMM": 1200,
-  "casingTautEnvelopeMM": 1122.917261658466,
-  "casingUpperGatherMM": 77.08273834153397,
+  "casingTautEnvelopeMM": 1199.9999999999998,
+  "casingUpperGatherMM": 0,
+  "installationDropMM": 116.45545204186513,
+  "foamRodRadialClearanceMM": 0.5,
+  "foamTopYMM": -345.0554520418651,
+  "barrierColour": "#96552f",
   "casingInstalledPathMM": 1199.9999999999998,
-  "foamBottomYMM": -533.6,
+  "foamBottomYMM": -650.0554520418651,
   "liquidYMM": -859.4399999999998,
-  "foamAboveLiquidMM": 325.8399999999998,
+  "foamAboveLiquidMM": 209.3845479581347,
   "liquidContact": false,
   "rimBoltCount": 5,
   "washersPerRimBolt": 2,
@@ -50,7 +56,13 @@
       "headPosition": "Under rim angle"
     },
     "contextLength": 3000,
-    "foamModel": "Radial geometric compression only; uncompressed 305 mm octagon, vertical height and tangential length retained. Forces and bulging not calculated.",
-    "contextModel": "Local tangent section, using existing MEKSEAL section datums. Tank curvature omitted in this fit view."
+    "foamModel": "Geometric radial compression and downward seating to a snug 1200 mm casing envelope; uncompressed 305 mm octagon, vertical height and tangential length retained. Forces and bulging not calculated.",
+    "contextModel": "Local tangent section, using existing MEKSEAL section datums. Tank curvature omitted in this fit view.",
+    "installation": {
+      "mode": "Push foam and casing downward until top casing fits snug",
+      "solve": "Retain 1200 mm developed casing width and fixed clamps; solve downward foam position for taut envelope with no upper gather",
+      "barrierColour": "#96552f",
+      "barrierColourPurpose": "Brown for visibility; thickness and mounting unchanged"
+    }
   }
 }

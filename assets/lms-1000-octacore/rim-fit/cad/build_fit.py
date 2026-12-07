@@ -28,13 +28,18 @@ for p in load(octa/'assembly/assembly-solids.js'):
  ps=p['positions'];meta={**p['meta'],'localToTankMM':[tx,ty,0]}
  if 'xBoundsMM' in meta:meta['xBoundsMM']=[x+tx for x in meta['xBoundsMM']]
  meta['axisYMM']=-354+ty
+ if p['kind']=='vapourBarrier':
+  p={**p,'name':p['name'].replace('dark grey','brown visibility finish')}
+  meta.update(colour='#96552f',colourPurpose='Brown for visibility; no geometry change')
  render.append({**p,'positions':[v+([tx/1000,ty/1000,0][i%3]) for i,v in enumerate(ps)],'meta':meta})
-# Compress the core toward its retained rim-side face, accounting for 2 mm casing plus .5 mm layout clearance.
-oldRight=-160.52345803738757+152.5+tx;left=d['shellInnerX']+2.5;foamWidth=oldRight-left;assert 0<foamWidth<305
-foamX=(left+oldRight)/2;foamY=-506.5+ty;scale=foamWidth/305;a=152.5;b=a*(math.sqrt(2)-1)
-verts=[(foamX+x*scale,foamY+y) for x,y in [(a,b),(b,a),(-b,a),(-a,b),(-a,-b),(-b,-a),(b,-a),(a,-b)]]
+# Compress radially, then push the foam down until the unchanged casing is snug.
+# Downward seating brings the foam beside the rod's full diameter.
+# Reserve 0.5 mm layout clearance from its shell-side tangent.
+previousRight=-160.52345803738757+152.5+tx
+rodShellTangent=tx-2.5-8
+oldRight=min(previousRight,rodShellTangent-.5);left=d['shellInnerX']+2.5;foamWidth=oldRight-left;assert 0<foamWidth<305
+foamX=(left+oldRight)/2;originalFoamY=-506.5+ty;scale=foamWidth/305;a=152.5;b=a*(math.sqrt(2)-1)
 face=lambda points:Part.Face(Part.makePolygon([V(x,y,-half) for x,y in points+[points[0]]]))
-foam=add('Item 3 — Radially Compressed Foam / 305 mm original AF',face(verts).extrude(V(0,0,L)),'foam',{'item':'3','uncompressedAcrossFlatsMM':305,'installedRadialWidthMM':foamWidth,'radialCompressionPercent':(1-scale)*100,'heightMM':305,'lengthMM':L,'centreMM':[foamX,foamY,0],'model':'Geometric radial compression; no load, bulge or constitutive analysis'})
 def normal(p,q):
  dx,dy=q[0]-p[0],q[1]-p[1];l=math.hypot(dx,dy);return(dy/l,-dx/l)
 def offset(points,dist,closed=True):
@@ -42,8 +47,6 @@ def offset(points,dist,closed=True):
  for i,p in enumerate(points):
   n0=normal(points[i-1],p) if closed or i else normal(p,points[i+1]);n1=normal(p,points[(i+1)%len(points)]) if closed or i<len(points)-1 else n0;den=1+n0[0]*n1[0]+n0[1]*n1[1];out.append((p[0]+dist*(n0[0]+n1[0])/den,p[1]+dist*(n0[1]+n1[1])/den))
  return out
-# Foam vertices are CCW; positive offset is outward.
-expanded=offset(verts,1.5)
 def hull(ps):
  ps=sorted(set(ps));cross=lambda o,a,b:(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);lo=[];hi=[]
  for p in ps:
@@ -53,26 +56,25 @@ def hull(ps):
   while len(hi)>1 and cross(hi[-2],hi[-1],p)<=0:hi.pop()
   hi.append(p)
  return lo[:-1]+hi[:-1]
-anchor=(tx+1,ty-379);h=hull(expanded+[(tx-2.5+9.5*math.cos(2*math.pi*i/128),ty-651+9.5*math.sin(2*math.pi*i/128)) for i in range(128)]+[anchor]);i=h.index(anchor);h=h[i:]+h[:i]
-if h[1][0]<h[-1][0]:h=[h[0]]+h[:0:-1]
-front=(tx-6,ty-379);start=(tx+1,ty-329);end=(tx-6,ty-329)
+anchor=(tx+1,ty-379);front=(tx-6,ty-379);start=(tx+1,ty-329);end=(tx-6,ty-329)
+rodEnvelope=[(tx-2.5+9.5*math.cos(2*math.pi*i/128),ty-651+9.5*math.sin(2*math.pi*i/128)) for i in range(128)]
 length=lambda p:sum(math.dist(x,y) for x,y in zip(p,p[1:]))
-taut=[start]+h+[front,end];tautWidth=length(taut)
-# Gather excess blank length as a smooth upper pouch, clear of the rigid framework and bolt tips.
-assert abs(h[-1][1]-h[-2][1])<1e-6
-P=h[-2];K=(-70,foamY+152.5-15);C0=((P[0]+K[0])/2,max(P[1],K[1]))
-def gathered(H):
- C=(C0[0],C0[1]+H);curve=[((1-t)**2*P[0]+2*(1-t)*t*C[0]+t*t*K[0],(1-t)**2*P[1]+2*(1-t)*t*C[1]+t*t*K[1]) for t in [i/160 for i in range(1,161)]]
- return[start]+h[:-1]+curve+[front,end]
-lo,hi=0,700
-assert length(gathered(lo))<1200<length(gathered(hi))
+def profile(drop):
+ cy=originalFoamY-drop;v=[(foamX+x*scale,cy+y) for x,y in [(a,b),(b,a),(-b,a),(-a,b),(-a,-b),(-b,-a),(b,-a),(a,-b)]]
+ h=hull(offset(v,1.5)+rodEnvelope+[anchor]);i=h.index(anchor);h=h[i:]+h[:i]
+ if h[1][0]<h[-1][0]:h=[h[0]]+h[:0:-1]
+ return v,[start]+h+[front,end]
+lo,hi=0,500
+assert length(profile(lo)[1])<1200<length(profile(hi)[1])
 for _ in range(70):
- H=(lo+hi)/2
- if length(gathered(H))<1200:lo=H
- else:hi=H
-path=gathered(H);outside=offset(path,-1,False);inside=offset(path,1,False);casing=face(outside+inside[::-1]).extrude(V(0,0,L))
+ drop=(lo+hi)/2
+ if length(profile(drop)[1])<1200:lo=drop
+ else:hi=drop
+verts,path=profile(drop);foamY=originalFoamY-drop;tautWidth=length(path)
+foam=add('Item 3 — Radially Compressed Foam / Pushed Down To Snug Casing',face(verts).extrude(V(0,0,L)),'foam',{'item':'3','uncompressedAcrossFlatsMM':305,'installedRadialWidthMM':foamWidth,'radialCompressionPercent':(1-scale)*100,'heightMM':305,'lengthMM':L,'centreMM':[foamX,foamY,0],'installationDropMM':drop,'model':'Geometric radial compression and downward seating; no load, bulge or constitutive analysis'})
+outside=offset(path,-1,False);inside=offset(path,1,False);casing=face(outside+inside[::-1]).extrude(V(0,0,L))
 for z in [-220,0,220]:casing=casing.cut(Part.makeCylinder(5.5,20,V(tx-10,ty-354,z),V(1,0,0)))
-casing=add('Item 1 — Seal Casing / Compressed Fit With Upper Gather',casing,'rubber',{'item':'1','blankWidthMM':1200,'installedDevelopedWidthMM':length(path),'thicknessMM':2,'lengthMM':L,'tautEnvelopeWidthMM':tautWidth,'gatherAllowanceMM':1200-tautWidth,'gatherControlHeightMM':H,'model':'Illustrative smooth upper gather preserves blank length; fold mechanics and strain not validated'})
+casing=add('Item 1 — Seal Casing / Snug Top After Downward Installation',casing,'rubber',{'item':'1','blankWidthMM':1200,'installedDevelopedWidthMM':length(path),'thicknessMM':2,'lengthMM':L,'tautEnvelopeWidthMM':tautWidth,'gatherAllowanceMM':0,'installationDropMM':drop,'neutralProfileMM':path,'fixedClampTopYMM':ty-329,'fixedHoleRowYMM':ty-354,'model':'Taut geometric envelope around foam and rod; fixed attachment edges, unchanged 1200 mm blank, no upper gather. Contact deformation and forces not solved'})
 # Existing structural section, represented as a local tangent cut over the 3 m bay.
 box=lambda x,y,z,dx,dy,dz:Part.makeBox(dx,dy,dz,V(x,y,z))
 shell=add('Tank Shell — Local Tangent / Illustrative 12 mm',box(d['shellInnerX']-12,d['rimBottom']-120,-half,12,250-d['rimBottom']+120,L),'shell')
@@ -101,7 +103,11 @@ for i,(na,a,ka) in enumerate(solids):
   if not a.BoundBox.intersect(b.BoundBox):continue
   v=a.common(b).Volume
   if v>1e-4:clashes.append({'parts':[na,nb],'volumeMM3':v})
-checks={'foamRadiallyCompressed':0<foamWidth<305,'foamHeight305':abs(foam.BoundBox.YLength-305)<1e-7,'casingWidth1200':abs(length(path)-1200)<1e-7,'casingTouchesShell':abs(casing.BoundBox.XMin-d['shellInnerX'])<1e-5,'2ESlotCentreMatchesAngle35':50+tx==35,'TPUUnder2EOnAngle':abs(ty-.4-d['angleTop'])<1e-7,'M10UnderHeadLength60':True,'fiveRimBoltSets':len(stations)==5,'headsUnderAngle':117<119,'allNativeSolidsValid':all(x.isValid() for _,x,_ in solids),'noSolidClashes':not clashes}
-report={'units':'mm','basis':s['basis'],'checks':checks,'clashes':clashes,'rimSpaceMM':d['rimSpace'],'rimPlateHeightMM':d['rimPlateHeight'],'localToTankMM':[tx,ty,0],'foamRadialWidthMM':foamWidth,'foamRadialCompressionPercent':(1-scale)*100,'foamHeightMM':305,'casingBlankMM':1200,'casingTautEnvelopeMM':tautWidth,'casingUpperGatherMM':1200-tautWidth,'casingInstalledPathMM':length(path),'foamBottomYMM':foam.BoundBox.YMin,'liquidYMM':d['liquidY'],'foamAboveLiquidMM':foam.BoundBox.YMin-d['liquidY'],'liquidContact':foam.BoundBox.YMin<=d['liquidY'],'rimBoltCount':5,'washersPerRimBolt':2,'rimBoltUnderHeadMM':60,'rimBoltTipAboveNutMM':177-nutTop,'physicalRenderMeshCount':len(render),'nativeSolidCount':len(solids),'assumptions':s}
+checks={'foamRadiallyCompressed':0<foamWidth<305,'foamHeight305':abs(foam.BoundBox.YLength-305)<1e-7,'topCasingSnug':abs(tautWidth-1200)<1e-7,'foamPushedDown':drop>0,'casingWidth1200':abs(length(path)-1200)<1e-7,'casingTouchesShell':abs(casing.BoundBox.XMin-d['shellInnerX'])<1e-5,'2ESlotCentreMatchesAngle35':50+tx==35,'TPUUnder2EOnAngle':abs(ty-.4-d['angleTop'])<1e-7,'M10UnderHeadLength60':True,'fiveRimBoltSets':len(stations)==5,'headsUnderAngle':117<119,'allNativeSolidsValid':all(x.isValid() for _,x,_ in solids),'noSolidClashes':not clashes}
+report={'units':'mm','basis':s['basis'],'checks':checks,'clashes':clashes,'rimSpaceMM':d['rimSpace'],'rimPlateHeightMM':d['rimPlateHeight'],'localToTankMM':[tx,ty,0],'foamRadialWidthMM':foamWidth,'foamRadialCompressionPercent':(1-scale)*100,'foamHeightMM':305,'casingBlankMM':1200,'casingTautEnvelopeMM':tautWidth,'casingUpperGatherMM':0,'installationDropMM':drop,'foamRodRadialClearanceMM':rodShellTangent-oldRight,'foamTopYMM':foam.BoundBox.YMax,'barrierColour':'#96552f','casingInstalledPathMM':length(path),'foamBottomYMM':foam.BoundBox.YMin,'liquidYMM':d['liquidY'],'foamAboveLiquidMM':foam.BoundBox.YMin-d['liquidY'],'liquidContact':foam.BoundBox.YMin<=d['liquidY'],'rimBoltCount':5,'washersPerRimBolt':2,'rimBoltUnderHeadMM':60,'rimBoltTipAboveNutMM':177-nutTop,'physicalRenderMeshCount':len(render),'nativeSolidCount':len(solids),'assumptions':s}
 (r/'fit-checks.json').write_text(json.dumps(report,indent=2)+'\n');assert all(checks.values()),report
+for o in doc.Objects:
+ if 'Primary Vapour Barrier' in o.Label:
+  o.Label=o.Label.replace('dark grey','brown visibility finish')
+  o.addProperty('App::PropertyString','DisplayColour','Material');o.DisplayColour='#96552f (brown for visibility)'
 A.setActiveDocument(doc.Name);doc.recompute();doc.saveAs(str(r/'Octacore-Rim-Fit.FCStd'));(base/'installed-parts.js').write_text('export const INSTALLED_PARTS='+json.dumps(render,separators=(',',':'))+';\nexport const FIT='+json.dumps(report,separators=(',',':'))+';\n');print(json.dumps(report))

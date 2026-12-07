@@ -1,0 +1,12 @@
+{
+  "baseline": "84748e7",
+  "rigidRenderMeshesUnmoved": 81,
+  "foamDropMM": 116.45545204186513,
+  "casingDevelopedWidthMM": 1200,
+  "topSnug": true,
+  "clampingEndsUnmoved": true,
+  "noGather": true,
+  "rodClearanceMM": 0.5,
+  "nativeClashChecks": "passed",
+  "webGLVisualQA": false
+}

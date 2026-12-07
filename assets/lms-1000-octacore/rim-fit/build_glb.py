@@ -33,7 +33,7 @@ for p in parts:
  if p['index']:primitive['indices']=accessor(p['index'],'SCALAR',34963)
  doc['meshes'].append({'name':p['name'],'primitives':[primitive]});doc['nodes'].append({'name':p['name'],'mesh':len(doc['meshes'])-1,'extras':p['meta']});doc['scenes'][0]['nodes'].append(len(doc['nodes'])-1)
  # Topology audit of the newly added thin sheet using actual Float32 mesh positions.
- if kind=='vapourBarrier':
+ if kind in ['vapourBarrier','foam','rubber']:
   pos=np.frombuffer(base64.b64decode(p['position']['data']),dtype='<f4').reshape(-1,3);ids=np.arange(len(pos)) if not p['index'] else np.frombuffer(base64.b64decode(p['index']['data']),dtype='<u4' if p['index']['type']=='Uint32Array' else '<u2');tri=pos[ids.reshape(-1,3)].astype(float);volume=np.einsum('ij,ij->i',tri[:,0],np.cross(tri[:,1],tri[:,2])).sum()/6;deg=int((np.linalg.norm(np.cross(tri[:,1]-tri[:,0],tri[:,2]-tri[:,0]),axis=1)<1e-15).sum());assert volume>0
   edges={}
   for t in np.round(tri*1e8).astype(np.int64):
@@ -41,8 +41,8 @@ for p in parts:
    for i in range(3):
     e=tuple(sorted((keys[i],keys[(i+1)%3])));edges[e]=edges.get(e,0)+1
   opened=sum(n==1 for n in edges.values());nonmanifold=sum(n>2 for n in edges.values());assert opened==nonmanifold==deg==0,(opened,nonmanifold,deg)
-  topology.append({'name':p['name'],'signedVolumeM3':float(volume),'nearZeroAreaTriangles':deg,'openEdges':opened,'nonManifoldEdges':nonmanifold,'nominalThicknessMM':p['meta']['thicknessMM']})
+  topology.append({'name':p['name'],'signedVolumeM3':float(volume),'nearZeroAreaTriangles':deg,'openEdges':opened,'nonManifoldEdges':nonmanifold,'nominalThicknessMM':p['meta'].get('thicknessMM')})
 while len(blob)%4:blob.append(0)
 doc['buffers'][0]['byteLength']=len(blob);j=json.dumps(doc,separators=(',',':')).encode();j+=b' '*((-len(j))%4);out=struct.pack('<III',0x46546c67,2,12+8+len(j)+8+len(blob))+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(blob),0x004e4942)+blob;(r/'Octacore-Rim-Fit.glb').write_bytes(out)
 assert len(doc['nodes'])==83 and len([n for n in doc['nodes'] if n['extras'].get('kind')=='vapourBarrier'])==1
-report={'meshCount':83,'embeddedTextures':6,'bytes':len(out),'newBarrierTopology':topology,'source':'Actual Three.js BufferGeometry; retained deterministic PBR map artifacts','webGLVisualQA':False};(r/'export-checks.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
+report={'meshCount':83,'embeddedTextures':6,'bytes':len(out),'changedSoftPartTopology':topology,'source':'Actual Three.js BufferGeometry; retained deterministic PBR map artifacts','webGLVisualQA':False};(r/'export-checks.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))
