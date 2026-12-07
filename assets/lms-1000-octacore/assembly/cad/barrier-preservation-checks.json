@@ -1,0 +1,188 @@
+{
+  "baselineCommit": "7d6e64d",
+  "result": "All comparison checks passed",
+  "newPart": "Primary Vapour Barrier / 0.4 mm",
+  "originalParts": [
+    {
+      "part": "2A.1 \u2014 Upright / 50 x 5 MS flat / upper return removed",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "2A.2 \u2014 Upright / 50 x 5 MS flat / upper return removed",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "2B \u2014 Lower round bar / diameter 16 x 1050",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "2C \u2014 Between-upright flat / 50 x 5 x 830",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "2D.1 \u2014 Outward flange flat / 50 x 5 x 80",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "2D.2 \u2014 Outward flange flat / 50 x 5 x 80",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "2E \u2014 Top mounting flat / 75 x 6 x 1090",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "2F.1 \u2014 Triangular gusset / 50 x 5 stock",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "2F.2 \u2014 Triangular gusset / 50 x 5 stock",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "2F.3 \u2014 Triangular gusset / 50 x 5 stock",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "2F.4 \u2014 Triangular gusset / 50 x 5 stock",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "JT01 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "JT05 \u2014 Front fillet weld / 50 mm run",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "JT05 \u2014 Back fillet weld / 50 mm run",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "JT02 \u2014 5 mm flush fillet / 150 mm continuous 2F-2A-2F",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "JT06 \u2014 Front fillet weld / 50 mm run",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "JT06 \u2014 Back fillet weld / 50 mm run",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "Item 1 \u2014 Wrapped Seal Casing / 2 mm rubber / 1200 blank x 3000",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "Item 3 \u2014 Foam Block / 305 mm across flats x 3000",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "Bolting Flat \u2014 650 x 40 x 3 mm / installed",
+      "deltaXMM": 0.4,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "Bolting Flat \u2014 650 x 40 x 5 mm / front return edge",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT23 \u2014 Head-side Washer / 10.5 ID x 20 OD x 2",
+      "deltaXMM": 0.4,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT23 \u2014 Nut-side Washer / 10.5 ID x 20 OD x 2",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT23 \u2014 M10 Hex Nut / shell side",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT23 \u2014 M10 Bolt Hex Head / casing-flat side",
+      "deltaXMM": 0.4,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT23 \u2014 M10 x 45 Fully Threaded Bolt / shaft",
+      "deltaXMM": 0.4,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT24 \u2014 Head-side Washer / 10.5 ID x 20 OD x 2",
+      "deltaXMM": 0.4,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT24 \u2014 Nut-side Washer / 10.5 ID x 20 OD x 2",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT24 \u2014 M10 Hex Nut / shell side",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT24 \u2014 M10 Bolt Hex Head / casing-flat side",
+      "deltaXMM": 0.4,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT24 \u2014 M10 x 45 Fully Threaded Bolt / shaft",
+      "deltaXMM": 0.4,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT25 \u2014 Head-side Washer / 10.5 ID x 20 OD x 2",
+      "deltaXMM": 0.4,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT25 \u2014 Nut-side Washer / 10.5 ID x 20 OD x 2",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT25 \u2014 M10 Hex Nut / shell side",
+      "deltaXMM": 0,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT25 \u2014 M10 Bolt Hex Head / casing-flat side",
+      "deltaXMM": 0.4,
+      "geometryUnchangedApartFromRigidShift": true
+    },
+    {
+      "part": "LMS-1000-JT25 \u2014 M10 x 45 Fully Threaded Bolt / shaft",
+      "deltaXMM": 0.4,
+      "geometryUnchangedApartFromRigidShift": true
+    }
+  ],
+  "fastenerCountUnchanged": true
+}

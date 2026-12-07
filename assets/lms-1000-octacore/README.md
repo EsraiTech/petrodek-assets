@@ -165,3 +165,7 @@ The 2C hole centreline is now 283 mm above the lowest edge of the lower Ø16 rod
 ## Current 305 mm lower-extension revision — 7 December 2026
 
 The user selected option 1 after reviewing the dimension chain. Keep the top mounting flat, 2C/2D elevation and all hole patterns fixed. Extend each lower 2A body by 22 mm (current retained body 643 mm) and move the rod and its JT05/JT06 fillets down 22 mm. Hole row Y remains −354 mm, rod centre is −651 mm and lowest rod edge −659 mm. The row-to-bottom distance is now 305 mm; overall height is 665 mm. Prior 283 mm notes above are revision history. The wrapped assembly lowers the unchanged 305 mm foam by 22 mm and records its casing installation strain separately from the 1200 mm blank width.
+
+## Primary Vapour Barrier
+
+[Primary Vapour Barrier inspection view](assembly/primary-vapour-barrier.html#barrier): dark-grey 0.4 mm TPU-coated fabric with its upper end under 2E and lower end flush with 2C bottom, clamped behind the Hold Down Bar under the rear 3 mm flat. The user confirmed that rear mounting arrangement.

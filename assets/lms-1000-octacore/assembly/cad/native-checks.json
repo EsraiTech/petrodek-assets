@@ -1,6 +1,12 @@
 {
   "units": "mm",
   "checks": {
+    "barrierThickness04": true,
+    "barrierUpperFreeEdge75": true,
+    "barrierUnder2E": true,
+    "barrierFlush2CBottom": true,
+    "barrierLength3000": true,
+    "barrierClearHoldDown": true,
     "holeCentreToBarBottom305": true,
     "foamHeight305": true,
     "foamBottomAtRodBottomReviewDatum": true,
@@ -39,6 +45,37 @@
   "foamHeightMM": 305,
   "foamBottomYMM": -659.0,
   "foamTopYMM": -354.0,
+  "primaryVapourBarrier": {
+    "name": "Primary Vapour Barrier",
+    "material": "TPU-coated fabric",
+    "colour": "Dark grey",
+    "thicknessMM": 0.4,
+    "lengthMM": 3000.0,
+    "topFreeEdgeXMM": 75.0,
+    "topLandingYMM": 0,
+    "bottomEdgeYMM": -379.0,
+    "centreBendRadiusMM": 5.0,
+    "developedWidthMM": 449.4539816339745,
+    "radiusStatus": "5 mm presentation bend; final blank and bend allowance not yet released",
+    "topMountStatus": "Under 2E for review; rim angle and upper fastening hardware not instantiated",
+    "contactTrimMM3": 0.004024136132110815,
+    "holeDiameterMM": 11,
+    "holePitchMM": 220,
+    "lowerMount": "Under rear 3 mm bolting flat, with JT23\u2013JT25 hardware",
+    "upperHoleZMM": [
+      -440,
+      -220,
+      0,
+      220,
+      440
+    ],
+    "lowerHoleZMM": [
+      -220,
+      0,
+      220
+    ],
+    "holeStatus": "11 mm clearance in fabric assumed to match the existing M10 interfaces"
+  },
   "assumptions": {
     "standardM10": "17 mm AF head/nut; head 6.4 mm, nut 8 mm; coarse pitch 1.5 mm",
     "washers": "10.5 ID x 20 OD x 2 mm; one at each end",
@@ -52,6 +89,7 @@
   "jointIDs": [
     "LMS-1000-JT23",
     "LMS-1000-JT24",
-    "LMS-1000-JT25"
+    "LMS-1000-JT25",
+    "LMS-1000-JT26"
   ]
 }

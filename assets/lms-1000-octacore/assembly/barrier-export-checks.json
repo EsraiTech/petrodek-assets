@@ -1,0 +1,17 @@
+{
+  "meshCount": 53,
+  "embeddedTextures": 6,
+  "bytes": 6674480,
+  "newBarrierTopology": [
+    {
+      "name": "Primary Vapour Barrier \u2014 0.4 mm TPU-coated fabric / dark grey",
+      "signedVolumeM3": 0.0005390370415482929,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": 0.4
+    }
+  ],
+  "source": "Actual Three.js BufferGeometry; retained deterministic PBR map artifacts",
+  "webGLVisualQA": false
+}

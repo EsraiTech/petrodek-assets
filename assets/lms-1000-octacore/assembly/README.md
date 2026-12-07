@@ -1,6 +1,8 @@
 # Petrodek LMS-1000 Octacore — Wrapped Foam Assembly
 
-[Interactive viewer](https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/) · [Assembly render](Octacore-First-Assembly.png) · [Foam end section](Foam-End-Section.png) · [Front clamps](Front-Nuts.png) · [Side stack](JT24-Side-Stack.png) · [Native CAD](cad/Octacore-First-Assembly.FCStd) · [GLB](Octacore-First-Assembly.glb)
+[Interactive viewer with Primary Vapour Barrier](https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/primary-vapour-barrier.html#barrier) · [Assembly render](Octacore-First-Assembly.png) · [Foam end section](Foam-End-Section.png) · [Front clamps](Front-Nuts.png) · [Side stack](JT24-Side-Stack.png) · [Native CAD](cad/Octacore-First-Assembly.FCStd) · [GLB](Octacore-First-Assembly.glb)
+
+Static WebGL screenshots linked above predate the Primary Vapour Barrier. The native CAD, interactive viewer and GLB include the new part.
 
 ## Current assembly geometry
 
@@ -23,19 +25,19 @@ The approved Hold Down Bar local frame is retained: +X toward the tank centre/de
 | Three bolt axes | Z = −220, 0, +220 mm |
 | 2C | X = −5 to 0 mm |
 | First casing edge | X = 0 to +2 mm |
-| 3 mm rear bolting flat | X = +2 to +5 mm |
+| 3 mm rear bolting flat | X = +2.4 to +5.4 mm |
 | Returned casing edge | X = −7 to −5 mm |
 | 5 mm front bolting flat | X = −12 to −7 mm |
 | Both bolting-flat top / bottom | Y = −334 / −374 mm |
 | Both bolting-flat tangential ends | Z = −325 / +325 mm |
-| Head-side washer | X = +5 to +7 mm |
+| Head-side washer | X = +5.4 to +7.4 mm |
 | Nut-side washer | X = −14 to −12 mm |
 | Nut | X = −22 to −14 mm |
-| Bolt under-head plane / tip | X = +7 / −38 mm |
+| Bolt under-head plane / tip | X = +7.4 / −37.6 mm |
 
 From back to front:
 
-**Head → washer → 3 mm flat → first casing edge → 2C → returned casing edge → 5 mm flat → washer → nut.**
+**Head → washer → 3 mm flat → Primary Vapour Barrier → first casing edge → 2C → returned casing edge → 5 mm flat → washer → nut.**
 
 The existing hole row puts the top of each 40 mm bolting flat 5 mm below the casing edges and 2C top. The three mounting identities **LMS-1000-JT23–JT25** are retained and their [register](joint-register.json) now includes both casing edges and both flats.
 
@@ -57,7 +59,7 @@ The foam end faces remain exposed for inspection at the ends of the 3,000 mm seg
 
 The M10 review components retain the prior standard dimensions: 1.5 mm coarse pitch; 17 mm across-flats head × 6.4 mm height; 17 mm across-flats hex nut × 8 mm thickness; and washers 10.5 mm ID × 20 mm OD × 2 mm thick. Hardware has the previously approved hot dip galvanised finish; coating thickness is not modelled.
 
-Native CAD represents the threaded shaft by its nominal major cylinder; the render uses a continuous helical thread over the 45 mm shaft. Internal nut threads and runout are simplified. These are review representations, not manufacturing thread definitions. The completed stack leaves **16 mm of shaft beyond the nut**, reduced from the earlier first-edge-only arrangement without changing bolt length or washer count.
+Native CAD represents the threaded shaft by its nominal major cylinder; the render uses a continuous helical thread over the 45 mm shaft. Internal nut threads and runout are simplified. These are review representations, not manufacturing thread definitions. The completed stack leaves **15.6 mm of shaft beyond the nut**, reduced from the earlier first-edge-only arrangement without changing bolt length or washer count.
 
 ## Source and verification
 
@@ -65,7 +67,7 @@ Native CAD represents the threaded shaft by its nominal major cylinder; the rend
 
 `verify_datums.py` independently measures the actual emitted Three.js mesh bounds, rather than trusting annotation values. [Dimensional checks](dimensional-checks.json) record 305 mm row-to-bar-bottom, 305 mm foam height, foam top at the row and 25 mm below 2C top.
 
-`capture.py` captures actual Three.js WebGL views: back, front, foam end section, central bolt, side stack and exploded assembly. It checks positive-volume closed manifold new meshes, the preserved 33 Hold Down Bar meshes, three bolts, six washers and three nuts, GLB metadata and mobile controls. [Render checks](geometry-checks.json) accompany the 52-mesh GLB. The same coherent PBR foam maps used by the standalone foam asset are used here.
+`capture.py` captures actual Three.js WebGL views: back, front, foam end section, central bolt, side stack and exploded assembly. It checks positive-volume closed manifold new meshes, the preserved 33 Hold Down Bar meshes, three bolts, six washers and three nuts, GLB metadata and mobile controls. [Render checks](geometry-checks.json) accompany the 53-mesh GLB. The same coherent PBR foam maps used by the standalone foam asset are used here.
 
 Assembled modes use the physical contact datums above. Exploded mode moves components only for inspection; exporting in that mode intentionally exports the currently displayed exploded arrangement.
 
@@ -79,4 +81,22 @@ The default view now opens the end section. **Show Previous Position In End View
 
 Hosted browser QA for this comparison update was unavailable: the managed preview relay could not open its browser route. Syntax, geometry-coordinate, asset-integrity and UI source checks passed; the full prior physical-model checks remain applicable because its geometry did not change.
 
-`check_viewer_runtime.mjs` also executes the assembled viewer with real Three.js geometry/camera math and mocked DOM/GPU adapters. It verifies default comparison visibility, the working checkbox and view buttons, the 22 mm marker (19.4 pixels at its test viewport), 52 physical export parts and exclusion of the annotation from that export. It is a runtime unit check, not WebGL visual QA. `lowered-22mm.html` is a fresh entry URL with the same current content-addressed modules.
+`check_viewer_runtime.mjs` also executes the assembled viewer with real Three.js geometry/camera math and mocked DOM/GPU adapters. It verifies default comparison visibility, the working checkbox and view buttons, the 22 mm marker (19.4 pixels at its test viewport), 53 physical export parts and exclusion of the annotation from that export. It is a runtime unit check, not WebGL visual QA. `lowered-22mm.html` is a fresh entry URL with the same current content-addressed modules.
+
+## Primary Vapour Barrier — 0.4 mm dark-grey TPU-coated fabric
+
+The user specified a separate Primary Vapour Barrier and confirmed its lower attachment **behind the Hold Down Bar, under the rear 3 mm flat**. It is not part of the 2 mm rubber Seal Casing. Its lower end is flush with the bottom of 2C at local Y = −379 mm; its upper landing is shown under 2E, terminating flush with the unwelded/free edge at X = 75 mm. The rim angle and its upper hardware remain uninstantiated at this stage, as requested.
+
+The existing fit datum places the 2E slot centre 25 mm from its free edge. Aligning that row with the rim-angle hole row maps local X=50 to tank-section X=35 and local X=75 to the angle free edge X=60. This mapping explains the flush-edge reference; it is not a new complete tank mounting installation.
+
+At 2C the layer order toward the deck-facing bolt heads is: **2C → 2 mm Seal Casing → 0.4 mm Primary Vapour Barrier → 3 mm flat → head-side washer → bolt head**. The same three M10 × 45 bolts and two washers/nut per bolt are retained. The rear flat, head-side washer and bolt move outward 0.4 mm to seat the added layer; front 5 mm flat, front washer/nut, Hold Down Bar, casing and foam geometry remain in their previous positions. Bolt under-head plane is now X=7.4 mm, tip X=−37.6 mm, giving 15.6 mm projection beyond the nut. JT23–JT25 register both fabric/casing layers; JT26 records the future rim-angle upper interface.
+
+The sheet is a closed 0.4 mm solid, nonmetallic dark grey (#555b60), with a subtle coating grain. It follows the common 3,000 mm section length. A 5 mm centreline bend radius is used for presentation, yielding approximately 449.454 mm developed section width; these are layout values rather than a released blank drawing. Fabric holes are Ø11 mm at the existing 220 mm M10 interface pitch: five upper holes and three lower holes. The 11 mm upper/lower punch size is a review assumption matching the earlier fabric clearance; the user specified the material thickness and landing edges, not a new punch schedule.
+
+`cad/primary_vapour_barrier.py` builds the exact thin profile. The full native check includes landing/end datums, thickness, through holes and no new steel/foam/casing/fastener clashes. A negligible 0.004 mm³ contact trim follows the existing casing miter at the lower end, rather than permitting an overlap. The **Vapour Barrier**, **Barrier Only** and visibility controls allow review of the continuous sheet and its relationship to the framework.
+
+`build_glb.py` packages actual Three.js BufferGeometry plus the retained deterministic PBR texture maps into the updated 53-mesh GLB. `check_viewer_runtime.mjs --export-payload` emits the temporary geometry input. No GPU or browser screenshot is claimed by this export path. `barrier-export-checks.json` records positive mesh volume, no near-zero-area sheet triangles, embedded texture count and part count. The managed preview route remains unavailable, so the new barrier has native, mesh and runtime checks but no new hosted WebGL visual capture.
+
+`cad/check_barrier_addition.py` checks every previous native component against Git baseline `7d6e64d`. It confirms that the foam, casing, Hold Down Bar and front stack are unchanged, while only the rear flat and head-side hardware move outward 0.4 mm. The new barrier adds one physical part.
+
+`geometry-checks.json` is retained as historical evidence from the last full WebGL capture before this barrier was added. Current added-part verification is in `cad/native-checks.json`, `cad/barrier-preservation-checks.json`, `viewer-runtime-checks.json` and `barrier-export-checks.json`. The coating-grain UV follows the sheet development continuously through its bend.

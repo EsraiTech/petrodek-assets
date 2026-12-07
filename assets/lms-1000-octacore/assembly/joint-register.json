@@ -4,47 +4,63 @@
     "name": "Item 1 Both Edges / 2C / 3 and 5 mm Bolting Flats \u2014 station -220 mm",
     "zMM": -220,
     "yMM": -354,
-    "parts": "2C + Item 1 both casing edges + 3 mm rear and 5 mm front bolting flats",
+    "parts": "2C + Item 1 both casing edges + Primary Vapour Barrier + 3 mm rear and 5 mm front bolting flats",
     "hardware": {
       "bolt": "M10 x 45 fully threaded hex head",
       "washers": 2,
       "nut": "M10 hex nut"
     },
     "orientation": "Head +X deck/back, nut -X shell/front",
-    "stackPositiveX": "nut [-22,-14]; washer [-14,-12]; 5 mm flat [-12,-7]; return casing [-7,-5]; 2C [-5,0]; first casing [0,2]; 3 mm flat [2,5]; washer [5,7]; head [7,13.4]",
-    "boltTipMM": -38,
-    "projectionBeyondNutMM": 16
+    "stackPositiveX": "nut [-22,-14]; washer [-14,-12]; 5 mm flat [-12,-7]; return casing [-7,-5]; 2C [-5,0]; first casing [0,2]; 3 mm flat [2,5]; washer [5,7]; head [7.4,13.8]",
+    "boltTipMM": -37.6,
+    "projectionBeyondNutMM": 15.6
   },
   {
     "id": "LMS-1000-JT24",
     "name": "Item 1 Both Edges / 2C / 3 and 5 mm Bolting Flats \u2014 station +0 mm",
     "zMM": 0,
     "yMM": -354,
-    "parts": "2C + Item 1 both casing edges + 3 mm rear and 5 mm front bolting flats",
+    "parts": "2C + Item 1 both casing edges + Primary Vapour Barrier + 3 mm rear and 5 mm front bolting flats",
     "hardware": {
       "bolt": "M10 x 45 fully threaded hex head",
       "washers": 2,
       "nut": "M10 hex nut"
     },
     "orientation": "Head +X deck/back, nut -X shell/front",
-    "stackPositiveX": "nut [-22,-14]; washer [-14,-12]; 5 mm flat [-12,-7]; return casing [-7,-5]; 2C [-5,0]; first casing [0,2]; 3 mm flat [2,5]; washer [5,7]; head [7,13.4]",
-    "boltTipMM": -38,
-    "projectionBeyondNutMM": 16
+    "stackPositiveX": "nut [-22,-14]; washer [-14,-12]; 5 mm flat [-12,-7]; return casing [-7,-5]; 2C [-5,0]; first casing [0,2]; 3 mm flat [2,5]; washer [5,7]; head [7.4,13.8]",
+    "boltTipMM": -37.6,
+    "projectionBeyondNutMM": 15.6
   },
   {
     "id": "LMS-1000-JT25",
     "name": "Item 1 Both Edges / 2C / 3 and 5 mm Bolting Flats \u2014 station +220 mm",
     "zMM": 220,
     "yMM": -354,
-    "parts": "2C + Item 1 both casing edges + 3 mm rear and 5 mm front bolting flats",
+    "parts": "2C + Item 1 both casing edges + Primary Vapour Barrier + 3 mm rear and 5 mm front bolting flats",
     "hardware": {
       "bolt": "M10 x 45 fully threaded hex head",
       "washers": 2,
       "nut": "M10 hex nut"
     },
     "orientation": "Head +X deck/back, nut -X shell/front",
-    "stackPositiveX": "nut [-22,-14]; washer [-14,-12]; 5 mm flat [-12,-7]; return casing [-7,-5]; 2C [-5,0]; first casing [0,2]; 3 mm flat [2,5]; washer [5,7]; head [7,13.4]",
-    "boltTipMM": -38,
-    "projectionBeyondNutMM": 16
+    "stackPositiveX": "nut [-22,-14]; washer [-14,-12]; 5 mm flat [-12,-7]; return casing [-7,-5]; 2C [-5,0]; first casing [0,2]; 3 mm flat [2,5]; washer [5,7]; head [7.4,13.8]",
+    "boltTipMM": -37.6,
+    "projectionBeyondNutMM": 15.6
+  },
+  {
+    "id": "LMS-1000-JT26",
+    "name": "Primary Vapour Barrier / Rim Angle Upper Landing",
+    "parts": "Primary Vapour Barrier / 2E / future rim-angle stack",
+    "status": "Upper edge under 2E; rim-angle hardware not instantiated at this stage",
+    "edgeXMM": 75,
+    "holeCentreXMM": 50,
+    "holeCentreToFreeEdgeMM": 25,
+    "holeZMM": [
+      -440,
+      -220,
+      0,
+      220,
+      440
+    ]
   }
 ]

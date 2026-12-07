@@ -2,8 +2,14 @@
   "mockDOMRuntime": "passed",
   "realThreeGeometryAndCameraMath": true,
   "webGLVisualQA": false,
-  "physicalParts": 52,
+  "physicalParts": 53,
   "comparisonOutlineVisible": true,
+  "primaryBarrier": {
+    "thicknessMM": 0.4,
+    "colour": "555b60",
+    "isolatedView": true,
+    "toggle": true
+  },
   "comparisonToggle": "passed",
   "dropLabel": "22 mm Lower",
   "dropMarkerPixels": 19.411764705882234,
