@@ -3,17 +3,18 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "a15f461c3660a10f42de686f4859e20312441f1e",
-  "deployment_id": "appgdep_6b16ddeed4548191abeb154c8ac87fc1",
+  "source_commit": "b00b2efc5478aff13a067a03b39f63c204d0cf2c",
+  "deployment_id": "appgdep_6b16e45745448191a0622a9ad21cb5d1",
   "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site.",
   "octacore_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/",
-  "octacore_asset_commit": "9bf10f5fd759886d485a44560225d639582d5d0d",
-  "verification": "Private Primary Vapour Barrier deployment succeeded. User-confirmed lower clamp behind Hold Down Bar under rear 3 mm flat. Dark-grey 0.4 mm TPU sheet, upper end under 2E at free edge X=75, lower end at 2C bottom Y=-379. Same fastener count; rear clamp/head stack shifts 0.4 mm. Native clash and preservation checks, 53-part runtime/material/toggle/isolation checks and updated GLB topology pass. Upper rim-angle hardware remains pending, as allowed. Live WebGL visual QA unavailable due managed preview route failure.",
+  "octacore_asset_commit": "84748e7",
+  "verification": "Private rim-fit deployment succeeded. User-confirmed 280 mm rim space. Geometric foam width 254.4765 mm; 305 mm height retained. Five M10 x 60 rim bolts, two washers and nut each, heads below angle. Native solid validity/clash checks, 83-part real Three.js geometry runtime and GLB topology checks pass. Foam bottom remains 325.84 mm above recorded liquid reference; liquid-mounted operation not established. Hosted WebGL visual QA unavailable due managed preview relay failure.",
   "octacore_material_parts_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/material-parts/",
   "octacore_bolting_flats_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/bolting-flats/",
   "octacore_assembly_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/",
   "hold_down_drawing_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/drawings/Item-2-Hold-Down-Bar-Dimensions.pdf",
   "rim_section_drawing_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/mekseal-1000-section/drawings/Mekseal-1000-Outer-Rim-Section-Dimensions.pdf",
   "octacore_position_check_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/lowered-22mm.html",
-  "primary_vapour_barrier_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/primary-vapour-barrier.html#barrier"
+  "primary_vapour_barrier_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/primary-vapour-barrier.html#barrier",
+  "octacore_rim_fit_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/rim-fit/"
 }
