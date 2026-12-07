@@ -3,15 +3,16 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "d4f1d8273e9ccb74081b22ef522650a74a115af4",
-  "deployment_id": "appgdep_6b16d5bb64308191a92cbbebfb7702c6",
+  "source_commit": "32cb827caf1e510bccf4a3907792e8595084bea4",
+  "deployment_id": "appgdep_6b16da174d988191a69fbdba9cbfad66",
   "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site.",
   "octacore_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/",
-  "octacore_asset_commit": "e2ca821b520d97f6e814574e3a2c14237bc03387",
-  "verification": "Private deployment succeeded: user-selected option 1. 2C and top mount fixed; lower bodies extended 22 mm, rod and uncompressed foam lowered 22 mm. Hole-row-to-bottom 305 mm, overall 665 mm, PDF D03 and viewer rev04. Native preservation comparison, clash checks, actual rendered dimensions within 0.01 mm, GLB/topology/weld checks and controls pass. The 1200 mm casing blank is retained; installed path 1213.6359 mm and geometric stretch 1.1363% are explicitly recorded without material-suitability validation.",
+  "octacore_asset_commit": "9d4cbef7c566ece9bebe937917a3be83b236870d",
+  "verification": "Private fresh-entry deployment succeeded. Physical data already contains exactly 22 mm lower foam and casing bottoms; no second lowering applied. Added optional dashed-blue previous-pose outline, 22 mm drop marker, default end view and content-addressed modules. Geometry/hash checks and mock-DOM runtime using real Three.js math pass; 52 physical export parts exclude the comparison annotation. Live visual QA unverified: managed preview relay failed and authenticated live asset request was denied.",
   "octacore_material_parts_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/material-parts/",
   "octacore_bolting_flats_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/bolting-flats/",
   "octacore_assembly_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/",
   "hold_down_drawing_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/drawings/Item-2-Hold-Down-Bar-Dimensions.pdf",
-  "rim_section_drawing_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/mekseal-1000-section/drawings/Mekseal-1000-Outer-Rim-Section-Dimensions.pdf"
+  "rim_section_drawing_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/mekseal-1000-section/drawings/Mekseal-1000-Outer-Rim-Section-Dimensions.pdf",
+  "octacore_position_check_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/lowered-22mm.html"
 }
