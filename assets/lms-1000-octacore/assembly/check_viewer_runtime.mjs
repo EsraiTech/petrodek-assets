@@ -1,0 +1,20 @@
+// Runtime unit test with real Three.js geometry/math and mock DOM/GPU adapters.
+// This does not claim a browser/WebGL visual inspection.
+import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';import{fileURLToPath,pathToFileURL}from'node:url';
+const dir=path.dirname(fileURLToPath(import.meta.url)),THREE=await import(pathToFileURL(path.resolve(dir,'../../ddfr-rim-section/vendor/three.module.js')));
+class El{constructor(tag='div'){this.tag=tag;this.children=[];this.attributes={};this.checked=true;this.style={};this.textContent='';}appendChild(e){this.children.push(e);return e;}replaceChildren(){this.children=[];}setAttribute(k,v){this.attributes[k]=v;}getBoundingClientRect(){return{width:1280,height:900};}addEventListener(){}removeEventListener(){}}
+const els=new Map(),element=id=>{if(!els.has(id))els.set(id,new El());return els.get(id);};
+class Renderer{constructor(){this.domElement=new El('canvas');}setPixelRatio(){}setSize(){}render(){}}
+class Controls{constructor(){this.target=new THREE.Vector3();}update(){}addEventListener(){}}
+class PMREM{fromScene(){return{texture:new THREE.Texture()};}dispose(){}}
+class Exporter{async parseAsync(g){return g.children.map(o=>o.name);}}
+const ctx=vm.createContext({document:{getElementById:element,createElementNS:(_,tag)=>new El(tag)},window:{},devicePixelRatio:1,ResizeObserver:class{observe(){}},setTimeout,URL,Blob});
+const synth=(values)=>{const m=new vm.SyntheticModule(Object.keys(values),function(){for(const[k,v]of Object.entries(values))this.setExport(k,v);},{context:ctx});return m;};const ts=synth({...THREE,WebGLRenderer:Renderer,PMREMGenerator:PMREM});
+const modules=new Map();async function get(file){if(modules.has(file))return modules.get(file);const m=new vm.SourceTextModule(fs.readFileSync(file,'utf8'),{context:ctx,identifier:file});modules.set(file,m);await m.link(async(spec,from)=>{if(spec==='three')return ts;if(spec.endsWith('OrbitControls.js'))return synth({OrbitControls:Controls});if(spec.endsWith('GLTFExporter.js'))return synth({GLTFExporter:Exporter});if(spec.includes('/material-parts/parts.js'))return synth({createParts:()=>({casing:{material:new THREE.MeshStandardMaterial()},foam:{material:new THREE.MeshStandardMaterial()}})});return get(path.resolve(path.dirname(from.identifier),spec.split('?')[0]));});return m;}
+const build=JSON.parse(fs.readFileSync(path.join(dir,'viewer-build.json'))),entry=await get(path.join(dir,build.modules['scene.js']));await entry.evaluate();const s=ctx.window.octacoreAssembly;
+const texts=()=>{const out=[];function visit(e){if(e.textContent)out.push(e.textContent);e.children?.forEach(visit);}visit(element('viewer'));return out;};
+if(!ctx.window.octacoreAssemblyReady||!s.previous.visible||s.group.children.length!==52)throw Error('Initial viewer state incorrect');if(!texts().includes('22 mm Lower'))throw Error('22 mm drop label missing');
+const top=new THREE.Vector3(.145,s.datum.previousFoamBottomY,1.5).project(s.camera),bottom=new THREE.Vector3(.145,s.datum.foamBottomY,1.5).project(s.camera),pixels=(top.y-bottom.y)*450;if(pixels<10)throw Error('Drop marker too small');
+element('previous-position').checked=false;element('previous-position').onchange();if(s.previous.visible)throw Error('Comparison toggle did not hide outline');element('previous-position').checked=true;s.frame('back');if(s.previous.visible)throw Error('Comparison should only show in end view');s.frame('section');if(!s.previous.visible)throw Error('End view did not restore comparison');
+const exported=await s.glb();if(exported.length!==52||exported.some(n=>n.includes('Previous')))throw Error('Annotation leaked into physical export');
+const report={mockDOMRuntime:'passed',realThreeGeometryAndCameraMath:true,webGLVisualQA:false,physicalParts:52,comparisonOutlineVisible:true,comparisonToggle:'passed',dropLabel:'22 mm Lower',dropMarkerPixels:pixels,exportsExcludePreviousPosition:true};fs.writeFileSync(path.join(dir,'viewer-runtime-checks.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));

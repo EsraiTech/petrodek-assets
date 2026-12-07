@@ -1,0 +1,21 @@
+{
+  "foam": {
+    "previousBottomMM": -637,
+    "currentBottomMM": -659,
+    "dropMM": 22
+  },
+  "rubber": {
+    "previousBottomMM": -639.5,
+    "currentBottomMM": -661.5,
+    "dropMM": 22
+  },
+  "modules": {
+    "hold-down-solids.js": "hold-down.673a0a9a05ab.js",
+    "assembly-solids.js": "assembly-data.6ffa1571913d.js",
+    "previous-position.js": "previous-position.5c957c239c00.js",
+    "scene.js": "scene.3f961f7a447c.js"
+  },
+  "exportsExcludePreviousPosition": true,
+  "defaultEndSection": true,
+  "comparisonToggleEnabled": true
+}

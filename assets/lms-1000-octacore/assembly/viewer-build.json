@@ -1,0 +1,10 @@
+{
+  "label": "22 mm Lowered \u2014 305 mm Bar Drop",
+  "modules": {
+    "hold-down-solids.js": "hold-down.673a0a9a05ab.js",
+    "assembly-solids.js": "assembly-data.6ffa1571913d.js",
+    "previous-position.js": "previous-position.5c957c239c00.js",
+    "scene.js": "scene.3f961f7a447c.js"
+  },
+  "physicalGeometryChanged": false
+}

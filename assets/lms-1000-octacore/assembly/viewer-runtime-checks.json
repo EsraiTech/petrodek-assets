@@ -1,0 +1,11 @@
+{
+  "mockDOMRuntime": "passed",
+  "realThreeGeometryAndCameraMath": true,
+  "webGLVisualQA": false,
+  "physicalParts": 52,
+  "comparisonOutlineVisible": true,
+  "comparisonToggle": "passed",
+  "dropLabel": "22 mm Lower",
+  "dropMarkerPixels": 19.411764705882234,
+  "exportsExcludePreviousPosition": true
+}
