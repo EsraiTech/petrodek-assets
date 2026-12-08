@@ -1,0 +1,282 @@
+{
+  "sharedMeshCount": 115,
+  "physicalNodes": 6423,
+  "embeddedTextures": 6,
+  "bytes": 19788156,
+  "changedSoftPartTopology": [
+    {
+      "name": "FB01 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18802432773588892,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB02 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18850714292429682,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB03 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.1881490560857646,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB04 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18797244370454033,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB05 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18838955182411224,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB06 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.1883276319173186,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB07 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18796871858376907,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB08 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18821196004299848,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB09 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18848705087297044,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB10 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18801319828232188,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB11 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18807421212396994,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB12 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18852736502421497,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB13 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18810589751153253,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB14 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18798458833466705,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB15 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.1884400868360355,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB16 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18824682380662594,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB17 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18794908320502746,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB18 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18825902832434682,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB19 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.1884372451766906,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB20 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18798609030832866,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB21 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18811378130577872,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB22 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18852798666453788,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB23 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18807135148333268,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB24 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.1880167019400627,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB25 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18849111241567082,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB26 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18820491545895468,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB27 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.1879679495704325,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB28 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18833329476572716,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB29 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18838009694047506,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB30 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18796737440441488,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB31 \u2014 Foam 3000 mm",
+      "signedVolumeM3": 0.18815026277917823,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "FB32 \u2014 Foam 442 mm / Closing Piece",
+      "signedVolumeM3": 0.027857050599530513,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": null
+    },
+    {
+      "name": "Item 1 \u2014 Continuous Seal Casing / Black Rubber",
+      "signedVolumeM3": 0.22091471700383636,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": 2
+    },
+    {
+      "name": "Primary Vapour Barrier \u2014 Continuous Dark Brown TPU",
+      "signedVolumeM3": 0.021358312491353598,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": 0.4
+    }
+  ],
+  "source": "Actual Three.js BufferGeometry; retained deterministic PBR map artifacts",
+  "webGLVisualQA": false
+}

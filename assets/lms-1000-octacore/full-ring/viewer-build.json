@@ -1,0 +1,8 @@
+{
+  "modules": {
+    "scene.js": "scene.05c3721e3fc2.js",
+    "model.js": "model.a5de4996e787.js",
+    "profiles.js": "profiles.d3a40546c090.js"
+  },
+  "installedSectionDependency": "../rim-fit/installed-parts.08a76c2057ce.js"
+}

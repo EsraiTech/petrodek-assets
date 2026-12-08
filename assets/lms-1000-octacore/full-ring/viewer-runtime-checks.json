@@ -1,0 +1,13 @@
+{
+  "runtime": "passed",
+  "realThreeGeometryAndCameraMath": true,
+  "sharedPhysicalMeshes": 115,
+  "physicalInstancedNodes": 6423,
+  "blocks": 32,
+  "installedBayClipping": true,
+  "casingToggle": true,
+  "barrierToggle": true,
+  "hardwareToggle": true,
+  "exportExcludesLiquidAndSpliceMarks": true,
+  "webGLVisualQA": false
+}

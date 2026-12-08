@@ -1,0 +1,35 @@
+{
+  "units": "mm",
+  "shellDiameterMM": 30000,
+  "rimSpaceMM": 280,
+  "foamReferenceRadiusMM": 14871.75,
+  "foamCentrelineCircumferenceMM": 93441.96109204802,
+  "fullBlocks": 31,
+  "fullBlockLengthMM": 3000,
+  "closingPieceMM": 441.96109204801814,
+  "blockCount": 32,
+  "maximumBlockEndGapMM": 3.673328074042486e-12,
+  "continuousCasing": true,
+  "continuousVapourBarrier": true,
+  "casingSpliceAnglesDegrees": [
+    47,
+    168,
+    287
+  ],
+  "barrierSpliceAnglesDegrees": [
+    19,
+    133,
+    251
+  ],
+  "holdDownAssemblies": 84,
+  "rimBolts": 420,
+  "lowerClampBolts": 252,
+  "hardwareInstancedMeshes": 75,
+  "rimAngleBays": 84,
+  "immersionMM": 25.61545204186541,
+  "holdDownOverallMM": 800,
+  "lowerDimensionMM": 305,
+  "softRadialConformFactorMinimum": 0.9613860448148591,
+  "softGeometry": "Geometric conformity to tangent supports; nominal section thickness/lengths retained as reference dimensions, strains and loads unvalidated; continuous membrane punch details not represented",
+  "webGLVisualQA": false
+}
