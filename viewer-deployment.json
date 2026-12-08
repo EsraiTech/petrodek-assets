@@ -3,12 +3,12 @@
   "url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site",
   "audience": "owner-private",
   "source_checkout": "/workspace/sites/petrodek-assets-viewer",
-  "source_commit": "034371bc831c43796aac3be658368813083a00c3",
-  "deployment_id": "appgdep_6b17cc94631481919928143e3b7bf2ba",
+  "source_commit": "1b6babff1aab6effff4d525a5a6a423281cfde9c",
+  "deployment_id": "appgdep_6b17d27d6cb081919e90355fcb4f0b8d",
   "note": "Separate Sites publishing identity. Preserve this GitHub repository remote and the existing TankLab Site.",
   "octacore_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/",
-  "octacore_asset_commit": "1e03ac3a81d833bc55fe3feddda295fe01d1909c",
-  "verification": "Private full-tank Octacore installation deployment succeeded. 30 m I/D, 280 mm rim space, continuous black casing and dark-brown primary barrier, three irregular splice location marks per membrane. 31 nominal 3000 mm foam blocks plus user-approved trimmed 441.9611 mm closing piece; adjacent end-face closure verified. 84 tangent hold-down assemblies, 420 rim bolts and 252 lower clamp bolts. Prior 800/305 mm bar dimensions, 300 mm liquid datum and 25.6155 mm nominal immersion retained. Ring closure, soft-part manifold/volume and Three.js runtime/export checks pass. Soft radial conformity is a geometric layout; strain/loads and continuous membrane punch details are not validated. Hosted WebGL visual QA unavailable due managed preview relay failure.",
+  "octacore_asset_commit": "db89e8dc3aa9a00712df9d0adfb4d73e0ed3c673",
+  "verification": "Private casing clamp-row correction deployed. All five lower mounting holes per hold-down frame fastened: 420 M10 x 45 bolts, 840 washers and 420 nuts. 140 rear 3 mm and 140 front 5 mm flats, each 650 x 40 mm with three native-cut 12 mm bores, cover every existing hole exactly once. Existing holes retained with approximately 9.9\u201313.1 mm end clearances between pieces; optional hole-layout clarification remained unanswered and the stated existing-hole assumption was used. Casing Bolts and Bolt Heads inspection views hide obstructing context. Native solid/bore/length/coverage checks and Three.js runtime/export checks pass. Ring closure and previous soft geometry retained. Hosted WebGL visual QA remains unavailable due preview relay failure.",
   "octacore_material_parts_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/material-parts/",
   "octacore_bolting_flats_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/bolting-flats/",
   "octacore_assembly_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/",
@@ -17,5 +17,7 @@
   "octacore_position_check_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/lowered-22mm.html",
   "primary_vapour_barrier_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/assembly/primary-vapour-barrier.html#barrier",
   "octacore_rim_fit_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/rim-fit/",
-  "octacore_full_ring_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/full-ring/"
+  "octacore_full_ring_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/full-ring/",
+  "octacore_casing_bolts_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/full-ring/#clamps",
+  "octacore_casing_heads_url": "https://petrodek-assets-viewer.umbercape8.chatgpt.site/assets/lms-1000-octacore/full-ring/#heads"
 }
