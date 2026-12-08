@@ -14,7 +14,10 @@
   "installation": {
     "mode": "Push foam and casing downward until top casing fits snug",
     "solve": "Retain 1200 mm developed casing width and fixed clamps; solve downward foam position for taut envelope with no upper gather",
-    "barrierColour": "#96552f",
-    "barrierColourPurpose": "Brown for visibility; thickness and mounting unchanged"
-  }
+    "barrierColour": "#59301d",
+    "barrierColourPurpose": "Darker brown for visibility"
+  },
+  "holdDownUpperExtensionMM": 135,
+  "liquidAboveRimBottomMM": 300,
+  "targetImmersionMM": 25
 }

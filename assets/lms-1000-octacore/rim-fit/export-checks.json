@@ -1,19 +1,11 @@
 {
   "meshCount": 83,
   "embeddedTextures": 6,
-  "bytes": 6487872,
+  "bytes": 6488464,
   "changedSoftPartTopology": [
     {
-      "name": "Primary Vapour Barrier \u2014 0.4 mm TPU-coated fabric / brown visibility finish",
-      "signedVolumeM3": 0.0005390386520700308,
-      "nearZeroAreaTriangles": 0,
-      "openEdges": 0,
-      "nonManifoldEdges": 0,
-      "nominalThicknessMM": 0.4
-    },
-    {
       "name": "Item 3 \u2014 Radially Compressed Foam / Pushed Down To Snug Casing",
-      "signedVolumeM3": 0.19063971984217934,
+      "signedVolumeM3": 0.1906397132562252,
       "nearZeroAreaTriangles": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0,
@@ -21,11 +13,19 @@
     },
     {
       "name": "Item 1 \u2014 Seal Casing / Snug Top After Downward Installation",
-      "signedVolumeM3": 0.0071988875393415065,
+      "signedVolumeM3": 0.007198877279647802,
       "nearZeroAreaTriangles": 0,
       "openEdges": 0,
       "nonManifoldEdges": 0,
       "nominalThicknessMM": 2
+    },
+    {
+      "name": "Primary Vapour Barrier \u2014 0.4 mm TPU-coated fabric / dark brown visibility finish",
+      "signedVolumeM3": 0.0007010387426078698,
+      "nearZeroAreaTriangles": 0,
+      "openEdges": 0,
+      "nonManifoldEdges": 0,
+      "nominalThicknessMM": 0.4
     }
   ],
   "source": "Actual Three.js BufferGeometry; retained deterministic PBR map artifacts",
