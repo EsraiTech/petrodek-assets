@@ -1,8 +1,8 @@
 {
   "runtime": "passed",
   "realThreeGeometryAndCameraMath": true,
-  "sharedPhysicalMeshes": 115,
-  "physicalInstancedNodes": 6423,
+  "sharedPhysicalMeshes": 113,
+  "physicalInstancedNodes": 7375,
   "blocks": 32,
   "installedBayClipping": true,
   "casingToggle": true,

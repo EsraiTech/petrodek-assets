@@ -1,8 +1,8 @@
 {
-  "sharedMeshCount": 115,
-  "physicalNodes": 6423,
+  "sharedMeshCount": 113,
+  "physicalNodes": 7375,
   "embeddedTextures": 6,
-  "bytes": 19788156,
+  "bytes": 20947248,
   "changedSoftPartTopology": [
     {
       "name": "FB01 \u2014 Foam 3000 mm",

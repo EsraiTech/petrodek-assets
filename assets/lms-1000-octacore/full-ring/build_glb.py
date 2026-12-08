@@ -46,5 +46,5 @@ for p in parts:
   topology.append({'name':p['name'],'signedVolumeM3':float(volume),'nearZeroAreaTriangles':deg,'openEdges':opened,'nonManifoldEdges':nonmanifold,'nominalThicknessMM':{'rubber':2,'vapourBarrier':.4}.get(kind)})
 while len(blob)%4:blob.append(0)
 doc['buffers'][0]['byteLength']=len(blob);j=json.dumps(doc,separators=(',',':')).encode();j+=b' '*((-len(j))%4);out=struct.pack('<III',0x46546c67,2,12+8+len(j)+8+len(blob))+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(blob),0x004e4942)+blob;(r/'Octacore-Full-Tank-Installation.glb').write_bytes(out)
-assert len(doc['nodes'])==6423 and len([n for n in doc['nodes'] if n['extras'].get('kind')=='foam'])==32
+assert len(doc['nodes'])==7375 and len([n for n in doc['nodes'] if n['extras'].get('kind')=='foam'])==32
 report={'sharedMeshCount':len(doc['meshes']),'physicalNodes':len(doc['nodes']),'embeddedTextures':6,'bytes':len(out),'changedSoftPartTopology':topology,'source':'Actual Three.js BufferGeometry; retained deterministic PBR map artifacts','webGLVisualQA':False};(r/'export-checks.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report))

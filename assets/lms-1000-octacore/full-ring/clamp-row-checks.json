@@ -1,0 +1,400 @@
+{
+  "rows": 2,
+  "piecesPerRow": 140,
+  "totalPieces": 280,
+  "holesPerPiece": 3,
+  "mountingBolts": 420,
+  "lowerWashers": 840,
+  "lowerNuts": 420,
+  "stockLengthMM": 650,
+  "widthMM": 40,
+  "thicknessesMM": [
+    3,
+    5
+  ],
+  "pieceTypes": [
+    {
+      "row": "Rear 3 mm",
+      "pieceType": 1,
+      "stockLengthMM": 650,
+      "widthMM": 40,
+      "thicknessMM": 3,
+      "holesPerPiece": 3,
+      "holeDiameterMM": 12,
+      "verifiedHoleVolumesMM3": [
+        339.2920065876824,
+        339.2920065876824,
+        339.2920065877115
+      ],
+      "holeAxes": [
+        {
+          "frame": 0,
+          "tangentZMM": -220
+        },
+        {
+          "frame": 0,
+          "tangentZMM": 0
+        },
+        {
+          "frame": 0,
+          "tangentZMM": 220
+        }
+      ],
+      "startAngle": -0.022058589332022108,
+      "endAngle": 0.022058589332022108,
+      "centreAngle": 0.0,
+      "copies": 28,
+      "repeatAngle": 0.2243994752564138,
+      "finish": "Hot dip galvanised",
+      "holeLayout": "Match existing installed holes; 220 mm within each hold-down frame, frame-boundary spacing retained",
+      "validSolid": true,
+      "developedLengthMM": 649.9999999999999
+    },
+    {
+      "row": "Front 5 mm",
+      "pieceType": 1,
+      "stockLengthMM": 650,
+      "widthMM": 40,
+      "thicknessMM": 5,
+      "holesPerPiece": 3,
+      "holeDiameterMM": 12,
+      "verifiedHoleVolumesMM3": [
+        565.4866776461422,
+        565.4866776461713,
+        565.4866776461422
+      ],
+      "holeAxes": [
+        {
+          "frame": 0,
+          "tangentZMM": -220
+        },
+        {
+          "frame": 0,
+          "tangentZMM": 0
+        },
+        {
+          "frame": 0,
+          "tangentZMM": 220
+        }
+      ],
+      "startAngle": -0.022038548682772913,
+      "endAngle": 0.022038548682772913,
+      "centreAngle": 0.0,
+      "copies": 28,
+      "repeatAngle": 0.2243994752564138,
+      "finish": "Hot dip galvanised",
+      "holeLayout": "Match existing installed holes; 220 mm within each hold-down frame, frame-boundary spacing retained",
+      "validSolid": true,
+      "developedLengthMM": 650.0
+    },
+    {
+      "row": "Rear 3 mm",
+      "pieceType": 2,
+      "stockLengthMM": 650,
+      "widthMM": 40,
+      "thicknessMM": 3,
+      "holesPerPiece": 3,
+      "holeDiameterMM": 12,
+      "verifiedHoleVolumesMM3": [
+        339.29200658769696,
+        339.2920065877406,
+        339.29200658775517
+      ],
+      "holeAxes": [
+        {
+          "frame": 0,
+          "tangentZMM": 440
+        },
+        {
+          "frame": 1,
+          "tangentZMM": -440
+        },
+        {
+          "frame": 1,
+          "tangentZMM": -220
+        }
+      ],
+      "startAngle": 0.02290607829600568,
+      "endAngle": 0.06699968407882559,
+      "centreAngle": 0.04495288118741563,
+      "copies": 28,
+      "repeatAngle": 0.2243994752564138,
+      "finish": "Hot dip galvanised",
+      "holeLayout": "Match existing installed holes; 220 mm within each hold-down frame, frame-boundary spacing retained",
+      "validSolid": true,
+      "developedLengthMM": 650.0000000000001
+    },
+    {
+      "row": "Front 5 mm",
+      "pieceType": 2,
+      "stockLengthMM": 650,
+      "widthMM": 40,
+      "thicknessMM": 5,
+      "holesPerPiece": 3,
+      "holeDiameterMM": 12,
+      "verifiedHoleVolumesMM3": [
+        565.4866776461713,
+        565.4866776462004,
+        565.486677646215
+      ],
+      "holeAxes": [
+        {
+          "frame": 0,
+          "tangentZMM": 440
+        },
+        {
+          "frame": 1,
+          "tangentZMM": -440
+        },
+        {
+          "frame": 1,
+          "tangentZMM": -220
+        }
+      ],
+      "startAngle": 0.02292612281458397,
+      "endAngle": 0.0669796395602473,
+      "centreAngle": 0.04495288118741563,
+      "copies": 28,
+      "repeatAngle": 0.2243994752564138,
+      "finish": "Hot dip galvanised",
+      "holeLayout": "Match existing installed holes; 220 mm within each hold-down frame, frame-boundary spacing retained",
+      "validSolid": true,
+      "developedLengthMM": 650.0000000000002
+    },
+    {
+      "row": "Rear 3 mm",
+      "pieceType": 3,
+      "stockLengthMM": 650,
+      "widthMM": 40,
+      "thicknessMM": 3,
+      "holesPerPiece": 3,
+      "holeDiameterMM": 12,
+      "verifiedHoleVolumesMM3": [
+        339.2920065875951,
+        339.29200658760965,
+        339.29200658763875
+      ],
+      "holeAxes": [
+        {
+          "frame": 1,
+          "tangentZMM": 0
+        },
+        {
+          "frame": 1,
+          "tangentZMM": 220
+        },
+        {
+          "frame": 1,
+          "tangentZMM": 440
+        }
+      ],
+      "startAngle": 0.06767294733886176,
+      "endAngle": 0.11178029542410284,
+      "centreAngle": 0.0897266213814823,
+      "copies": 28,
+      "repeatAngle": 0.2243994752564138,
+      "finish": "Hot dip galvanised",
+      "holeLayout": "Match existing installed holes; 220 mm within each hold-down frame, frame-boundary spacing retained",
+      "validSolid": true,
+      "developedLengthMM": 650.0000000000001
+    },
+    {
+      "row": "Front 5 mm",
+      "pieceType": 3,
+      "stockLengthMM": 650,
+      "widthMM": 40,
+      "thicknessMM": 5,
+      "holesPerPiece": 3,
+      "holeDiameterMM": 12,
+      "verifiedHoleVolumesMM3": [
+        565.4866776460112,
+        565.4866776460694,
+        565.4866776461713
+      ],
+      "holeAxes": [
+        {
+          "frame": 1,
+          "tangentZMM": 0
+        },
+        {
+          "frame": 1,
+          "tangentZMM": 220
+        },
+        {
+          "frame": 1,
+          "tangentZMM": 440
+        }
+      ],
+      "startAngle": 0.06769298352103076,
+      "endAngle": 0.11176025924193383,
+      "centreAngle": 0.0897266213814823,
+      "copies": 28,
+      "repeatAngle": 0.2243994752564138,
+      "finish": "Hot dip galvanised",
+      "holeLayout": "Match existing installed holes; 220 mm within each hold-down frame, frame-boundary spacing retained",
+      "validSolid": true,
+      "developedLengthMM": 650.0000000000003
+    },
+    {
+      "row": "Rear 3 mm",
+      "pieceType": 4,
+      "stockLengthMM": 650,
+      "widthMM": 40,
+      "thicknessMM": 3,
+      "holesPerPiece": 3,
+      "holeDiameterMM": 12,
+      "verifiedHoleVolumesMM3": [
+        339.29200658788614,
+        339.2920065877697,
+        339.2920065877406
+      ],
+      "holeAxes": [
+        {
+          "frame": 2,
+          "tangentZMM": -440
+        },
+        {
+          "frame": 2,
+          "tangentZMM": -220
+        },
+        {
+          "frame": 2,
+          "tangentZMM": 0
+        }
+      ],
+      "startAngle": 0.11261917983231098,
+      "endAngle": 0.15672652791755207,
+      "centreAngle": 0.13467285387493153,
+      "copies": 28,
+      "repeatAngle": 0.2243994752564138,
+      "finish": "Hot dip galvanised",
+      "holeLayout": "Match existing installed holes; 220 mm within each hold-down frame, frame-boundary spacing retained",
+      "validSolid": true,
+      "developedLengthMM": 650.0000000000001
+    },
+    {
+      "row": "Front 5 mm",
+      "pieceType": 4,
+      "stockLengthMM": 650,
+      "widthMM": 40,
+      "thicknessMM": 5,
+      "holesPerPiece": 3,
+      "holeDiameterMM": 12,
+      "verifiedHoleVolumesMM3": [
+        565.4866776460112,
+        565.4866776460258,
+        565.4866776460112
+      ],
+      "holeAxes": [
+        {
+          "frame": 2,
+          "tangentZMM": -440
+        },
+        {
+          "frame": 2,
+          "tangentZMM": -220
+        },
+        {
+          "frame": 2,
+          "tangentZMM": 0
+        }
+      ],
+      "startAngle": 0.11263921601448001,
+      "endAngle": 0.15670649173538304,
+      "centreAngle": 0.13467285387493153,
+      "copies": 28,
+      "repeatAngle": 0.2243994752564138,
+      "finish": "Hot dip galvanised",
+      "holeLayout": "Match existing installed holes; 220 mm within each hold-down frame, frame-boundary spacing retained",
+      "validSolid": true,
+      "developedLengthMM": 649.9999999999999
+    },
+    {
+      "row": "Rear 3 mm",
+      "pieceType": 5,
+      "stockLengthMM": 650,
+      "widthMM": 40,
+      "thicknessMM": 3,
+      "holesPerPiece": 3,
+      "holeDiameterMM": 12,
+      "verifiedHoleVolumesMM3": [
+        339.29200658791524,
+        339.29200658772606,
+        339.2920065877697
+      ],
+      "holeAxes": [
+        {
+          "frame": 2,
+          "tangentZMM": 220
+        },
+        {
+          "frame": 2,
+          "tangentZMM": 440
+        },
+        {
+          "frame": 3,
+          "tangentZMM": -440
+        }
+      ],
+      "startAngle": 0.15739979117758823,
+      "endAngle": 0.20149339696040813,
+      "centreAngle": 0.17944659406899818,
+      "copies": 28,
+      "repeatAngle": 0.2243994752564138,
+      "finish": "Hot dip galvanised",
+      "holeLayout": "Match existing installed holes; 220 mm within each hold-down frame, frame-boundary spacing retained",
+      "validSolid": true,
+      "developedLengthMM": 649.9999999999995
+    },
+    {
+      "row": "Front 5 mm",
+      "pieceType": 5,
+      "stockLengthMM": 650,
+      "widthMM": 40,
+      "thicknessMM": 5,
+      "holesPerPiece": 3,
+      "holeDiameterMM": 12,
+      "verifiedHoleVolumesMM3": [
+        565.4866776462586,
+        565.4866776460403,
+        565.4866776461859
+      ],
+      "holeAxes": [
+        {
+          "frame": 2,
+          "tangentZMM": 220
+        },
+        {
+          "frame": 2,
+          "tangentZMM": 440
+        },
+        {
+          "frame": 3,
+          "tangentZMM": -440
+        }
+      ],
+      "startAngle": 0.15741983569616652,
+      "endAngle": 0.20147335244182984,
+      "centreAngle": 0.17944659406899818,
+      "copies": 28,
+      "repeatAngle": 0.2243994752564138,
+      "finish": "Hot dip galvanised",
+      "holeLayout": "Match existing installed holes; 220 mm within each hold-down frame, frame-boundary spacing retained",
+      "validSolid": true,
+      "developedLengthMM": 650.0
+    }
+  ],
+  "mode": "Preserve every existing hole; small end clearances between pieces",
+  "Rear 3 mm": {
+    "coveredExistingHoles": 420,
+    "everyHoleCoveredExactlyOnce": true,
+    "minimumEndClearanceApproxMM": 9.917908409915093,
+    "maximumEndClearanceApproxMM": 12.484444677348137
+  },
+  "Front 5 mm": {
+    "coveredExistingHoles": 420,
+    "everyHoleCoveredExactlyOnce": true,
+    "minimumEndClearanceApproxMM": 10.517900029770468,
+    "maximumEndClearanceApproxMM": 13.086836786488234
+  }
+}

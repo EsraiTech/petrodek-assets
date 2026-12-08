@@ -13,7 +13,7 @@ This asset extends the approved installed section around a **30,000 mm tank I/D*
 
 ## Hardware installation
 
-There are **84 straight tangent Hold Down Bar assemblies**, repeated about the vertical tank axis, with their existing welded pieces, clamping flats, lower M10 × 45 fasteners and five M10 × 60 rim bolts. Instancing preserves the stock geometry of each assembly; the steel members are not stretched into curved bars. This produces **420 rim bolts** and **252 lower clamp bolts**. Heads of the rim bolts remain beneath the angle, with two washers and one nut per bolt.
+There are **84 straight tangent Hold Down Bar assemblies**, repeated about the vertical tank axis, with their existing welded pieces, clamping flats, lower M10 × 45 fasteners and five M10 × 60 rim bolts. Instancing preserves the stock geometry of each assembly; the steel members are not stretched into curved bars. This produces **420 rim bolts** and **420 lower clamp bolts**. Heads of the rim bolts remain beneath the angle, with two washers and one nut per bolt.
 
 The 84-station pattern fits the 1,090 mm top flats around the available circumference without requiring a partial Hold Down Bar. Existing 220 mm hole spacing within each assembly is retained; the pattern closure is distributed between assemblies, rather than represented as an uninterrupted exact 220 mm bolt pitch around the tank. Assembly spacing is a layout choice for review, not a newly specified fabrication pitch.
 
@@ -39,7 +39,7 @@ The shell's 12 m height, its relative position to the floating roof and the bott
 
 Use Rim Overview, Tank Cutaway, Plan View and Installed Bay. Hide the casing to see the foam block butt-joint guides. Visibility controls expose the dark-brown barrier, hold-down bars, hardware and splice locations separately.
 
-`Octacore-Full-Tank-Installation.glb` contains 115 shared geometries and 6,423 physical nodes. The browser exporter retains hardware instancing; the packaged GLB uses shared meshes with ordinary node transforms for wider compatibility. Liquid, splice marks and foam joint guides are annotations and are excluded from physical exports. Six retained material textures are embedded in the packaged GLB.
+`Octacore-Full-Tank-Installation.glb` contains 113 shared geometries and 7,375 physical nodes. The browser exporter retains hardware instancing; the packaged GLB uses shared meshes with ordinary node transforms for wider compatibility. Liquid, splice marks and foam joint guides are annotations and are excluded from physical exports. Six retained material textures are embedded in the packaged GLB.
 
 ## Reproduction and checks
 
@@ -50,3 +50,15 @@ Use Rim Overview, Tank Cutaway, Plan View and Installed Bay. Hide the casing to 
 5. `python3 refresh_viewer_assets.py` — content-address the entry and geometry dependencies to avoid stale browser caches.
 
 `ring-checks.json`, `export-checks.json` and `viewer-runtime-checks.json` retain evidence. Browser/WebGL visual QA remains unavailable because the managed preview route has failed; numerical/runtime checks do not substitute for a visual inspection.
+
+## Casing clamp-row correction
+
+The earlier full-ring view repeated only the centre three bolts and one 650 mm flat per side at each hold-down assembly. That left the two upright holes unfastened and large gaps in clamp coverage. The corrected model uses all **five existing mounting holes per hold-down assembly**, giving **420 M10 × 45 bolts**, **840 washers** and **420 nuts**. Head/nut direction follows the approved section.
+
+Each row has **140 separate 650 × 40 mm flats**, each with three Ø12 holes: **3 mm thick at the rear and 5 mm at the front**. Five native piece types per row repeat 28 times. Their drilled axes match the existing tangent mounting holes, including frame-boundary positions. The native lofts follow the installed tangent support planes; neutral developed length is checked at 650 mm. This represents installation forming of the strip, not a new released bend schedule.
+
+Every existing hole is covered exactly once in each row. Pieces retain small end clearances of about **9.9–13.1 mm**; this preserves the existing holes and the requested 650 mm three-hole stock. The clarification asking whether to retain this clearance or revise the hole pattern was left open; after the stated assumption, the existing-hole layout was retained. Do not describe these pieces as an unbroken metal band with touching ends. No casing or barrier gaps are introduced.
+
+Use **Casing Bolts** for a close view of the nuts and 5 mm flat, or **Bolt Heads** to inspect the 3 mm flat and heads. Obstructing tank context is hidden in these two inspection views without removing it from physical exports. The section/rim-fit asset remains unchanged.
+
+`/usr/bin/python3 cad/build_clamp_rows.py` regenerates the ten drilled native mesh types and `clamp-row-checks.json`; its checks verify 650 mm developed length, valid solids, three holes per piece and exactly-once coverage of all 420 existing holes in both rows.
