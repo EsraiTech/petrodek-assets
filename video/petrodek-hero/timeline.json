@@ -1,0 +1,492 @@
+{
+  "title": "Petrodek hero \u2014 TankLab product journey",
+  "revision": "01",
+  "fps": 30,
+  "frame_start": 1,
+  "frame_end": 1200,
+  "resolution": [
+    3840,
+    2160
+  ],
+  "coordinates": "Camera and asset placement inputs use Three.js metres: +Y up. Convert cameras once to Blender (x,-z,y); glTF importer handles mesh axes. Stage offsets are Blender Z-up metres.",
+  "roof_level_percent": 68,
+  "assets": {
+    "tank": {
+      "file": "tank-ddfr.glb",
+      "note": "TankLab DDFR, fill 68%, Mekseal + Mettaflex, all accepted fittings; no RBC or rim-fire prototype."
+    },
+    "tank_cutaway": {
+      "file": "tank-ddfr-seal-passage.glb",
+      "note": "Same world origin as tank. Authored local shell/secondary viewing window only; preserve actual sheet thickness and fasteners."
+    },
+    "mechanical_section": {
+      "file": "mekseal-shunt-section.glb",
+      "note": "Compose on one deck/shell datum. Include full-depth roof section and one scissor station; align the crop around origin. Use TankLab parts, not a substitute."
+    },
+    "shunt": {
+      "file": "submerged-shunt.glb",
+      "note": "Installed underside at 150 mm inset; same origin as mechanical_section; latest outside strap bolts. Avoid duplicating if already included in the section."
+    },
+    "foam_section": {
+      "file": "octacore-section.glb",
+      "note": "Current installed compressed foam, continuous casing and barrier, 25 mm product immersion example; section centred on origin."
+    },
+    "foam_secondary": {
+      "file": "mettaflex-over-octacore.glb",
+      "note": "Secondary assembly on the same inward rim angle. Must review combined stack and clearance; do not silently overlay duplicate rim bolts."
+    },
+    "leg_7001": {
+      "file": "AST-SF-7001.glb",
+      "placement": [
+        -0.65,
+        0,
+        0
+      ],
+      "note": "Fabric cover; top fold retains real thickness."
+    },
+    "leg_7006": {
+      "file": "AST-SF-7006.glb",
+      "placement": [
+        0,
+        0,
+        0
+      ],
+      "note": "NBR/PVC cap; two AST-SF-7016 plugs."
+    },
+    "leg_7011": {
+      "file": "AST-SF-7011.glb",
+      "placement": [
+        0.65,
+        0,
+        0
+      ],
+      "note": "NBR/PVC split boot; all three steel clamps and two AST-SF-7016 plugs."
+    }
+  },
+  "stages": {
+    "tank": [
+      0,
+      0,
+      0
+    ],
+    "mechanical": [
+      100,
+      0,
+      0
+    ],
+    "foam": [
+      200,
+      0,
+      0
+    ],
+    "legs": [
+      300,
+      0,
+      0
+    ]
+  },
+  "shots": [
+    {
+      "id": "01",
+      "title": "Tank aerial approach",
+      "start": 1,
+      "end": 180,
+      "stage": "tank",
+      "lens": 40,
+      "position": [
+        [
+          4,
+          54,
+          12
+        ],
+        [
+          0,
+          42,
+          10
+        ],
+        [
+          -13.6729,
+          23,
+          3.00864
+        ],
+        [
+          -13.86822,
+          15.4,
+          3.05162
+        ]
+      ],
+      "target": [
+        [
+          0,
+          8.5,
+          0
+        ],
+        [
+          0,
+          8.5,
+          0
+        ],
+        [
+          -13.47757,
+          9.2,
+          2.96566
+        ],
+        [
+          -14.06355,
+          9.5,
+          3.09461
+        ]
+      ],
+      "assets": [
+        "tank"
+      ],
+      "action": "Top-down drone establishes the complete tank. Arc toward the gauge-pole side; stay above the shell curb."
+    },
+    {
+      "id": "02",
+      "title": "Mettaflex secondary seal",
+      "start": 181,
+      "end": 330,
+      "stage": "tank",
+      "lens": 50,
+      "position": [
+        [
+          -13.86822,
+          15.4,
+          3.05162
+        ],
+        [
+          -13.86822,
+          12.8,
+          3.05162
+        ],
+        [
+          -13.91705,
+          10.9,
+          3.06237
+        ],
+        [
+          -13.91705,
+          10.15,
+          3.06237
+        ]
+      ],
+      "target": [
+        [
+          -14.06355,
+          9.5,
+          3.09461
+        ],
+        [
+          -14.30771,
+          9.6,
+          3.14833
+        ],
+        [
+          -14.50304,
+          9.6,
+          3.19131
+        ],
+        [
+          -14.50304,
+          9.6,
+          3.19131
+        ]
+      ],
+      "assets": [
+        "tank"
+      ],
+      "action": "Descend inside the shell. Reveal the black wiper, overlapping compression sheets and inverted clamping channels."
+    },
+    {
+      "id": "03",
+      "title": "Through cutaway toward transition box",
+      "start": 331,
+      "end": 450,
+      "stage": "tank",
+      "lens": 50,
+      "position": [
+        [
+          -13.91705,
+          10.15,
+          3.06237
+        ],
+        [
+          -14.23468,
+          9.95,
+          2.76113
+        ],
+        [
+          -13.81939,
+          9.95,
+          3.04088
+        ],
+        [
+          -12.79392,
+          10.05,
+          2.81523
+        ]
+      ],
+      "target": [
+        [
+          -14.50304,
+          9.6,
+          3.19131
+        ],
+        [
+          -14.06355,
+          9.55,
+          3.09461
+        ],
+        [
+          -13.42874,
+          9.45,
+          2.95492
+        ],
+        [
+          -13.42874,
+          9.5,
+          2.95492
+        ]
+      ],
+      "assets": [
+        "tank_cutaway"
+      ],
+      "action": "Use an authored local cutaway for the passage through the seal. Continue tangentially and inward to the split transition box; do not fly through opaque sheet or rubber."
+    },
+    {
+      "id": "04",
+      "title": "Gauge pole cover to gauge hatch",
+      "start": 451,
+      "end": 600,
+      "stage": "tank",
+      "lens": 50,
+      "position": [
+        [
+          -12.79392,
+          10.05,
+          2.81523
+        ],
+        [
+          -12.69626,
+          10.6,
+          2.79374
+        ],
+        [
+          -12.69626,
+          12.4,
+          2.79374
+        ],
+        [
+          -12.69626,
+          13.9,
+          2.79374
+        ]
+      ],
+      "target": [
+        [
+          -13.42874,
+          9.5,
+          2.95492
+        ],
+        [
+          -13.42874,
+          10.2,
+          2.95492
+        ],
+        [
+          -13.42874,
+          12.25,
+          2.95492
+        ],
+        [
+          -13.42874,
+          13.55,
+          2.95492
+        ]
+      ],
+      "assets": [
+        "tank"
+      ],
+      "action": "Begin on the transition-box split joint, base clamps and lower cuff. Rise along the flexible cover to the clearly visible upper clamps, then finish on the gauge hatch. Roof remains fixed."
+    },
+    {
+      "id": "05",
+      "title": "Mechanical shoe and submerged shunt section",
+      "start": 601,
+      "end": 780,
+      "stage": "mechanical",
+      "lens": 55,
+      "position": [
+        [
+          1.2,
+          0.65,
+          2.4
+        ],
+        [
+          1,
+          0.35,
+          2.2
+        ],
+        [
+          1,
+          -0.15,
+          2
+        ],
+        [
+          1,
+          -0.65,
+          1.8
+        ]
+      ],
+      "target": [
+        [
+          0,
+          0.15,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          -0.35,
+          0
+        ],
+        [
+          0,
+          -0.6,
+          0
+        ]
+      ],
+      "assets": [
+        "mechanical_section",
+        "shunt"
+      ],
+      "action": "Match-cut into a true section. Read shoe plate and one complete scissor station first, then move down to the underside-welded submerged shunt, its counterweight, shell contact and outside-fastened grounding braid."
+    },
+    {
+      "id": "06",
+      "title": "Liquid mounted foam seal with secondary",
+      "start": 781,
+      "end": 990,
+      "stage": "foam",
+      "lens": 55,
+      "position": [
+        [
+          1.2,
+          0.1,
+          -1.1
+        ],
+        [
+          1.2,
+          0.1,
+          -0.4
+        ],
+        [
+          1.2,
+          0.1,
+          0.4
+        ],
+        [
+          1.2,
+          0.1,
+          1.1
+        ]
+      ],
+      "target": [
+        [
+          0,
+          -0.25,
+          -1.1
+        ],
+        [
+          0,
+          -0.25,
+          -0.4
+        ],
+        [
+          0,
+          -0.25,
+          0.4
+        ],
+        [
+          0,
+          -0.25,
+          1.1
+        ]
+      ],
+      "assets": [
+        "foam_section",
+        "foam_secondary"
+      ],
+      "action": "Match-cut to LMS-1000 Octacore with Mettaflex above it. Track horizontally along the rim; show foam/casing below liquid, hold-down structure, dark-brown primary barrier and the shared rim mounting."
+    },
+    {
+      "id": "07",
+      "title": "Three roof leg emission controls",
+      "start": 991,
+      "end": 1200,
+      "stage": "legs",
+      "lens": 55,
+      "position": [
+        [
+          1,
+          1.1,
+          4.8
+        ],
+        [
+          0.6,
+          1.1,
+          4.8
+        ],
+        [
+          -0.1,
+          1.1,
+          4.8
+        ],
+        [
+          -0.8,
+          1.1,
+          4.8
+        ]
+      ],
+      "target": [
+        [
+          0,
+          0.9,
+          0
+        ],
+        [
+          0,
+          0.9,
+          0
+        ],
+        [
+          0,
+          0.9,
+          0
+        ],
+        [
+          0,
+          0.9,
+          0
+        ]
+      ],
+      "assets": [
+        "leg_7001",
+        "leg_7006",
+        "leg_7011"
+      ],
+      "action": "End on a three-up product tableau, left to right: fabric cover, cap, split boot. Subtle horizontal drift; all three remain readable. Hold the final 24 frames for the Petrodek identity."
+    }
+  ],
+  "delivery": {
+    "master": "PNG frame sequence, frames 0001\u20131200; optional EXR for compositing",
+    "hero": "1920x1080 WebM + H.264 MP4, muted, playsinline; separate mobile crop/edit",
+    "poster": "Approve an aerial keyframe before publishing",
+    "loop": "Editorial 12-frame cross-dissolve from final identity/tableau to aerial; do not force a physical flight back through the tank."
+  }
+}
