@@ -41,6 +41,8 @@ function write(root, name, accept = () => true) {
       col = (o.material.color || new T.Color(0.4, 0.4, 0.4))
         .clone()
         .convertLinearToSRGB();
+    if (/^(Top seam bolt|Split seam fastener|Hold-down clamp bolt)$/.test(o.name))
+      col.setScalar(0.45);
     // Separate bright fasteners from the satin steel in the review lighting.
     if (sealDetail(o) && o.userData.hardwareRole)
       col.setScalar(o.userData.hardwareRole.includes("washer") ? 0.48 : 0.98);
@@ -52,7 +54,7 @@ function write(root, name, accept = () => true) {
       if (name === "seal-detail") {
         if (!g.boundingSphere) g.computeBoundingSphere();
         const { x, y, z } = v.copy(g.boundingSphere.center).applyMatrix4(m);
-        if (x > -11 || z < -2 || z > 6 || y < 8.4) continue;
+        if (x > -9 || z < -4 || z > 11 || y < 5) continue;
       }
       let nm = new T.Matrix3().getNormalMatrix(m);
       for (let j = 0; j < l; j++) {
@@ -85,23 +87,35 @@ let u = createSubmergedShunt().group;
 u.rotation.y = Math.PI;
 u.position.set(0.15, -1.05944, 0);
 write(u, "shunt");
-let sec = createSecondarySeal({ detailSectorHalfAngle: 0.098 });
+let sec = createSecondarySeal({ detailSectorHalfAngle: 0.112 });
 sec.rotation.y = Math.PI;
 sec.position.x = 14.72;
 write(sec, "sec", (o) => !/rim angle|rim bolt/i.test(o.name));
 let tank = createTank();
 tank.setRoofType("ddfr");
-tank.setLevel(68);
+tank.setLevel(40);
 tank.setPrimarySealVisible(false);
 tank.setSubmergedShuntsVisible(false);
 console.log(tank.gaugeWell.getWorldPosition(new T.Vector3()));
 // Bypass the main mesh size filter for complete fastener sets.
 write(tank.model, "seal-detail", sealDetail);
+// Export the entire gauge assembly before any name or triangle-size filtering.
+const gaugeParts = new Set();
+const fasteners = new Map();
+tank.gaugePoleSeals.group.traverseVisible(o => {
+  gaugeParts.add(o);
+  if (/^(Top seam bolt|Split seam fastener|Hold-down clamp bolt)$/.test(o.name))
+    fasteners.set(o.name, (fasteners.get(o.name) || 0) + 1);
+});
+if (fasteners.size !== 3 || [...fasteners.values()].some(n => n !== 8))
+  throw new Error("Incomplete AST-SF-7027 fastener set");
+console.log(fasteners, tank.gaugePoleSeals.cover.userData);
+write(tank.gaugePoleSeals.group, "gauge");
 write(
   tank.model,
   "tank",
   (o) =>
-    !sealDetail(o) && !(
+    !gaugeParts.has(o) && !sealDetail(o) && !(
       /washer|thread|cotter|bolt|fastener|nut|channel|clamp/i.test(o.name) &&
       !/cover|transition|gauge/i.test(o.name)
     ),

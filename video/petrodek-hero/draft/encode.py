@@ -5,7 +5,7 @@ import sys
 from PIL import Image
 
 counts = (90, 75, 60, 75, 45, 45, 105, 105)
-output = sys.argv[1] if len(sys.argv) > 1 else "Petrodek-Hero-Draft-02.mp4"
+output = sys.argv[1] if len(sys.argv) > 1 else "Petrodek-Hero-Draft-03.mp4"
 cmd = [
     "ffmpeg",
     "-loglevel",

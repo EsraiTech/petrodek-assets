@@ -13,7 +13,7 @@ in vec3 v,N,C;out vec4 color;uniform vec3 eye;uniform int cut;
 void main(){
 if(cut==1 && v.z>.42)discard;
 
-if(cut==3 && v.x< -14.25 && v.y>9.31 && v.y<10.1 && abs(v.z-3.17)<.48)discard;
+if(cut==2 && abs(v.z)>1.5 && v.y>0.1)discard;
 vec3 a=normalize(N),b=normalize(eye-v);if(dot(a,b)<0.)a=-a;
 vec3 r=reflect(-b,a);float key=max(0.,dot(a,normalize(vec3(-.55,.82,.46))));
 float spec=pow(max(0.,dot(r,normalize(vec3(-.5,.5,.75)))),14.)+.45*pow(max(0.,1.-abs(r.y-.35)),12.);
@@ -57,27 +57,29 @@ def R(r, y, t=0):
     return vec(-0.97663 * r + 0.21491 * t, y, 0.21491 * r + 0.97663 * t)
 
 
+DROP = (68 - 40) * 0.112
+
 def shot(i, t):
     mix = lambda a, b: a + (b - a) * t
     if i == 0:
-        return R(mix(-5, 10), mix(65, 20), mix(-7, -4)), R(mix(0, 14), 9, -1.8), 35
+        return R(mix(-5, 10), mix(65, 20), mix(-7, -4)), R(mix(0, 14), 9 - DROP, -1.8), 35
     if i == 1:
         return (
-            R(mix(12.5, 14.12), mix(12.36, 10.02), mix(-4, -1.8)),
-            R(14.85, 9.51, mix(-2.3, -1)),
+            R(mix(12.5, 14.12), mix(12.36, 10.02) - DROP, mix(-4, -1.8)),
+            R(14.85, 9.51 - DROP, mix(-2.3, -1)),
             45,
         )
     if i == 2:
         return (
-            R(mix(14.88, 12.3), mix(10.16, 10.38), mix(-1.16, -1.75)),
-            R(13.75, 9.64),
-            35,
+            R(mix(13.32, 12.15), mix(7.19, 7.47), mix(1.8, 1.65)),
+            R(13.75, mix(6.56, 6.75)),
+            40,
         )
     if i == 3:
         return (
-            R(12.3, 10.38 + 4.55 * t, -1.75 + 1.33 * t),
-            R(13.75, 9.64 + 4.07 * t),
-            42,
+            R(12.15, mix(7.47, 15.52), 1.65),
+            R(13.75, mix(6.75, 13.68)),
+            40,
         )
     if i == 4:
         return (
@@ -92,8 +94,8 @@ def shot(i, t):
             40,
         )
     if i == 6:
-        return (vec(mix(0.90, 0.18), mix(0.78, 0.40), mix(1.68, 4.22)),
-                vec(-0.10, mix(0.34, -0.11), mix(0.88, 1.35)), 33)
+        return (vec(mix(0.90, 0.18), mix(0.78, 0.40), mix(1.68, 4.49)),
+                vec(-0.10, mix(0.34, -0.07), mix(0.88, 1.35)), 33)
     return vec(0.72 - 1.44 * t, 1.28, 3.75), vec(0, 0.93, 0), 40
 
 
@@ -105,14 +107,14 @@ def frame(i, t):
     M = np.eye(4)
     M[:3, :3] = [x, y, z]
     M[:3, 3] = -M[:3, :3] @ eye
-    near = 0.02
+    near = 0.16
     F = lens / 18
     P = np.array(
         [[F, 0, 0, 0], [0, F * W / H, 0, 0], [0, 0, -1.0002, -2 * near], [0, 0, -1, 0]]
     )
     p["mat"].write((P @ M).T.astype("f").tobytes())
     p["eye"] = tuple(eye)
-    p["cut"] = {2: 3, 4: 1, 5: 1, 6: 2}.get(i, 0)
+    p["cut"] = {4: 1, 5: 1, 6: 2}.get(i, 0)
     f.use()
     f.clear()
     ctx.enable(gl.DEPTH_TEST)
@@ -133,7 +135,7 @@ preview = len(sys.argv) == 1
 if preview:
     sheet = Image.new("RGB", (1152, 8 * 216))
 for i, files in enumerate(
-    ["wide", "near seal-detail", "near seal-detail", "near seal-detail", "shoe shunt", "shoe shunt", "foam sec", "legs"]
+    ["wide gauge", "near seal-detail gauge", "near seal-detail gauge", "near seal-detail gauge", "shoe shunt", "shoe shunt", "foam sec", "legs"]
 ):
     if not preview and str(i) not in sys.argv[1]:
         continue
@@ -149,7 +151,12 @@ for i, files in enumerate(
             a[:, :, 2] += 0.31
         if name == "foam":
             # The shared JT02 set replaces exposed primary-only fasteners.
-            a = a[a[:, :, 1].max(axis=1) <= 0.131401]
+            # Resolve the coincident casing and foam cut faces for the camera.
+            cap = (a[:, :, 2].min(axis=1) > 1.4999) & (a[:, 0, 6] > 0.99)
+            a[cap, :, 2] += 0.0001
+            shell = a[:, :, 0].max(axis=1) < -0.2799
+            a[shell, :, 1] = np.where(a[shell, :, 1] > 0.24, 0.76, a[shell, :, 1])
+            a = a[shell | (a[:, :, 1].max(axis=1) <= 0.131401)]
         if name == "sec":
             # Develop the tank sector onto the straight Octacore review section.
             # Keep the 50 mm rim flange centred at x=35 mm along its length.
@@ -165,7 +172,7 @@ for i, files in enumerate(
             X, Y, Z = a[:, 0, :3].T
             a = a[
                 (np.ptp(a[:, :, :3], axis=1).max(1) > 1)
-                | ((Z > (-2 if i == 1 else 1)) & (Z < 6) & (X < -11) & (Y > 8.4))
+                | ((Z > -4) & (Z < 11) & (X < -9) & (Y > 5.0))
             ]
         va.append(ctx.vertex_array(p, [(ctx.buffer(a), "3f 3f 3f", "pos", "n", "c")]))
     count = 3 if preview else [90, 75, 60, 75, 45, 45, 105, 105][i]
