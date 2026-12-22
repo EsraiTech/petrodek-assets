@@ -63,8 +63,8 @@ def shot(i, t):
         return R(mix(-5, 10), mix(65, 20), mix(-7, -4)), R(mix(0, 14), 9, -1.8), 35
     if i == 1:
         return (
-            R(mix(12.5, 14.23), mix(12.36, 10.02), mix(-4, -1.8)),
-            R(14.85, 9.53, mix(-2.3, -1)),
+            R(mix(12.5, 14.12), mix(12.36, 10.02), mix(-4, -1.8)),
+            R(14.85, 9.51, mix(-2.3, -1)),
             45,
         )
     if i == 2:
@@ -92,7 +92,8 @@ def shot(i, t):
             40,
         )
     if i == 6:
-        return vec(1.55 - 1.37 * t, 0.40, 4.22), vec(-0.12, -0.11, 1.35), 33
+        return (vec(mix(0.90, 0.18), mix(0.78, 0.40), mix(1.68, 4.22)),
+                vec(-0.10, mix(0.34, -0.11), mix(0.88, 1.35)), 33)
     return vec(0.72 - 1.44 * t, 1.28, 3.75), vec(0, 0.93, 0), 40
 
 
@@ -132,7 +133,7 @@ preview = len(sys.argv) == 1
 if preview:
     sheet = Image.new("RGB", (1152, 8 * 216))
 for i, files in enumerate(
-    ["wide", "near", "near", "near", "shoe shunt", "shoe shunt", "foam sec", "legs"]
+    ["wide", "near seal-detail", "near seal-detail", "near seal-detail", "shoe shunt", "shoe shunt", "foam sec", "legs"]
 ):
     if not preview and str(i) not in sys.argv[1]:
         continue
@@ -146,8 +147,20 @@ for i, files in enumerate(
             x[(x > 0.452) & (y < -0.9)] = 0.80
         if name == "shunt":
             a[:, :, 2] += 0.31
+        if name == "foam":
+            # The shared JT02 set replaces exposed primary-only fasteners.
+            a = a[a[:, :, 1].max(axis=1) <= 0.131401]
         if name == "sec":
-            a[:, :, 2] += 0.04
+            # Develop the tank sector onto the straight Octacore review section.
+            # Keep the 50 mm rim flange centred at x=35 mm along its length.
+            x, y, z, nx, ny, nz = a.transpose(2, 0, 1)[:6]
+            angle = np.arctan2(z, 14.72 - x)
+            x[:] = 14.72 - np.hypot(14.72 - x, z)
+            z[:] = 14.71 * angle + 0.115
+            nx[:], nz[:] = (nx*np.cos(angle) - nz*np.sin(angle),
+                            nx*np.sin(angle) + nz*np.cos(angle))
+            # Gasket underside at the top of the 2E flat.
+            y += 0.1314 - 0.126
         if name == "near":
             X, Y, Z = a[:, 0, :3].T
             a = a[
