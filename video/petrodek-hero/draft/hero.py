@@ -13,7 +13,8 @@ W, H = (640, 360) if test else (1920, 1080)
 if portrait:
     W, H = H, W
 sun = norm(vec(0.46, 1, 0.35))
-light = np.diag([1 / 20, 1 / 20, -1 / 32, 1]) @ view(
+extent = 39 if test or "0" in sys.argv[1] else 20
+light = np.diag([1 / extent, 1 / extent, -1 / 32, 1]) @ view(
     vec(0, 6, 0) + sun * 0.01, vec(0, 6, 0)
 )
 shadow = ctx.depth_texture((4096, 4096))
@@ -34,8 +35,8 @@ in vec3 V,N,C;out vec4 frag;uniform vec3 eye,sun;uniform mat4 light;uniform samp
 void main(){
  vec3 b=normalize(eye-V),a=normalize(N);if(dot(a,b)<0.)a=-a;
  vec3 loc=(light*vec4(V+.009*a,1)).xyz*.5+.5;
- float direct=texture(sm,loc-vec3(0,0,.0001));
- if(V.y<0.)direct=1.;
+ float direct=texture(sm,loc-vec3(0,0,.00032));
+ if(any(greaterThan(abs(loc-.5),vec3(.5))))direct=1.;
  vec3 r=reflect(-b,a);float key=max(0.,dot(a,sun));
  float spec=pow(max(0.,dot(r,sun)),24.)*direct+.44*pow(max(0.,1.-abs(r.y-.28)),10.);
  vec3 base=length(C)>1.2?mix(C,vec3(.66,.72,.77),.52):C;
@@ -47,12 +48,42 @@ for pr in [sp, p]:
     pr["light"].write(light.T.astype("f").tobytes())
 p["sun"] = tuple(sun)
 p["sm"] = 0
-fb = ctx.simple_framebuffer((W, H))
+fb = ctx.simple_framebuffer((W, H), samples=4)
+resolved = ctx.simple_framebuffer((W, H))
+
+
+# Group nearby faces and reject only groups completely outside the frustum.
+class Batch:
+    def __init__(self, a):
+        cells = np.floor(a[:, :, :3].mean(1) * 1.3).astype(int)
+        order = np.argsort(cells @ np.array([4096, 64, 1]))
+        a = a[order]
+        self.count = len(a)
+        idx = np.arange(0, len(a), 384)
+        self.lo = np.minimum.reduceat(a[:, :, :3].min(1), idx)
+        self.hi = np.maximum.reduceat(a[:, :, :3].max(1), idx)
+        self.va = ctx.vertex_array(p, [(ctx.buffer(a), "3f 3f 3f", "pos", "n", "c")])
+
+    def draw(self, m):
+        planes = np.concatenate([m[3] + m[:3], m[3] - m[:3]])
+        n = planes[:, :3].T
+        keep = (
+            self.hi @ n.clip(min=0) + self.lo @ n.clip(max=0) + planes[:, 3] >= 0
+        ).all(1)
+        for start, end in np.flatnonzero(np.diff(np.r_[False, keep, False])).reshape(
+            -1, 2
+        ):
+            self.va.render(
+                first=int(start * 1152),
+                vertices=int((min(end * 384, self.count) - start * 384) * 3),
+            )
+
+
 meshes = {}
 sf.use()
 sf.clear()
 ctx.enable(gl.DEPTH_TEST)
-for name in ["overview", "gauge", "seal-detail"]:
+for name in ["overview", "gauge", "seal-detail", "yard"]:
     a = np.fromfile(name + ".bin", "f").reshape(-1, 3, 9)
     if name == "overview":
         # Surround the foundation with a matte apron in the exterior shot.
@@ -65,18 +96,13 @@ for name in ["overview", "gauge", "seal-detail"]:
             [[x, -0.02, z, 0, 1, 0, 0.49, 0.49, 0.46] for x, z in corners], dtype="f"
         )
         a = np.concatenate([a, floor[[[0, 1, 2], [0, 2, 3]]]])
-    buf = ctx.buffer(a)
-    ctx.vertex_array(sp, [(buf, "3f 24x", "pos")]).render()
-    meshes[name] = ctx.vertex_array(p, [(buf, "3f 3f 3f", "pos", "n", "c")])
     if name == "overview":
         x, y, z = a[:, 0, :3].T
-        close = a[
-            ((x < -9) & (z > -4) & (z < 11) & (y > 5))
-            | (np.ptp(a[:, :, :3], axis=1).max(1) > 1)
-        ]
-        meshes["close"] = ctx.vertex_array(
-            p, [(ctx.buffer(close), "3f 3f 3f", "pos", "n", "c")]
-        )
+        meshes["exterior"] = Batch(a[(np.hypot(x, z) > 14.99) | (y > 10)])
+    buf = ctx.buffer(a)
+    ctx.vertex_array(sp, [(buf, "3f 24x", "pos")]).render()
+    meshes[name] = Batch(a)
+    buf.release()
 fb.use()
 shadow.use(0)
 
@@ -85,9 +111,7 @@ def draw(i, t):
     eye, target, lens = path(i, t)
     # Give the portrait frame extra height and keep the tank in shot.
     if portrait:
-        lens *= [1.54 - 0.14 * smooth((t - 0.52) * 2.1), 1.54, 1.02, 1.54, 1.52, 1.12][
-            i
-        ]
+        lens *= [0.81 + 0.59 * smooth(t * 2), 1.54, 1.02, 1.54, 1.52, 1.12][i]
     f = lens / 18
     m = np.array(
         [
@@ -101,11 +125,14 @@ def draw(i, t):
     p["eye"] = tuple(eye)
     fb.clear(0.68, 0.80, 0.87)
     close = i in [1, 2, 3]
-    meshes["close" if close else "overview"].render()
-    meshes["gauge"].render()
+    meshes["exterior" if i == 0 and eye[1] < 13 else "overview"].draw(m)
+    meshes["gauge"].draw(m)
+    if i == 0:
+        meshes["yard"].draw(m)
     if close:
-        meshes["seal-detail"].render()
-    return Image.frombytes("RGB", (W, H), fb.read()).transpose(
+        meshes["seal-detail"].draw(m)
+    ctx.copy_framebuffer(resolved, fb)
+    return Image.frombytes("RGB", (W, H), resolved.read()).transpose(
         Image.Transpose.FLIP_TOP_BOTTOM
     )
 
@@ -113,13 +140,13 @@ def draw(i, t):
 for i, sec in enumerate(seconds):
     if not test and str(i) not in sys.argv[1]:
         continue
-    count = 5 if test else sec * 15
+    count = 5 if test else sec * 30
     for j in range(count):
         im = draw(i, j / (count - 1))
         im.save(
-            (("test" if test else "take") + ("-v" if portrait else ""))
+            (("test" if test else "sharp") + ("-v" if portrait else ""))
             + f"/{i}-{j:03}.jpg",
-            quality=94,
+            quality=96,
             subsampling=0,
         )
     print(i, flush=True)

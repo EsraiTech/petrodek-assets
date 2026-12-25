@@ -40,9 +40,17 @@ def path(i, u):
         a = 0.82 + 0.32 * t
         over = smooth((u - 0.5) * 2)
         return (
-            radial(31 - 10 * t - 14 * over, 1 + 19 * t + 15 * over, a),
-            radial(14 - 12 * over, 6 + 9 * t - 9 * over, a + 0.18),
-            30 - 13 * over,
+            radial(
+                31 - 10 * t - 14 * over,
+                3.8 + 16.2 * smooth((u - 0.14) / 0.86) + 15 * over,
+                a,
+            ),
+            radial(
+                14 - 12 * over,
+                3.7 + 11.3 * smooth((u - 0.14) / 0.86) - 9 * over,
+                a + 0.18,
+            ),
+            23 + 7 * smooth(u * 2) - 15 * over,
         )
     if i == 1:
         return (

@@ -40,25 +40,28 @@ The review roof setting of 40% lowers the deck by 3.136 m from Draft 02. TankLab
 
 The ascent stays clear of the stairs on the opposite side of the pole. Check the rail crossing at 18–19 seconds and hatch at 19.5 seconds. Preserve the complete rim band in the aerial mesh and avoid a discard window behind the box. For the 3 m section, trim both seal ends at the section planes and extend the shell to 0.76 m above the model datum. The 0.1 mm foam cut-face offset only resolves coincident surfaces in the render.
 
-## Draft 04 • exterior to covered legs
+## Draft 05 • exterior to covered legs
 
 Use a fresh working directory. This edit omits the product cutaways. It starts at ground level, passes over the curb, follows the rim and gauge fittings, then rises along an AST-SF-7001 and moves across several covers. TankLab's default cover is selected throughout. The framing and shadow map are specific to this review model and its 40% roof level.
 
 ```sh
 # Set d to the absolute path of this draft directory.
-mkdir -p test test-v take take-v
+mkdir -p test test-v sharp sharp-v
 node "$d/extract.mjs" --hero
+node "$d/extract.mjs" --yard
 python "$d/clearance.py"
 python "$d/hero.py" test
 python "$d/hero.py" test --portrait
-python "$d/hero.py" 012345
-python "$d/hero.py" 012345 --portrait
+for shots in 0 12345; do
+  python "$d/hero.py" "$shots"
+  python "$d/hero.py" "$shots" --portrait
+done
 python "$d/deliver.py" release
 python "$d/deliver.py" release --portrait
-cp "$d/play-once.html" release/index.html
+python "$d/verify.py" release
 ```
 
-The clearance test uses SciPy and trimesh to check 420 camera centres against the exported scene, including hardware. This checks the rendered samples, not a physical drone route. The overview export uses coarser tessellation around the tank. Run the previous sections without --hero for Draft 03.
+The clearance test uses SciPy and trimesh to check 840 camera centres against the exported scene, including hardware. This checks the rendered samples, not a physical drone route. The overview export uses coarser tessellation around the tank. Run the previous sections without --hero for Draft 03.
 
 | Seconds | Picture |
 |---|---|
@@ -70,4 +73,9 @@ The clearance test uses SciPy and trimesh to check 420 camera centres against th
 | 24–28 | Sweep past the other covered legs |
 | 28–30 | Hold the poster composition |
 
-Both orientations use 15 rendered samples per second, blended to 30 fps. The local player chooses a file by orientation and respects reduced motion. Keep the master files separate from web delivery.
+Both orientations render 30 distinct camera samples per second with 4× multisample edge antialiasing. Clean cuts avoid double exposures. The final two seconds repeat the held frame. The local player chooses a file by orientation and respects reduced motion. Keep the master files separate from web delivery.
+
+
+The exterior uses a larger shadow map footprint for the yard. The pipe runs start at the four model nozzle locations. The two operator platforms, valve equipment, concrete sleepers and 52 m square dyke are illustrative. Pipe penetrations are schematic. The arrangement has no hydraulic or containment sizing and is for camera review only. No changes to TankLab are required.
+
+The web encode prioritises edge detail over the old 925 kb/s setting. Keep Draft 04's desktop MP4 in the release directory to generate the optional detail comparison with verify.py. Use the Git revision af52107 to reproduce Draft 04.

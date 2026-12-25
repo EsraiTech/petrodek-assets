@@ -19,7 +19,10 @@ const hero = process.argv.includes("--hero");
 if (hero) {
   // Reduce circumferential tessellation for distant views only.
   const path = dir + "/secondary-seal.js";
-  fs.writeFileSync(path, fs.readFileSync(path, "utf8").replace("span>.02", "span>.15"));
+  fs.writeFileSync(
+    path,
+    fs.readFileSync(path, "utf8").replace("span>.02", "span>.15"),
+  );
 }
 const T = await import(dir + "/vendor/three.module.js"),
   { createTank } = await import(dir + "/tank-model.js"),
@@ -47,7 +50,9 @@ function write(root, name, accept = () => true) {
       col = (o.material.color || new T.Color(0.4, 0.4, 0.4))
         .clone()
         .convertLinearToSRGB();
-    if (/^(Top seam bolt|Split seam fastener|Hold-down clamp bolt)$/.test(o.name))
+    if (
+      /^(Top seam bolt|Split seam fastener|Hold-down clamp bolt)$/.test(o.name)
+    )
       col.setScalar(0.45);
     // Separate bright fasteners from the satin steel in the review lighting.
     if (sealDetail(o) && o.userData.hardwareRole)
@@ -81,6 +86,12 @@ function write(root, name, accept = () => true) {
   fs.closeSync(file);
   console.log(name, count);
 }
+if (process.argv.includes("--yard")) {
+  const { makeYard } = await import("./yard.mjs");
+  write(makeYard(T), "yard");
+  fs.rmSync(dir, { recursive: true });
+  process.exit(0);
+}
 let legs = new T.Group();
 for (let [i, id] of ["7001", "7006", "7011"].entries()) {
   let l = createRoofLeg({ sealFitting: "AST-SF-" + id });
@@ -108,12 +119,12 @@ write(tank.model, "seal-detail", sealDetail);
 // Export the entire gauge assembly before any name or triangle-size filtering.
 const gaugeParts = new Set();
 const fasteners = new Map();
-tank.gaugePoleSeals.group.traverseVisible(o => {
+tank.gaugePoleSeals.group.traverseVisible((o) => {
   gaugeParts.add(o);
   if (/^(Top seam bolt|Split seam fastener|Hold-down clamp bolt)$/.test(o.name))
     fasteners.set(o.name, (fasteners.get(o.name) || 0) + 1);
 });
-if (fasteners.size !== 3 || [...fasteners.values()].some(n => n !== 8))
+if (fasteners.size !== 3 || [...fasteners.values()].some((n) => n !== 8))
   throw new Error("Incomplete AST-SF-7027 fastener set");
 console.log(fasteners, tank.gaugePoleSeals.cover.userData);
 write(tank.gaugePoleSeals.group, "gauge");
@@ -121,7 +132,9 @@ write(
   tank.model,
   hero ? "overview" : "tank",
   (o) =>
-    !gaugeParts.has(o) && !sealDetail(o) && !(
+    !gaugeParts.has(o) &&
+    !sealDetail(o) &&
+    !(
       /washer|thread|cotter|bolt|fastener|nut|channel|clamp/i.test(o.name) &&
       !/cover|transition|gauge/i.test(o.name)
     ),

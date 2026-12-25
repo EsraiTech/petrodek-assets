@@ -6,11 +6,11 @@ from trimesh.triangles import closest_point
 from route import path, seconds
 
 eyes = np.vstack(
-    [[path(i, t)[0] for t in np.linspace(0, 1, n * 15)] for i, n in enumerate(seconds)]
+    [[path(i, t)[0] for t in np.linspace(0, 1, n * 30)] for i, n in enumerate(seconds)]
 )
 tree = cKDTree(eyes)
 distances = eyes[:, 1] + 0.02
-for name in ["overview", "gauge", "seal-detail"]:
+for name in ["overview", "gauge", "seal-detail", "yard"]:
     mesh = np.memmap(name + ".bin", dtype="f", mode="r").reshape(-1, 3, 9)
     for j in range(0, len(mesh), 50000):
         tris = mesh[j : j + 50000, :, :3].astype(float)
@@ -23,6 +23,6 @@ for name in ["overview", "gauge", "seal-detail"]:
             candidates = np.repeat(tris[selected], list(map(len, hits)), axis=0)
             points = eyes[ids]
             near = closest_point(candidates, points)
-            np.minimum.at(distances, ids, np.linalg.norm(near-points,axis=1))
+            np.minimum.at(distances, ids, np.linalg.norm(near - points, axis=1))
 print("Samples below 500 mm", np.flatnonzero(distances < 0.5), flush=True)
 assert distances.min() >= 0.5
