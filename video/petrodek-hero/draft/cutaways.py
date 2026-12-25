@@ -23,6 +23,8 @@ void main(){
  if(foam==1 && (kind==0 || kind==2) && V.y>.125 && V.y<.7 && length(vec2(14.72-V.x,V.z))>15.006)discard;
  if(kind==2 && foam==1 && V.z<-.4125)discard;
  if(kind==4 && V.z<3.40 && V.y<.92 && V.y> -1.86)discard;
+ // The cut shell replaces the overview shell and its raised course seam.
+ if(kind==0 && V.z>-1.0 && V.x<-.22 && abs(V.y+1.45944)<.014 && C.r<.65)discard;
  if(kind==0 && V.z>-.413 && V.x<4.5 && V.y> -1.1 && V.y<.65 && V.x>-.28)discard;
  if(kind==0 && foam==0 && V.y>.1 && V.y<.61 && length(vec2(14.72-V.x,V.z))<14.999 && length(vec2(14.72-V.x,V.z))>14.6)discard;
 
@@ -38,12 +40,21 @@ void main(){
  if(kind==3)result=mix(vec3(.022,.13,.18),vec3(.12,.39,.45),clamp((V.y+2.25)*.7,0.,1.))+vec3(.04,.13,.14)*k;
  if(kind==0 && V.z<-.42)result*=.82;
  if(kind==1 && V.z<-.4)result*=.68;
- if(kind==2 && V.y< -1.06)result+=vec3(.18,.18,.16);
+ if(kind==2 && V.y< -1.06)result+=vec3(.37,.36,.31);
  if(kind==3 && abs(V.y-level)<.003)result+=vec3(.23,.35,.33);
  if(kind==2 && V.y<0. && V.y> -1.06 && C.b>.6)result+=vec3(.09,.095,.10);
  if(kind==1 && a.z>.99)result+=vec3(.15);
  if(kind==1 && V.z<-.4)result*=.76+.24*smoothstep(0.,.16,min(abs(V.y),abs(V.y+1.04)));
  if(kind==2 && V.y>.15 && V.y<.5)result*=.83;
+ if(kind==5){
+   // One transparent face up to the rim liquid level and under the deck.
+   if(V.x>0. && V.y> -1.04744)discard;
+   float depth=level-V.y;
+   float meniscus=1.-smoothstep(.001,.006,depth);
+   vec3 tint=mix(vec3(.08,.56,.65),vec3(.02,.27,.38),smoothstep(0.,1.1,depth));
+   frag=vec4(mix(tint,vec3(.68,.94,.95),meniscus),.26+.57*meniscus);
+   return;
+ }
  frag=vec4(result,1.);
 }""",
 )
@@ -152,18 +163,22 @@ def setup(foam):
     liquid = vao(
         np.concatenate(
             [
-                box([-0.28, -6, -3], [0.011, level, -0.09], [0, 0.3, 0.4]),
-                box([0, -6, -12], [15, -1.06, 0.17], [0, 0.3, 0.4]),
+                box([-0.28, -6, -3], [0.011, level, -0.40], [0, 0.3, 0.4]),
+                box([0, -6, -12], [15, -1.04744, -0.40], [0, 0.3, 0.4]),
             ]
         )
     )
+    # Front plane plus horizontal surface from the rim to the shell.
+    volume = box([-0.28, -6, -0.40], [15, level, 0.4125], [0, 0.3, 0.4])
+    front = vao(volume[6:8])
+    surface = vao(box([-0.28, -6, -0.40], [0, level, 0.4125], [0, 0.3, 0.4])[10:12])
     if not foam:
         a = continue_deck(read("shoe"))
         # The full shell replaces the local shell patch.
         a = a[
             ~((a[:, 0, 6] < 0.51) & (a[:, 0, 6] > 0.48) & (a[:, :, 0].min(1) < -0.28))
         ]
-        return level, liquid, vao(np.concatenate([a, bar]))
+        return level, liquid, front, surface, vao(np.concatenate([a, bar]))
     a = continue_deck(read("foam"))
     cap = (a[:, :, 2].min(1) > 1.4999) & (a[:, 0, 6] > 0.99)
     a[cap, :, 2] += 0.0001
@@ -180,7 +195,7 @@ def setup(foam):
     ) + nz * np.cos(angle)
     y += 0.0054
     sec = sec[(z.min(1) < 0.413) & (z.max(1) > -0.413)]
-    return level, liquid, vao(np.concatenate([a, bar, sec]))
+    return level, liquid, front, surface, vao(np.concatenate([a, bar, sec]))
 
 
 def camera(i, t):
@@ -205,7 +220,7 @@ def camera(i, t):
 for i, length in enumerate([150, 120, 150]):
     if not test and str(i) not in sys.argv[1]:
         continue
-    level, liquid, seal = setup(i == 2)
+    level, liquid, front, surface, seal = setup(i == 2)
     p["level"] = level
     p["foam"] = int(i == 2)
     count = 4 if test else length
@@ -221,6 +236,12 @@ for i, length in enumerate([150, 120, 150]):
         for k, o in [(4, surround), (2, seal), (1, edge), (3, liquid), (0, tank)]:
             p["kind"] = k
             o.render()
+        ctx.enable(gl.BLEND)
+        ctx.blend_func = gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA
+        p["kind"] = 5
+        surface.render()
+        front.render()
+        ctx.disable(gl.BLEND)
         ctx.copy_framebuffer(out, fb)
         im = Image.frombytes("RGB", (W, W), out.read()).transpose(
             Image.Transpose.FLIP_TOP_BOTTOM

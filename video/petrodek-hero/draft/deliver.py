@@ -9,7 +9,7 @@ out = Path(sys.argv[1]).resolve()
 out.mkdir(exist_ok=True, parents=True)
 vertical = "--portrait" in sys.argv
 src = Path("sharp-v" if vertical else "sharp")
-prefix = out / ("Petrodek-06-" + ("Mobile" if vertical else "Desktop"))
+prefix = out / ("Petrodek-07-" + ("Mobile" if vertical else "Desktop"))
 
 
 def photo(i, j):
@@ -52,10 +52,18 @@ with tempfile.TemporaryDirectory(dir=src) as temp:
             os.link(photo(i, j), dst)
             index += 1
     assert index == 1260
+    # One second easing back to the opening view, then one second held.
+    with Image.open(photo(0, 0)) as opening, Image.open(dst) as closing:
+        for frame in range(1, 30):
+            t = frame / 30
+            Image.blend(closing, opening, t * t * (3 - 2 * t)).save(
+                Path(temp) / f"{index+frame-1:04}.jpg", quality=97, subsampling=0
+            )
+    os.link(photo(0, 0), Path(temp) / "1289.jpg")
     master = str(prefix) + "-Master.mp4"
     opts = [
         "-frames:v",
-        "1320",
+        "1319",
         "-force_key_frames",
         "13,18,22,27",
         "-an",
@@ -78,13 +86,13 @@ with tempfile.TemporaryDirectory(dir=src) as temp:
         "-filter_complex_threads",
         "2",
         "-filter_complex",
-        "[0:v]format=yuv420p,tpad=stop_mode=clone:stop=60,split=2[master][web]",
+        "[0:v]format=yuv420p,tpad=stop_mode=clone:stop=29,split=2[master][web]",
         "-map",
         "[master]",
         *opts,
         "-crf",
         "14",
-        master,
+        Path(temp) / "master.mp4",
         "-map",
         "[web]",
         *opts,
@@ -94,13 +102,31 @@ with tempfile.TemporaryDirectory(dir=src) as temp:
         "5500k",
         "-bufsize",
         "9000k",
-        str(prefix) + ".mp4",
+        Path(temp) / "web.mp4",
     )
+    # Copy the first IDR packet to the end. Re-encoding identical inputs
+    # independently would allow the rate controller to change fine edges.
+    listing = Path(temp) / "repeat.ffconcat"
+    for name, target in [("master", master), ("web", str(prefix) + ".mp4")]:
+        listing.write_text(f"file {name}.mp4\n" * 2)
+        ff(
+            "-f",
+            "concat",
+            "-i",
+            listing,
+            "-frames:v",
+            "1320",
+            "-c",
+            "copy",
+            "-movflags",
+            "+faststart",
+            target,
+        )
     ff(
         "-threads",
         "2",
         "-ss",
-        "43",
+        "0",
         "-i",
         master,
         "-frames:v",

@@ -11,7 +11,7 @@ from io import BytesIO
 out = Path(sys.argv[1])
 for device, size in [("Desktop", (1920, 1080)), ("Mobile", (1080, 1920))]:
     for suffix in ["", "-Master"]:
-        file = out / f"Petrodek-06-{device}{suffix}.mp4"
+        file = out / f"Petrodek-07-{device}{suffix}.mp4"
         details = json.loads(
             check_output(
                 ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(file)]
@@ -42,19 +42,39 @@ for device, size in [("Desktop", (1920, 1080)), ("Mobile", (1080, 1920))]:
             ],
             check=True,
         )
-        print(file.name, file.stat().st_size)
-    poster = Image.open(out / f"Petrodek-06-{device}.jpg")
+
+        def digest(time):
+            return check_output(
+                [
+                    "ffmpeg",
+                    "-v",
+                    "error",
+                    "-ss",
+                    str(time),
+                    "-i",
+                    file,
+                    "-frames:v",
+                    "1",
+                    "-f",
+                    "md5",
+                    "-",
+                ]
+            )
+
+        assert digest(0) == digest(1319 / 30), file
+        print(file.name, file.stat().st_size, "matching endpoints")
+    poster = Image.open(out / f"Petrodek-07-{device}.jpg")
     assert poster.size == size
     poster.verify()
-with ZipFile(out / "Petrodek-06-Web.zip", "w") as package:
+with ZipFile(out / "Petrodek-07-Web.zip", "w") as package:
     package.write(Path(__file__).with_name("play-once.html"), "index.html")
     for device in ["Desktop", "Mobile"]:
         for suffix in ["jpg", "mp4"]:
-            f = out / f"Petrodek-06-{device}.{suffix}"
+            f = out / f"Petrodek-07-{device}.{suffix}"
             package.write(f, f.name)
 
 # Review the actual delivery, including both sides of the window reveal.
-video = out / "Petrodek-06-Desktop.mp4"
+video = out / "Petrodek-07-Desktop.mp4"
 run(
     [
         "ffmpeg",
@@ -71,7 +91,7 @@ run(
         "copy",
         "-movflags",
         "+faststart",
-        out / "Petrodek-06-Cutaways.mp4",
+        out / "Petrodek-07-Cutaways.mp4",
     ],
     check=True,
 )
@@ -99,4 +119,4 @@ for i, sec in enumerate([13.4, 17.5, 20, 21.8, 22.7, 26.6]):
         Image.open(BytesIO(data)).resize((800, 450), Image.Resampling.LANCZOS),
         (800 * (i % 2), 450 * (i // 2)),
     )
-sheet.save(out / "Petrodek-06-Review.jpg", quality=94)
+sheet.save(out / "Petrodek-07-Review.jpg", quality=94)

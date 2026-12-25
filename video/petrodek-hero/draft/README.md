@@ -40,7 +40,7 @@ The review roof setting of 40% lowers the deck by 3.136 m from Draft 02. TankLab
 
 The ascent stays clear of the stairs on the opposite side of the pole. Check the rail crossing at 18–19 seconds and hatch at 19.5 seconds. Preserve the complete rim band in the aerial mesh and avoid a discard window behind the box. For the 3 m section, trim both seal ends at the section planes and extend the shell to 0.76 m above the model datum. The 0.1 mm foam cut-face offset only resolves coincident surfaces in the render.
 
-## Draft 06 • installed seal and shunt cutaways
+## Draft 07 • installed seal and shunt cutaways
 
 Use a fresh working directory. This edit inserts three tank windows into the Draft 05 exterior sequence after the Mettaflex pass. It starts at ground level, passes over the curb, follows the rim and gauge fittings, then rises along an AST-SF-7001 and moves across several covers. TankLab's default cover is selected throughout. The framing and shadow map are specific to this review model and its 40% roof level.
 
@@ -77,13 +77,13 @@ The clearance test uses SciPy and trimesh to check 840 exterior camera centres a
 | 30–35 | Follow the extended cover to the gauge hatch |
 | 35–38 | Rise from a leg sleeve to the top fold |
 | 38–42 | Sweep past the other covered legs |
-| 42–44 | Hold the poster composition |
+| 42–44 | Dissolve back to the opening frame and hold |
 
-Both orientations render 30 distinct camera samples per second with 4× multisample edge antialiasing. Clean cuts avoid double exposures. The final two seconds repeat the held frame. The local player chooses a file by orientation and respects reduced motion. Keep the master files separate from web delivery.
+Both orientations render 30 distinct camera samples per second with 4× multisample edge antialiasing. Clean cuts avoid double exposures. At 42 seconds a one-second dissolve returns to the first view. The last frame reuses the first encoded keyframe so the decoded pixels match exactly. The local player chooses a file by orientation and respects reduced motion. Keep the master files separate from web delivery.
 
 
 The exterior uses a larger shadow map footprint for the yard. The pipe runs start at the four model nozzle locations. The two operator platforms, valve equipment, concrete sleepers and 52 m square dyke are illustrative. Pipe penetrations are schematic. The arrangement has no hydraulic or containment sizing and is for camera review only. No changes to TankLab are required.
 
-The three virtual section shots use a 280 mm rim space. Blue shading shows product 200 mm above the rim bottom for Mekseal and 300 mm for Octacore. The shunt sits under the lower deck. The window hides foreground shell and product, continuing the plates into the tank and exposing the adjacent bulkhead. These are illustrative cutaways outside the exterior camera clearance test. The shared secondary fasteners and seal stack still require engineering review.
+The three virtual section shots use a 280 mm rim space. Blue shading shows product 200 mm above the rim bottom for Mekseal and 300 mm for Octacore. The shunt sits under the lower deck. The window removes the foreground shell including the raised course seam at the shunt contact. The translucent product face reaches the 412.5 mm section plane and the deck underside. It leaves the shunt visible while continuing the plates into the tank and exposing the adjacent bulkhead. These are illustrative cutaways outside the exterior camera clearance test. The shared secondary fasteners and seal stack still require engineering review.
 
-Verification decodes the four 44-second files and exports a 14-second desktop excerpt, six-frame review sheet and web ZIP with player, posters and both web encodes. Use revision f9bd359 for Draft 05.
+Verification decodes the four 44-second files and exports a 14-second desktop excerpt, six-frame review sheet and web ZIP with player, posters and both web encodes. Use revision 6cc991c for Draft 06 or f9bd359 for Draft 05.

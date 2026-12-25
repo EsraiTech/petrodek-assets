@@ -16,7 +16,7 @@ const video = document.querySelector('video');
 const button = document.querySelector('button');
 const mobile = matchMedia('(orientation: portrait)');
 function loadFilm() {
-  const base = 'Petrodek-06-' + (mobile.matches ? 'Mobile' : 'Desktop');
+  const base = 'Petrodek-07-' + (mobile.matches ? 'Mobile' : 'Desktop');
   video.poster = base + '.jpg';
   video.src = base + '.mp4';
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
