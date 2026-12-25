@@ -107,7 +107,11 @@ write(u, "shunt");
 let sec = createSecondarySeal({ detailSectorHalfAngle: 0.112 });
 sec.rotation.y = Math.PI;
 sec.position.x = 14.72;
-write(sec, "sec", (o) => !/rim angle|rim bolt/i.test(o.name));
+write(sec, process.argv.includes("--sections") ? "fullsec" : "sec", (o) => !/rim angle|rim bolt/i.test(o.name));
+if (process.argv.includes("--sections")) {
+  fs.rmSync(dir, { recursive: true });
+  process.exit(0);
+}
 let tank = createTank();
 tank.setRoofType("ddfr");
 tank.setLevel(40);

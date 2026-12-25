@@ -1,13 +1,16 @@
-import bpy, numpy as np, glob
+from pathlib import Path
+import bpy, numpy as np
+
+assets = Path(__file__).resolve().parents[3] / "assets"
 
 for label, pat in [
-    ("shoe", "../../assets/*/*Primary*.glb"),
-    ("foam", "../../assets/*/rim-fit/*.glb"),
+    ("shoe", "*/*Primary*.glb"),
+    ("foam", "*/rim-fit/*.glb"),
 ]:
     bpy.ops.wm.read_factory_settings(use_empty=True)
     import struct, json
 
-    raw = open(glob.glob(pat)[0], "rb").read()
+    raw = next(assets.glob(pat)).read_bytes()
     size = struct.unpack_from("<I", raw, 12)[0]
     data = json.loads(raw[20 : 20 + size])
     for acc in data["accessors"]:

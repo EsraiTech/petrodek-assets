@@ -40,15 +40,18 @@ The review roof setting of 40% lowers the deck by 3.136 m from Draft 02. TankLab
 
 The ascent stays clear of the stairs on the opposite side of the pole. Check the rail crossing at 18–19 seconds and hatch at 19.5 seconds. Preserve the complete rim band in the aerial mesh and avoid a discard window behind the box. For the 3 m section, trim both seal ends at the section planes and extend the shell to 0.76 m above the model datum. The 0.1 mm foam cut-face offset only resolves coincident surfaces in the render.
 
-## Draft 05 • exterior to covered legs
+## Draft 06 • installed seal and shunt cutaways
 
-Use a fresh working directory. This edit omits the product cutaways. It starts at ground level, passes over the curb, follows the rim and gauge fittings, then rises along an AST-SF-7001 and moves across several covers. TankLab's default cover is selected throughout. The framing and shadow map are specific to this review model and its 40% roof level.
+Use a fresh working directory. This edit inserts three tank windows into the Draft 05 exterior sequence after the Mettaflex pass. It starts at ground level, passes over the curb, follows the rim and gauge fittings, then rises along an AST-SF-7001 and moves across several covers. TankLab's default cover is selected throughout. The framing and shadow map are specific to this review model and its 40% roof level.
 
 ```sh
 # Set d to the absolute path of this draft directory.
-mkdir -p test test-v sharp sharp-v
+mkdir -p test test-v sharp sharp-v samples cuts
 node "$d/extract.mjs" --hero
 node "$d/extract.mjs" --yard
+node "$d/extract.mjs" --sections
+blender -b -t 2 --python-exit-code 1 --python "$d/sections.py"
+python "$d/cutaways.py" 012
 python "$d/clearance.py"
 python "$d/hero.py" test
 python "$d/hero.py" test --portrait
@@ -61,21 +64,26 @@ python "$d/deliver.py" release --portrait
 python "$d/verify.py" release
 ```
 
-The clearance test uses SciPy and trimesh to check 840 camera centres against the exported scene, including hardware. This checks the rendered samples, not a physical drone route. The overview export uses coarser tessellation around the tank. Run the previous sections without --hero for Draft 03.
+The clearance test uses SciPy and trimesh to check 840 exterior camera centres against the exported scene, including hardware. This checks the rendered samples, not a physical drone route. The overview export uses coarser tessellation around the tank. Run the previous sections without --hero for Draft 03.
 
 | Seconds | Picture |
 |---|---|
 | 0–9 | Rise from grade and look over the curb |
 | 9–13 | Mettaflex and both fastener rows |
-| 13–16 | Transition box with 24 exterior fasteners |
-| 16–21 | Follow the extended cover to the gauge hatch |
-| 21–24 | Rise from a leg sleeve to the top fold |
-| 24–28 | Sweep past the other covered legs |
-| 28–30 | Hold the poster composition |
+| 13–18 | Enter the shell window and approach the Mekseal 1000 centre scissor |
+| 18–22 | Descend to the submerged shunt and shell contact in the same window |
+| 22–27 | Enter the Octacore window and track across the foam and Mettaflex |
+| 27–30 | Transition box with 24 exterior fasteners |
+| 30–35 | Follow the extended cover to the gauge hatch |
+| 35–38 | Rise from a leg sleeve to the top fold |
+| 38–42 | Sweep past the other covered legs |
+| 42–44 | Hold the poster composition |
 
 Both orientations render 30 distinct camera samples per second with 4× multisample edge antialiasing. Clean cuts avoid double exposures. The final two seconds repeat the held frame. The local player chooses a file by orientation and respects reduced motion. Keep the master files separate from web delivery.
 
 
 The exterior uses a larger shadow map footprint for the yard. The pipe runs start at the four model nozzle locations. The two operator platforms, valve equipment, concrete sleepers and 52 m square dyke are illustrative. Pipe penetrations are schematic. The arrangement has no hydraulic or containment sizing and is for camera review only. No changes to TankLab are required.
 
-The web encode prioritises edge detail over the old 925 kb/s setting. Keep Draft 04's desktop MP4 in the release directory to generate the optional detail comparison with verify.py. Use the Git revision af52107 to reproduce Draft 04.
+The three virtual section shots use a 280 mm rim space. Blue shading shows product 200 mm above the rim bottom for Mekseal and 300 mm for Octacore. The shunt sits under the lower deck. The window hides foreground shell and product, continuing the plates into the tank and exposing the adjacent bulkhead. These are illustrative cutaways outside the exterior camera clearance test. The shared secondary fasteners and seal stack still require engineering review.
+
+Verification decodes the four 44-second files and exports a 14-second desktop excerpt, six-frame review sheet and web ZIP with player, posters and both web encodes. Use revision f9bd359 for Draft 05.
