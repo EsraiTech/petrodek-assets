@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petrodek Systems | Floating Roof Tank</title>
+<style>
+  body { margin:0; background:#122631 }
+  video { width:100%; height:100dvh; display:block; object-fit:contain }
+  button { position:fixed; right:1rem; bottom:1rem; padding:.65rem 1.2rem; background:#12303ee6;
+           color:white; border:1px solid #ffffff80; font:500 1rem system-ui; border-radius:.4rem }
+</style>
+<video muted playsinline preload="none" aria-label="Floating roof tank, secondary seal, gauge pole and covered roof legs"></video>
+<button type="button">Play</button>
+<script>
+const video = document.querySelector('video');
+const button = document.querySelector('button');
+const mobile = matchMedia('(orientation: portrait)');
+function loadFilm() {
+  const base = 'Petrodek-04-' + (mobile.matches ? 'Mobile' : 'Desktop');
+  video.poster = base + '.jpg';
+  video.src = base + '.mp4';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    video.play().catch(() => { button.textContent = 'Play'; });
+}
+video.onplaying = () => button.textContent = 'Pause';
+video.onpause = () => button.textContent = video.ended ? 'Replay' : 'Play';
+video.onended = () => button.textContent = 'Replay';
+button.onclick = () => video.paused ? video.play() : video.pause();
+mobile.addEventListener('change', loadFilm);
+loadFilm();
+</script>
+</html>

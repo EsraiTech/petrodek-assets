@@ -39,3 +39,35 @@ Check both rows at 10 and 26 seconds. The Octacore shot starts on the fasteners 
 The review roof setting of 40% lowers the deck by 3.136 m from Draft 02. TankLab recomputes all 64 folds between the box at a cover attachment elevation of 6.768 m and the fixed upper attachment at 12.600 m. Retain gauge.bin in both aerial and close views. The exporter checks all 24 exterior box fasteners before writing. These are the illustrative TankLab parts.
 
 The ascent stays clear of the stairs on the opposite side of the pole. Check the rail crossing at 18–19 seconds and hatch at 19.5 seconds. Preserve the complete rim band in the aerial mesh and avoid a discard window behind the box. For the 3 m section, trim both seal ends at the section planes and extend the shell to 0.76 m above the model datum. The 0.1 mm foam cut-face offset only resolves coincident surfaces in the render.
+
+## Draft 04 • exterior to covered legs
+
+Use a fresh working directory. This edit omits the product cutaways. It starts at ground level, passes over the curb, follows the rim and gauge fittings, then rises along an AST-SF-7001 and moves across several covers. TankLab's default cover is selected throughout. The framing and shadow map are specific to this review model and its 40% roof level.
+
+```sh
+# Set d to the absolute path of this draft directory.
+mkdir -p test test-v take take-v
+node "$d/extract.mjs" --hero
+python "$d/clearance.py"
+python "$d/hero.py" test
+python "$d/hero.py" test --portrait
+python "$d/hero.py" 012345
+python "$d/hero.py" 012345 --portrait
+python "$d/deliver.py" release
+python "$d/deliver.py" release --portrait
+cp "$d/play-once.html" release/index.html
+```
+
+The clearance test uses SciPy and trimesh to check 420 camera centres against the exported scene, including hardware. This checks the rendered samples, not a physical drone route. The overview export uses coarser tessellation around the tank. Run the previous sections without --hero for Draft 03.
+
+| Seconds | Picture |
+|---|---|
+| 0–9 | Rise from grade and look over the curb |
+| 9–13 | Mettaflex and both fastener rows |
+| 13–16 | Transition box with 24 exterior fasteners |
+| 16–21 | Follow the extended cover to the gauge hatch |
+| 21–24 | Rise from a leg sleeve to the top fold |
+| 24–28 | Sweep past the other covered legs |
+| 28–30 | Hold the poster composition |
+
+Both orientations use 15 rendered samples per second, blended to 30 fps. The local player chooses a file by orientation and respects reduced motion. Keep the master files separate from web delivery.

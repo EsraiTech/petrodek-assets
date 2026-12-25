@@ -15,6 +15,12 @@ for (let sub of ["", "/octacore", "/vendor"]) {
         ),
     );
 }
+const hero = process.argv.includes("--hero");
+if (hero) {
+  // Reduce circumferential tessellation for distant views only.
+  const path = dir + "/secondary-seal.js";
+  fs.writeFileSync(path, fs.readFileSync(path, "utf8").replace("span>.02", "span>.15"));
+}
 const T = await import(dir + "/vendor/three.module.js"),
   { createTank } = await import(dir + "/tank-model.js"),
   { createRoofLeg } = await import(dir + "/roof-leg.js"),
@@ -113,7 +119,7 @@ console.log(fasteners, tank.gaugePoleSeals.cover.userData);
 write(tank.gaugePoleSeals.group, "gauge");
 write(
   tank.model,
-  "tank",
+  hero ? "overview" : "tank",
   (o) =>
     !gaugeParts.has(o) && !sealDetail(o) && !(
       /washer|thread|cotter|bolt|fastener|nut|channel|clamp/i.test(o.name) &&
