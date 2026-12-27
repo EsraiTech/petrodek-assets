@@ -2,14 +2,15 @@
 
 from pathlib import Path
 from route import seconds
-from PIL import Image
-import subprocess, sys, tempfile, os
+from PIL import Image, ImageFont, ImageDraw
+import subprocess, sys, tempfile
+from io import BytesIO
 
 out = Path(sys.argv[1]).resolve()
 out.mkdir(exist_ok=True, parents=True)
 vertical = "--portrait" in sys.argv
 src = Path("sharp-v" if vertical else "sharp")
-prefix = out / ("Petrodek-08-" + ("Mobile" if vertical else "Desktop"))
+prefix = out / ("Petrodek-09-" + ("Mobile" if vertical else "Desktop"))
 
 
 def photo(i, j):
@@ -22,7 +23,14 @@ def ff(*args):
     )
 
 
-with tempfile.TemporaryDirectory(dir=src) as temp:
+def jpeg(image):
+    data = BytesIO()
+    image.save(data, format="JPEG", quality=97, subsampling=0)
+    return data.getvalue()
+
+
+def frames_for_encoder():
+    # Stream the unbranded originals and crops to avoid a second set of stills.
     index = 0
     for i, sec in enumerate(seconds):
         if i == 2:
@@ -42,31 +50,47 @@ with tempfile.TemporaryDirectory(dir=src) as temp:
                                 ).crop((shift, 0, 1080 + shift, 1920))
                         else:
                             crop = cut.crop((0, 420, 1920, 1500))
-                        crop.save(
-                            Path(temp) / f"{index:04}.jpg", quality=97, subsampling=0
-                        )
+                        yield jpeg(crop)
                     index += 1
         length = sec * 30
         for j in range(length):
-            dst = Path(temp) / f"{index:04}.jpg"
-            os.link(photo(i, j), dst)
+            dst = photo(i, j)
+            yield dst.read_bytes()
             index += 1
     assert index == 1170
     # One second easing back to the opening view, then one second held.
     with Image.open(photo(0, 0)) as opening, Image.open(dst) as closing:
         for frame in range(1, 30):
             t = frame / 30
-            Image.blend(closing, opening, t * t * (3 - 2 * t)).save(
-                Path(temp) / f"{index+frame-1:04}.jpg", quality=97, subsampling=0
-            )
-    os.link(photo(0, 0), Path(temp) / "1199.jpg")
+            yield jpeg(Image.blend(closing, opening, t * t * (3 - 2 * t)))
+    yield photo(0, 0).read_bytes()
+
+
+with tempfile.TemporaryDirectory(dir=src) as temp:
     master = str(prefix) + "-Master.mp4"
     # Brand both masters and web copies at the final display resolution.
-    label = (
-        "drawtext=fontfile=/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf:"
-        "text=tanklab:fontcolor=white:fontsize=48:x=48:y=42:"
-        "borderw=2:bordercolor=0x102a39@0.52:shadowx=1:shadowy=2:shadowcolor=black@0.38"
-    )
+    font = Path(__file__).resolve().parent / "fonts/InstrumentSerif-Regular.ttf"
+    if not font.is_file():
+        raise FileNotFoundError(font)
+    # Draw the contour at 4x resolution and punch out the glyph interiors.
+    face = ImageFont.truetype(str(font), 56 * 4)
+    text = "Petrodek Tanklab"
+    label = Image.new("RGBA", (400 * 4, 80 * 4))
+    pen = ImageDraw.Draw(label)
+    # A fine outside highlight keeps the contour visible over dark steel.
+    for width, color in [(9, "#f5fafcaf"), (6, "#142c3aff")]:
+        pen.text(
+            (10, 10),
+            text,
+            anchor="lt",
+            font=face,
+            fill=(0, 0, 0, 0),
+            stroke_width=width,
+            stroke_fill=color,
+        )
+    label = label.resize((400, 80), Image.Resampling.LANCZOS)
+    label_path = Path(temp) / "outline.png"
+    label.save(label_path)
     opts = [
         "-frames:v",
         "1229",
@@ -82,17 +106,28 @@ with tempfile.TemporaryDirectory(dir=src) as temp:
         "-movflags",
         "+faststart",
     ]
-    ff(
+    command = [
+        "ffmpeg",
+        "-nostdin",
+        "-y",
+        "-loglevel",
+        "error",
         "-threads",
         "2",
+        "-f",
+        "image2pipe",
+        "-c:v",
+        "mjpeg",
         "-framerate",
         "30",
         "-i",
-        temp + "/%04d.jpg",
+        "pipe:0",
+        "-i",
+        label_path,
         "-filter_complex_threads",
         "2",
         "-filter_complex",
-        f"[0:v]format=yuv420p,{label},tpad=stop_mode=clone:stop=29,split=2[master][web]",
+        "[0:v]format=yuv420p[base];[base][1:v]overlay=48:42:repeatlast=1,tpad=stop_mode=clone:stop=29,split=2[master][web]",
         "-map",
         "[master]",
         *opts,
@@ -109,7 +144,13 @@ with tempfile.TemporaryDirectory(dir=src) as temp:
         "-bufsize",
         "9000k",
         Path(temp) / "web.mp4",
-    )
+    ]
+    with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
+        for data in frames_for_encoder():
+            encoder.stdin.write(data)
+        encoder.stdin.close()
+        if encoder.wait():
+            raise subprocess.CalledProcessError(encoder.returncode, command)
     # Copy the first IDR packet to the end. Re-encoding identical inputs
     # independently would allow the rate controller to change fine edges.
     listing = Path(temp) / "repeat.ffconcat"

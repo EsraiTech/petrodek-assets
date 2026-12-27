@@ -11,7 +11,7 @@ from io import BytesIO
 out = Path(sys.argv[1])
 for device, size in [("Desktop", (1920, 1080)), ("Mobile", (1080, 1920))]:
     for suffix in ["", "-Master"]:
-        file = out / f"Petrodek-08-{device}{suffix}.mp4"
+        file = out / f"Petrodek-09-{device}{suffix}.mp4"
         details = json.loads(
             check_output(
                 ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(file)]
@@ -63,18 +63,18 @@ for device, size in [("Desktop", (1920, 1080)), ("Mobile", (1080, 1920))]:
 
         assert digest(0) == digest(1229 / 30), file
         print(file.name, file.stat().st_size, "matching endpoints")
-    poster = Image.open(out / f"Petrodek-08-{device}.jpg")
+    poster = Image.open(out / f"Petrodek-09-{device}.jpg")
     assert poster.size == size
     poster.verify()
-with ZipFile(out / "Petrodek-08-Web.zip", "w") as package:
+with ZipFile(out / "Petrodek-09-Web.zip", "w") as package:
     package.write(Path(__file__).with_name("play-once.html"), "index.html")
     for device in ["Desktop", "Mobile"]:
         for suffix in ["jpg", "mp4"]:
-            f = out / f"Petrodek-08-{device}.{suffix}"
+            f = out / f"Petrodek-09-{device}.{suffix}"
             package.write(f, f.name)
 
 # Review the actual delivery, including both sides of the window reveal.
-video = out / "Petrodek-08-Desktop.mp4"
+video = out / "Petrodek-09-Desktop.mp4"
 run(
     [
         "ffmpeg",
@@ -91,7 +91,7 @@ run(
         "copy",
         "-movflags",
         "+faststart",
-        out / "Petrodek-08-Cutaways.mp4",
+        out / "Petrodek-09-Cutaways.mp4",
     ],
     check=True,
 )
@@ -109,7 +109,7 @@ run(
         "copy",
         "-movflags",
         "+faststart",
-        out / "Petrodek-08-Opening.mp4",
+        out / "Petrodek-09-Opening.mp4",
     ],
     check=True,
 )
@@ -137,4 +137,4 @@ for i, sec in enumerate([0, 2, 4, 6.6, 14.5, 18.8, 23.6, 28, 40.8]):
         Image.open(BytesIO(data)).resize((640, 360), Image.Resampling.LANCZOS),
         (640 * (i % 3), 360 * (i // 3)),
     )
-sheet.save(out / "Petrodek-08-Review.jpg", quality=94)
+sheet.save(out / "Petrodek-09-Review.jpg", quality=94)
