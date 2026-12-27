@@ -9,7 +9,7 @@ out = Path(sys.argv[1]).resolve()
 out.mkdir(exist_ok=True, parents=True)
 vertical = "--portrait" in sys.argv
 src = Path("sharp-v" if vertical else "sharp")
-prefix = out / ("Petrodek-07-" + ("Mobile" if vertical else "Desktop"))
+prefix = out / ("Petrodek-08-" + ("Mobile" if vertical else "Desktop"))
 
 
 def photo(i, j):
@@ -51,7 +51,7 @@ with tempfile.TemporaryDirectory(dir=src) as temp:
             dst = Path(temp) / f"{index:04}.jpg"
             os.link(photo(i, j), dst)
             index += 1
-    assert index == 1260
+    assert index == 1170
     # One second easing back to the opening view, then one second held.
     with Image.open(photo(0, 0)) as opening, Image.open(dst) as closing:
         for frame in range(1, 30):
@@ -59,13 +59,19 @@ with tempfile.TemporaryDirectory(dir=src) as temp:
             Image.blend(closing, opening, t * t * (3 - 2 * t)).save(
                 Path(temp) / f"{index+frame-1:04}.jpg", quality=97, subsampling=0
             )
-    os.link(photo(0, 0), Path(temp) / "1289.jpg")
+    os.link(photo(0, 0), Path(temp) / "1199.jpg")
     master = str(prefix) + "-Master.mp4"
+    # Brand both masters and web copies at the final display resolution.
+    label = (
+        "drawtext=fontfile=/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf:"
+        "text=tanklab:fontcolor=white:fontsize=48:x=48:y=42:"
+        "borderw=2:bordercolor=0x102a39@0.52:shadowx=1:shadowy=2:shadowcolor=black@0.38"
+    )
     opts = [
         "-frames:v",
-        "1319",
+        "1229",
         "-force_key_frames",
-        "13,18,22,27",
+        "6,10,15,19,24",
         "-an",
         "-c:v",
         "libx264",
@@ -86,7 +92,7 @@ with tempfile.TemporaryDirectory(dir=src) as temp:
         "-filter_complex_threads",
         "2",
         "-filter_complex",
-        "[0:v]format=yuv420p,tpad=stop_mode=clone:stop=29,split=2[master][web]",
+        f"[0:v]format=yuv420p,{label},tpad=stop_mode=clone:stop=29,split=2[master][web]",
         "-map",
         "[master]",
         *opts,
@@ -115,7 +121,7 @@ with tempfile.TemporaryDirectory(dir=src) as temp:
             "-i",
             listing,
             "-frames:v",
-            "1320",
+            "1230",
             "-c",
             "copy",
             "-movflags",

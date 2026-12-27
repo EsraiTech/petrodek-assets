@@ -87,11 +87,7 @@ for name in ["overview", "gauge", "seal-detail", "yard"]:
     a = np.fromfile(name + ".bin", "f").reshape(-1, 3, 9)
     if name == "overview":
         # Surround the foundation with a matte apron in the exterior shot.
-        corners = (
-            [(-500, -500), (-500, 500), (500, 500), (500, -500)]
-            if portrait
-            else [(-90, -90), (-90, 90), (90, 90), (90, -90)]
-        )
+        corners = [(-500, -500), (-500, 500), (500, 500), (500, -500)]
         floor = np.array(
             [[x, -0.02, z, 0, 1, 0, 0.49, 0.49, 0.46] for x, z in corners], dtype="f"
         )
@@ -111,7 +107,7 @@ def draw(i, t):
     eye, target, lens = path(i, t)
     # Give the portrait frame extra height and keep the tank in shot.
     if portrait:
-        lens *= [0.81 + 0.59 * smooth(t * 2), 1.54, 1.02, 1.54, 1.52, 1.12][i]
+        lens *= [1.34 + 0.20 * smooth(t * 2), 1.54, 1.02, 1.54, 1.52, 1.12][i]
     f = lens / 18
     m = np.array(
         [

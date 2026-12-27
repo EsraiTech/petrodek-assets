@@ -1,7 +1,7 @@
 from math import sin, cos, pi
 import numpy as np
 
-seconds = [9, 4, 3, 5, 3, 4]
+seconds = [6, 4, 3, 5, 3, 4]
 
 
 def vec(*x):
@@ -37,20 +37,14 @@ def smooth(u):
 def path(i, u):
     t = smooth(u)
     if i == 0:
+        # Rise around the roof while keeping the upper rail in frame.
         a = 0.82 + 0.32 * t
-        over = smooth((u - 0.5) * 2)
+        pitch = -0.08 + 1.48 * t
+        radius = 38 - 9 * t
         return (
-            radial(
-                31 - 10 * t - 14 * over,
-                3.8 + 16.2 * smooth((u - 0.14) / 0.86) + 15 * over,
-                a,
-            ),
-            radial(
-                14 - 12 * over,
-                3.7 + 11.3 * smooth((u - 0.14) / 0.86) - 9 * over,
-                a + 0.18,
-            ),
-            23 + 7 * smooth(u * 2) - 15 * over,
+            radial(radius * cos(pitch), 7 + 6 * t + radius * sin(pitch), a),
+            radial(2*t, 7+6*t-4*sin(pi*t)**2, a),
+            24 - 10 * smooth(t * 1.45),
         )
     if i == 1:
         return (
