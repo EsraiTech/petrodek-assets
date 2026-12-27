@@ -1,0 +1,59 @@
+async scale => {
+  const T=await import('three'), {createTank}=await import('/tank-model.js');
+  const tank=createTank();
+  tank.setRoofType('ddfr');
+  tank.setLevel(76);
+  tank.setPrimarySealVisible(false);
+  tank.setSecondarySealVisible(false);
+  tank.setSubmergedShuntsVisible(false);
+  const scene=new T.Scene();
+  scene.add(tank.model);
+  const secondary=tank.secondarySeals.ddfr;
+  const angle=secondary.children.filter(o=>/^(Inward rim angle|Rim angle 50)/.test(o.name));
+  if(angle.length!==2 || secondary.visible || tank.primarySeals.ddfr.visible)throw Error('Unexpected seal geometry');
+  for(const part of angle) tank.doubleDeck.attach(part);
+  const palette=new Map([[0xc9cec3,0xc3ced3],[0x94a08f,0x8798a2],[0x849385,0xabbbc2],[0x647669,0x697c88],[0xb7c0b2,0xd2dade],[0xc4ccba,0x536374]]);
+  tank.model.traverseVisible(o=>{
+    if(!o.isMesh)return;
+    const m=o.material;
+    if(m.color && palette.has(m.color.getHex()))m.color.setHex(palette.get(m.color.getHex()));
+    o.castShadow=o.receiveShadow=true;
+  });
+  const floor=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshStandardMaterial({color:0x203645}));
+  floor.rotation.x=-Math.PI/2;
+  floor.position.y=-.01;
+  floor.receiveShadow=true;
+  scene.add(floor);
+  const product=new T.Mesh(new T.CircleGeometry(15,768),new T.MeshBasicMaterial({color:0x06212b}));
+  product.position.y=tank.roof.position.y-.11;
+  product.rotation.x=-Math.PI/2;
+  scene.add(product);
+  const light=new T.DirectionalLight(0xfff4e4,2.8);
+  light.position.set(-25,36,-14);
+  light.castShadow=true;
+  Object.assign(light.shadow.camera,{left:-23,right:23,bottom:-23,top:23,near:1,far:85});
+  light.shadow.mapSize.set(4096,4096);
+  light.shadow.normalBias=.012;
+  light.shadow.bias=-.000035;
+  scene.add(light,new T.HemisphereLight(0xd1e9ff,0x8fa6bb,1.96));
+  const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  r.shadowMap.enabled=true;
+  r.shadowMap.type=T.PCFSoftShadowMap;
+  r.shadowMap.autoUpdate=false;
+  r.shadowMap.needsUpdate=true;
+  window.capture=i=>{
+    const [aspect,h,eye,target,up]=[
+      [1,37,[0,58,0],[0,10,0],[.6,0,-.8]],
+      [1.77777778,39,[-3.2,80,22.2],[-11.2,7,6.2],[0,1,0]],
+      [1.6,6.8,[0,38,12.6],[0,10,13.95],[.56,0,.83]]
+    ][i];
+    const c=new T.OrthographicCamera(-h*aspect/2,h*aspect/2,h/2,-h/2,.1,200);
+    c.position.set(...eye);
+    c.up.set(...up);
+    c.lookAt(...target);
+    r.setSize(scale,Math.round(scale/aspect));
+    r.render(scene,c);
+    console.log(r.info.render.triangles);
+    return r.domElement.toDataURL();
+  };
+}
