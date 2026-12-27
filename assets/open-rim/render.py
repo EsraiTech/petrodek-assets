@@ -32,8 +32,16 @@ with sync_playwright() as pw:
     page.route("**/*", local)
     page.on("console", lambda msg: print(msg.text[:250], flush=True))
     page.goto("http://localhost/")
-    page.evaluate(Path(__file__).with_name("scene.js").read_text(), int(sys.argv[3]))
+    sdfr = "--sdfr" in sys.argv[4:]
+    page.evaluate(
+        Path(__file__).with_name("scene.js").read_text(),
+        {"scale": int(sys.argv[3]), "sdfr": sdfr},
+    )
     for i, name in enumerate(["01-Overhead", "02-Aerial", "03-Open-Rim"]):
+        if sdfr:
+            if i == 2:
+                break
+            name += "-SDFR"
         data = page.evaluate("i=>window.capture(i)", i)
         (out / (name + ".png")).write_bytes(base64.b64decode(data.split(",")[1]))
         print(name, flush=True)

@@ -10,4 +10,10 @@ With Python Playwright and Chromium installed, run from this folder using a loca
 python render.py /path/to/tanklab/dist /tmp/open-rim 3200
 ```
 
+For the single-deck overhead and banner only, use the following command. It retains the open rim and camera positions, selects bare pinned legs and hides the gauge pole cover and transition box. The slotted guide pole and underlying gauge well remain. The third double-deck detail stays unchanged.
+
+```sh
+python render.py /path/to/tanklab/dist /tmp/open-rim 3200 --sdfr
+```
+
 The script loads local modules into a headless Three.js WebGL scene. Camera coordinates use metres with Y up. Rendered PNGs stay outside the repository.

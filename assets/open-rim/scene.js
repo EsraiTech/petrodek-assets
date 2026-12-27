@@ -1,17 +1,24 @@
-async scale => {
+async ({scale,sdfr}) => {
   const T=await import('three'), {createTank}=await import('/tank-model.js');
   const tank=createTank();
-  tank.setRoofType('ddfr');
+  const type=sdfr?'sdfr':'ddfr';
+  tank.setRoofType(type);
   tank.setLevel(76);
   tank.setPrimarySealVisible(false);
   tank.setSecondarySealVisible(false);
   tank.setSubmergedShuntsVisible(false);
+  if(sdfr){
+    tank.setRoofLegFitting('none');
+    tank.gaugePoleSeals.setVisible(false);
+    if(!tank.singleDeck.visible || tank.doubleDeck.visible || tank.gaugePoleSeals.group.visible || tank.roof.userData.legFitting!=='none')
+      throw Error('Unexpected single-deck configuration');
+  }
   const scene=new T.Scene();
   scene.add(tank.model);
-  const secondary=tank.secondarySeals.ddfr;
+  const secondary=tank.secondarySeals[type];
   const angle=secondary.children.filter(o=>/^(Inward rim angle|Rim angle 50)/.test(o.name));
-  if(angle.length!==2 || secondary.visible || tank.primarySeals.ddfr.visible)throw Error('Unexpected seal geometry');
-  for(const part of angle) tank.doubleDeck.attach(part);
+  if(angle.length!==2 || secondary.visible || tank.primarySeals[type].visible)throw Error('Unexpected seal geometry');
+  for(const part of angle) (sdfr?tank.singleDeck:tank.doubleDeck).attach(part);
   const palette=new Map([[0xc9cec3,0xc3ced3],[0x94a08f,0x8798a2],[0x849385,0xabbbc2],[0x647669,0x697c88],[0xb7c0b2,0xd2dade],[0xc4ccba,0x536374]]);
   tank.model.traverseVisible(o=>{
     if(!o.isMesh)return;
