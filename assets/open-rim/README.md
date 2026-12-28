@@ -17,3 +17,11 @@ python render.py /path/to/tanklab/dist /tmp/open-rim 3200 --sdfr
 ```
 
 The script loads local modules into a headless Three.js WebGL scene. Camera coordinates use metres with Y up. Rendered PNGs stay outside the repository.
+
+## Upright website banner
+
+Use the same bare-leg single deck for a 5:2 exterior view. The orthographic camera looks down about 8 degrees, with the tank on the right and space for page text on the left. A longer ground plane and soft foundation shading are specific to this camera.
+
+```sh
+python render.py /path/to/tanklab/dist /tmp/open-rim 4000 --upright
+```

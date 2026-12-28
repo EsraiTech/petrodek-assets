@@ -1,4 +1,4 @@
-async ({scale,sdfr}) => {
+async ({scale,sdfr,upright}) => {
   const T=await import('three'), {createTank}=await import('/tank-model.js');
   const tank=createTank();
   const type=sdfr?'sdfr':'ddfr';
@@ -26,7 +26,7 @@ async ({scale,sdfr}) => {
     if(m.color && palette.has(m.color.getHex()))m.color.setHex(palette.get(m.color.getHex()));
     o.castShadow=o.receiveShadow=true;
   });
-  const floor=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshStandardMaterial({color:0x203645}));
+  const floor=new T.Mesh(new T.PlaneGeometry(upright?800:400,upright?800:400),new T.MeshStandardMaterial({color:0x203645}));
   floor.rotation.x=-Math.PI/2;
   floor.position.y=-.01;
   floor.receiveShadow=true;
@@ -37,6 +37,20 @@ async ({scale,sdfr}) => {
   scene.add(product);
   const light=new T.DirectionalLight(0xfff4e4,2.8);
   light.position.set(-25,36,-14);
+  if(upright){
+    light.position.set(-38,32,7);
+    light.intensity=3.65;
+    floor.material.onBeforeCompile = shader=>{
+      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+        vec3 ground = (vec4(-vViewPosition, 1.) * viewMatrix).xyz;
+        float dist = length(vViewPosition);
+        float wash = smoothstep(25.,135.,dist);
+        outgoingLight *= .38+.5*wash;
+        outgoingLight *= .4+.6*smoothstep(15.5,19.,length(ground.xz + cameraPosition.xz));
+        #include <opaque_fragment>
+      `);
+    };
+  }
   light.castShadow=true;
   Object.assign(light.shadow.camera,{left:-23,right:23,bottom:-23,top:23,near:1,far:85});
   light.shadow.mapSize.set(4096,4096);
@@ -52,9 +66,10 @@ async ({scale,sdfr}) => {
     const [aspect,h,eye,target,up]=[
       [1,37,[0,58,0],[0,10,0],[.6,0,-.8]],
       [1.77777778,39,[-3.2,80,22.2],[-11.2,7,6.2],[0,1,0]],
-      [1.6,6.8,[0,38,12.6],[0,10,13.95],[.56,0,.83]]
+      [1.6,6.8,[0,38,12.6],[0,10,13.95],[.56,0,.83]],
+      [2.5,23.2,[-34.8,15.7,55],[-8.6,6.85,-3.8],[0,1,0]]
     ][i];
-    const c=new T.OrthographicCamera(-h*aspect/2,h*aspect/2,h/2,-h/2,.1,200);
+    const c=new T.OrthographicCamera(-h*aspect/2,h*aspect/2,h/2,-h/2,.1,upright?420:200);
     c.position.set(...eye);
     c.up.set(...up);
     c.lookAt(...target);

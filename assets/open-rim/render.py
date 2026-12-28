@@ -32,13 +32,18 @@ with sync_playwright() as pw:
     page.route("**/*", local)
     page.on("console", lambda msg: print(msg.text[:250], flush=True))
     page.goto("http://localhost/")
-    sdfr = "--sdfr" in sys.argv[4:]
+    upright = "--upright" in sys.argv[4:]
+    sdfr = upright or "--sdfr" in sys.argv[4:]
     page.evaluate(
         Path(__file__).with_name("scene.js").read_text(),
-        {"scale": int(sys.argv[3]), "sdfr": sdfr},
+        {"scale": int(sys.argv[3]), "sdfr": sdfr, "upright": upright},
     )
     for i, name in enumerate(["01-Overhead", "02-Aerial", "03-Open-Rim"]):
-        if sdfr:
+        if upright:
+            if i:
+                break
+            i, name = 3, "Petrodek-Upright-SDFR"
+        elif sdfr:
             if i == 2:
                 break
             name += "-SDFR"
