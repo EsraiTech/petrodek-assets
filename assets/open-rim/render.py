@@ -43,19 +43,25 @@ with sync_playwright() as pw:
         Path(__file__).with_name("scene.js").read_text(),
         {"scale": int(sys.argv[3]), "sdfr": sdfr, "upright": upright, "dome": dome},
     )
-    for i, name in enumerate(["01-Overhead", "02-Aerial", "03-Open-Rim"]):
-        if dome:
-            if "--entry-only" in sys.argv and i != 1:
-                continue
-            i, name = 3 + i, ["Dome-Access", "Rolling-Ladder-Entry", "Dome-Stair"][i]
-        elif upright:
-            if i:
-                break
-            i, name = 3, "Petrodek-Upright-SDFR"
-        elif sdfr:
-            if i == 2:
-                break
-            name += "-SDFR"
+    if dome:
+        views = {
+            3: "Dome-Access",
+            4: "Rolling-Ladder-Entry",
+            5: "Dome-Stair",
+            6: "Junction",
+            7: "Landing-Plan",
+        }
+        if "--entry-only" in sys.argv:
+            views = {4: views[4]}
+        elif "--junction-only" in sys.argv:
+            views = {i: views[i] for i in (6, 7)}
+    elif upright:
+        views = {3: "Petrodek-Upright-SDFR"}
+    elif sdfr:
+        views = {0: "01-Overhead-SDFR", 1: "02-Aerial-SDFR"}
+    else:
+        views = {0: "01-Overhead", 1: "02-Aerial", 2: "03-Open-Rim"}
+    for i, name in views.items():
         data = page.evaluate("i=>window.capture(i)", i)
         (out / (name + ".png")).write_bytes(base64.b64decode(data.split(",")[1]))
         print(name, flush=True)

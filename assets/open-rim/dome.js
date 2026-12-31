@@ -111,31 +111,100 @@ export function install(T, tank) {
   box(entry,'Drip flashing',V(15.6,15.34,0),.04,.13,3.33,silver);
 
   // Access from the shell walkway, then level treads along the dome profile.
-  const walk=11.45, foot=13.48, crown=base+rise+.46;
+  const walk=tank.access.userData.junctions.walkwayY, foot=13.48, crown=base+rise+.46;
   box(entry,'Rear flashing',V(10.41,15.24,0),.05,.35,3.06,rail);
-  // Tangential stair over the perimeter walk, with a quarter-turn onto the dome.
-  box(stair,'Eave landing',V(15.71,foot-.055,0),1.22,.11,1.08,tread);
+  // Local x points outward, z follows the tangent. Keep the perimeter walk
+  // continuous behind the flight. Cut only the rail at the new side landing.
+  const inner=16.35, outer=17.23, topZ=.54, run=.26, count=10;
+  const toe=topZ+count*run, stepRise=(foot-walk)/(count+1);
+  const near=toe-.14, far=toe+1.24, edge=outer+.12;
+  const railR=16.1, deckR=16.15;
+  const az=-stair.rotation.y;
+  const gate=[near,far].map(z=>az+Math.asin(z/railR));
+  const radialX=(r,z)=>Math.sqrt(r*r-z*z);
+  let cuts=0;
+  for(const o of [...tank.access.children]){
+    if(o.name==='Catwalk outer guard post'){
+      const a=Math.atan2(o.position.z,o.position.x);
+      if(a>gate[0] && a<gate[1])o.visible=false;
+    }
+    if(o.name!=='Catwalk outer guard rail')continue;
+    const {radius,tube,arc}=o.geometry.parameters;
+    const lo=o.rotation.z, hi=lo+arc;
+    if(lo>=gate[0] || hi<=gate[1])continue;
+    o.visible=false;
+    for(const [a,b] of [[lo,gate[0]],[gate[1],hi]]){
+      const part=o.clone();
+      part.geometry=new T.TorusGeometry(radius,tube,8,Math.ceil((b-a)*36),b-a);
+      part.rotation.z=a;
+      part.visible=true;
+      tank.access.add(part);
+    }
+    cuts++;
+  }
+  if(cuts!==3)throw Error('Catwalk railing layout changed');
+  // A curved inner edge laps the faceted deck by 10 mm below its surface.
+  const shape=new T.Shape();
+  shape.moveTo(edge,near);
+  shape.lineTo(edge,far);
+  for(let i=0;i<=24;i++){
+    const z=far-(far-near)*i/24;
+    shape.lineTo(radialX(deckR-.01,z),z);
+  }
+  shape.closePath();
+  const plate=new T.ExtrudeGeometry(shape,{depth:.12,bevelEnabled:false});
+  plate.rotateX(Math.PI/2);
+  add('Lower landing flush with catwalk',plate,tread,V(0,walk,0),stair);
+  const post=(x,z)=>beam('Landing post',V(x,walk,z),V(x,walk+1.1,z),.034,trim,stair);
+  const guard=(a,b)=>{
+    for(const h of [.08,.55,1.1])
+      beam('Landing guard',V(a[0],walk+h,a[1]),V(b[0],walk+h,b[1]),h===.08?.045:.029,trim,stair);
+  };
+  for(const z of [near,far]){
+    const x=radialX(railR,z);
+    post(x,z);
+    const shell=radialX(15.04,z);
+    box(stair,'Landing bracket pad',V(shell,10.32,z),.10,.31,.21,rail);
+    beam('Landing outrigger',V(shell,11.27,z),V(edge,11.27,z),.065,trim,stair);
+    beam('Lower landing brace',V(shell,10.32,z),V(edge-.08,11.27,z),.06,trim,stair);
+  }
+  post(outer,far);
+  guard([radialX(railR,far),far],[outer,far]);
+  guard([outer,far],[outer,toe]);
+  guard([radialX(railR,near),near],[inner,toe]);
+  // Seat both sides of the quarter turn on columns outside the walkway.
+  box(stair,'Eave landing',V((radius+edge)/2,foot-.055,0),edge-radius,.11,1.08,tread);
   for(const z of [-.48,.48]){
-    beam('Eave landing brace',V(15.05,12,z),V(16.25,foot-.11,z),.047,trim,stair);
-    beam('Eave landing bearer',V(15.05,foot-.11,z),V(16.25,foot-.11,z),.045,trim,stair);
+    beam('Eave bearer',V(15.05,foot-.17,z),V(edge,foot-.17,z),.064,trim,stair);
+    beam('Outboard column',V(outer,walk-.18,z),V(outer,foot-.17,z),.065,trim,stair);
+    beam('Column bearer',V(15.02,walk-.18,z),V(outer,walk-.18,z),.065,trim,stair);
+    beam('Column brace',V(15.02,10.05,z),V(outer,walk-.18,z),.06,trim,stair);
   }
-  for(let j=0;j<10;j++){
-    const z=.54+(j+.5)*.26;
-    box(stair,'Approach tread',V(15.71,foot-(j+1)*(foot-walk)/11-.028,z),.88,.056,.25,tread);
+  for(let j=0;j<count;j++){
+    const z=topZ+(j+.5)*run;
+    box(stair,'Approach tread',V((inner+outer)/2,foot-(j+1)*stepRise-.028,z),outer-inner,.056,run-.01,tread);
   }
-  for(const x of [15.27,16.15]){
-    for(const h of [-.1,.54,1.05])
-      beam(h<0?'Approach stringer':'Approach handrail',V(x,foot+h,.54),V(x,walk+h,3.14),h<0?.056:.03,trim,stair);
-    for(const t of [0,.5,1])
-      beam('Approach post',V(x,foot+(walk-foot)*t-.1,.54+t*2.6),
-        V(x,foot+(walk-foot)*t+1.05,.54+t*2.6),.028,trim,stair);
+  for(const x of [inner,outer]){
+    if(x-.08<radialX(deckR,toe) || x+.08>edge)throw Error('Unsupported stair shoe');
+    box(stair,'Stringer shoe',V(x,walk+.024,toe),.16,.048,.24,trim);
+    // Follow the tread pitch, ending on top of each shoe.
+    const bottom=V(x,walk+.048,toe), top=V(x,foot-stepRise+.048,topZ);
+    const axis=top.clone().sub(bottom);
+    const stringer=box(stair,'Approach stringer',top.clone().lerp(bottom,.5),.068,.18,axis.length(),trim);
+    stringer.rotation.x=Math.atan2(-axis.y,axis.z);
+    for(const h of [.55,1.1])
+      beam('Approach handrail',V(x,foot+h,topZ),V(x,walk+h,toe),.03,trim,stair);
+    for(const t of [0,.5,1]){
+      const z=topZ+t*count*run;
+      beam('Approach post',V(x,top.y+t*(bottom.y-top.y),z),V(x,foot+(walk-foot)*t+1.1,z),.03,trim,stair);
+    }
   }
-  for(const x of [15.54,16.15])
-    beam('Eave upright',V(x,foot,-.45),V(x,foot+1.05,-.45),.03,trim,stair);
-  for(const h of [.54,1.05]){
-    beam('Eave guard',V(15.54,foot+h,-.45),V(16.15,foot+h,-.45),.03,trim,stair);
-    beam('Eave guard',V(16.15,foot+h,-.45),V(16.15,foot+h,.54),.03,trim,stair);
-    beam('Inner return',V(15.27,foot+h,.54),V(15.54,foot+h,.45),.03,trim,stair);
+  for(const x of [15.54,outer])
+    beam('Eave upright',V(x,foot,-.45),V(x,foot+1.1,-.45),.03,trim,stair);
+  for(const h of [.55,1.1]){
+    beam('Eave guard',V(15.54,foot+h,-.45),V(outer,foot+h,-.45),.03,trim,stair);
+    beam('Eave guard',V(outer,foot+h,-.45),V(outer,foot+h,topZ),.03,trim,stair);
+    beam('Inner return',V(inner,foot+h,topZ),V(15.54,foot+h,.45),.03,trim,stair);
   }
   const path=[V(15.54,foot,0)];
   for(let i=0;i<=44;i++){
@@ -152,19 +221,19 @@ export function install(T, tank) {
   }
   for(const s of [-1,1]){
     const point=(p,h)=>V(p.x,p.y+h,s*.45);
-    if(s>0)beam('Turn post',point(path[0],0),point(path[0],1.05),.027,trim,stair);
+    if(s>0)beam('Turn post',point(path[0],0),point(path[0],1.1),.027,trim,stair);
     for(let i=0;i<path.length;i++){
       const p=path[i];
       if(i>0){
-        for(const h of [-.07,.54,1.05])
+        for(const h of [-.07,.55,1.1])
           beam(h<0?'Stringer':'Guardrail',point(path[i-1],h),point(p,h),h<0?.055:.025,trim,stair);
       }
       if(i%4===1 || i===path.length-1){
-        beam('Rail post',point(p,-.07),point(p,1.05),.027,trim,stair);
+        beam('Rail post',point(p,-.07),point(p,1.1),.027,trim,stair);
         beam('Support leg',point(p,-.07),point(p,-.61),.04,rail,stair);
         box(stair,'Support foot',point(p,-.46),.22,.06,.18,trim);
       }
     }
   }
-  for(const h of [.54,1.05])beam('Crown end rail',V(0,crown+h,-.45),V(0,crown+h,.45),.026,trim,stair);
+  for(const h of [.55,1.1])beam('Crown end rail',V(0,crown+h,-.45),V(0,crown+h,.45),.026,trim,stair);
 }

@@ -36,6 +36,8 @@ python render.py /path/to/tanklab/dist /tmp/open-rim 4000 --dome
 
 The 5:2 composition retains the 30 m tank, single deck, outer stair and walkway. The fixed roof uses a conceptual 4.5 m rise above a 15.1 m radius support ring at elevation 13.02 m. Six rows form 288 triangular aluminium panels with raised battens, hub covers and 48 perimeter shoes. The original gauging platform, rolling ladder and hinge hardware stay in place. A proposed weather hood covers a trimmed opening in the dome, aligned with the platform's ladder entry. The original platform outer rail remains in front of the doorway when viewed from outside. People approach from either side.
 
-A separate inclined flight rises from the perimeter walk to a guarded turning landing at 13.48 m, followed by a stepped run to the crown. The reference photo guides the silhouette. The entry arrangement and stair dimensions are illustrative. The dome option renders the banner, the entry and the stair as three separate images.
+A separate inclined flight rises from the perimeter walk to a guarded turning landing at 13.48 m, followed by a stepped run to the crown. The reference photo guides the silhouette. The entry arrangement and stair dimensions are illustrative. The dome option renders the banner, the entry, the stair and two junction views. Add `--junction-only` to render just those two views.
+
+The approach flight sits outboard of the 16.15 m walkway edge. Its lower shoes bear on an added curved landing at the 11.45 m walkway elevation. A gap in the existing outer rail opens onto that landing. The two rail ends return to the sides of the approach. A wider upper landing turns through 90 degrees to the crown stair. These changes apply to the website illustration only.
 
 This is an exterior illustration. Panel layout, access, support loads, ventilation, gauge penetrations and clearances require project engineering before fabrication.
