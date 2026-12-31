@@ -44,10 +44,14 @@ with sync_playwright() as pw:
         {"scale": int(sys.argv[3]), "sdfr": sdfr, "upright": upright, "dome": dome},
     )
     for i, name in enumerate(["01-Overhead", "02-Aerial", "03-Open-Rim"]):
-        if upright:
+        if dome:
+            if "--entry-only" in sys.argv and i != 1:
+                continue
+            i, name = 3 + i, ["Dome-Access", "Rolling-Ladder-Entry", "Dome-Stair"][i]
+        elif upright:
             if i:
                 break
-            i, name = 3, "Petrodek-Aluminium-Dome" if dome else "Petrodek-Upright-SDFR"
+            i, name = 3, "Petrodek-Upright-SDFR"
         elif sdfr:
             if i == 2:
                 break

@@ -59,6 +59,7 @@ async ({scale,sdfr,upright,dome}) => {
   light.shadow.bias=-.000035;
   scene.add(light,new T.HemisphereLight(0xd1e9ff,0x8fa6bb,1.96));
   const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  r.localClippingEnabled=dome;
   r.shadowMap.enabled=true;
   r.shadowMap.type=T.PCFSoftShadowMap;
   r.shadowMap.autoUpdate=false;
@@ -68,12 +69,15 @@ async ({scale,sdfr,upright,dome}) => {
       [1,37,[0,58,0],[0,10,0],[.6,0,-.8]],
       [1.77777778,39,[-3.2,80,22.2],[-11.2,7,6.2],[0,1,0]],
       [1.6,6.8,[0,38,12.6],[0,10,13.95],[.56,0,.83]],
-      [2.5,23.2,[-34.8,15.7,55],[-8.6,6.85,-3.8],[0,1,0]]
+      dome ? [2.5,24,[-51,17,46],[-7,8.55,-6.9],[0,1,0]] :
+      [2.5,23.2,[-34.8,15.7,55],[-8.6,6.85,-3.8],[0,1,0]],
+      [1.6,5.3,[-32,19,7],[-14.95,13.47,2.12],[0,1,0]],
+      [1.6,13,[-21,23,36],[-2.8,15.4,8.6],[0,1,0]]
     ][i];
     const c=new T.OrthographicCamera(-h*aspect/2,h*aspect/2,h/2,-h/2,.1,upright?420:200);
     c.position.set(...eye);
     c.up.set(...up);
-    if(dome){ c.position.y+=1.05; target[1]+=1.05; }
+
     c.lookAt(...target);
     r.setSize(scale,Math.round(scale/aspect));
     r.render(scene,c);
