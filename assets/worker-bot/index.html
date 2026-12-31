@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Petrodek • Workshop Bot</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 48% 44%, white, #e6eff8 90%);
+      color: #0b1b33;
+      font: 15px system-ui;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      height: 100dvh;
+    }
+    header,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 4vw;
+      gap: 10px;
+    }
+    header {
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.6px;
+    }
+    header b {
+      color: #b56b00;
+    }
+    small {
+      color: #455773;
+      font-size: 13px;
+      letter-spacing: 0;
+      font-weight: 500;
+    }
+    main {
+      position: relative;
+      min-height: 0;
+    }
+    canvas {
+      position: absolute;
+      cursor: grab;
+      filter: drop-shadow(1px 0 #0760ce) drop-shadow(-1px 0 #0760ce)
+        drop-shadow(0 1px #0760ce) drop-shadow(0 -1px #0760ce);
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    footer {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button {
+      border: 1px solid #c6d2e0;
+      background: white;
+      color: inherit;
+      border-radius: 30px;
+      font: 600 14px system-ui;
+      padding: 11px 20px;
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: #0b1b33;
+    }
+    #spin {
+      background: #0b1b33;
+      color: white;
+      min-width: 96px;
+    }
+    #glb {
+      background: #e8a020;
+      border-color: #e8a020;
+    }
+    @media (max-width: 600px) {
+      header {
+        font-size: 17px;
+      }
+      small {
+        font-size: 11px;
+        max-width: 120px;
+        text-align: right;
+      }
+      button {
+        padding: 10px;
+        font-size: 12px;
+      }
+      footer {
+        gap: 5px;
+        padding: 12px 2vw 22px;
+      }
+      #spin {
+        min-width: 68px;
+      }
+    }
+  </style>
+  <header>
+    <span>Petrodek <b>/</b> Workshop Bot</span
+    ><small>Drag to turn · Scroll or pinch to zoom</small>
+  </header>
+  <main aria-label="Three-dimensional construction worker robot"></main>
+  <footer>
+    <button id="spin">Rotate</button><button id="home">Reset</button
+    ><button id="png">Save PNG</button><button id="glb">Save GLB</button>
+  </footer>
+  <!--MODULES-->
+</html>
