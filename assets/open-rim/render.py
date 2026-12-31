@@ -12,6 +12,10 @@ out.mkdir(parents=True, exist_ok=True)
 
 def local(route):
     path = urlsplit(route.request.url).path
+    if path == "/dome.js":
+        return route.fulfill(
+            path=Path(__file__).with_name("dome.js"), content_type="text/javascript"
+        )
     if path == "/":
         return route.fulfill(
             content_type="text/html",
@@ -32,17 +36,18 @@ with sync_playwright() as pw:
     page.route("**/*", local)
     page.on("console", lambda msg: print(msg.text[:250], flush=True))
     page.goto("http://localhost/")
-    upright = "--upright" in sys.argv[4:]
+    dome = "--dome" in sys.argv[4:]
+    upright = dome or "--upright" in sys.argv[4:]
     sdfr = upright or "--sdfr" in sys.argv[4:]
     page.evaluate(
         Path(__file__).with_name("scene.js").read_text(),
-        {"scale": int(sys.argv[3]), "sdfr": sdfr, "upright": upright},
+        {"scale": int(sys.argv[3]), "sdfr": sdfr, "upright": upright, "dome": dome},
     )
     for i, name in enumerate(["01-Overhead", "02-Aerial", "03-Open-Rim"]):
         if upright:
             if i:
                 break
-            i, name = 3, "Petrodek-Upright-SDFR"
+            i, name = 3, "Petrodek-Aluminium-Dome" if dome else "Petrodek-Upright-SDFR"
         elif sdfr:
             if i == 2:
                 break

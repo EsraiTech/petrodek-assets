@@ -25,3 +25,15 @@ Use the same bare-leg single deck for a 5:2 exterior view. The orthographic came
 ```sh
 python render.py /path/to/tanklab/dist /tmp/open-rim 4000 --upright
 ```
+
+## Aluminium dome banner
+
+Run the following from this directory with the same inputs.
+
+```sh
+python render.py /path/to/tanklab/dist /tmp/open-rim 4000 --dome
+```
+
+The 5:2 composition retains the 30 m tank, single deck, outer stair and walkway. The fixed roof uses a conceptual 4.5 m rise above a 15.1 m radius support ring at elevation 13.02 m. Six rows form 288 triangular aluminium panels with raised battens, hub covers and 48 perimeter shoes. The original open-roof ladder and hinge hardware are hidden. A simplified exterior landing connects the two existing stair approaches clear of the cap. The camera shifts up 1.05 m to include the crown.
+
+This is an exterior illustration. Panel layout, access, support loads, ventilation, gauge penetrations and clearances require project engineering before fabrication.

@@ -1,4 +1,4 @@
-async ({scale,sdfr,upright}) => {
+async ({scale,sdfr,upright,dome}) => {
   const T=await import('three'), {createTank}=await import('/tank-model.js');
   const tank=createTank();
   const type=sdfr?'sdfr':'ddfr';
@@ -26,6 +26,7 @@ async ({scale,sdfr,upright}) => {
     if(m.color && palette.has(m.color.getHex()))m.color.setHex(palette.get(m.color.getHex()));
     o.castShadow=o.receiveShadow=true;
   });
+  if(dome) (await import('/dome.js')).install(T, tank);
   const floor=new T.Mesh(new T.PlaneGeometry(upright?800:400,upright?800:400),new T.MeshStandardMaterial({color:0x203645}));
   floor.rotation.x=-Math.PI/2;
   floor.position.y=-.01;
@@ -72,6 +73,7 @@ async ({scale,sdfr,upright}) => {
     const c=new T.OrthographicCamera(-h*aspect/2,h*aspect/2,h/2,-h/2,.1,upright?420:200);
     c.position.set(...eye);
     c.up.set(...up);
+    if(dome){ c.position.y+=1.05; target[1]+=1.05; }
     c.lookAt(...target);
     r.setSize(scale,Math.round(scale/aspect));
     r.render(scene,c);
